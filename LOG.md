@@ -48,3 +48,11 @@ Status: no solution to any prize problem. Evidence only.
 - Result: a cloud, and the ratio drifts. Exhaustive set: log t vs log p slope 0.30 (r=0.53). Weighted median t/p by decade of p:
   109 (p<10), 27, 3.6, 0.39, 0.072, 0.012 (p~1e5). Single seed N<=40: slope 0.78 (r=0.89), median t/p 0.05, max 68.
   The "t ~ 1.5 p" hypothesis is false on rings. (It was about the SAT horizon offset T-A on open lattices, a different quantity.)
+
+## 2026-10-22 (offset table, fit, stop rule)
+- `results/tmin_table.txt`: T-A for A = 2..16 (even), p = 1..16 (A = 18+ rows were too slow and were cancelled). Fit `src/tmin_fit.py`:
+  offset = 0.23 + 1.17 p + 0.34 A, R^2 = 0.91, residual sd 1.8. The A coefficient is 9.6 standard errors from 0,
+  so the offset is NOT independent of A (T_min is about 1.34 A + 1.17 p here). It also misses p=1, where T_min = A+2 exactly.
+  Mean-over-A offset fits p^0.63 (r=0.991) as well as a line (r=0.988), so linear vs sublinear in p is undetermined.
+- Verdict: the "offset about 1.5 p, independent of A" idea does not hold. No clean law. Stop rule met (the ring test and this table were
+  the two chances to find structure; neither did). Rule 30 work paused here. Nothing proved; everything above is evidence only.
