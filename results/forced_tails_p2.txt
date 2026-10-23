@@ -1,0 +1,12 @@
+tr=2 w=6: 64 right halves; with a tail of period<=64: p7:4
+tr=3 w=6: 64 right halves; with a tail of period<=64: p7:2
+tr=2 w=8: 256 right halves; with a tail of period<=64: p7:9
+tr=3 w=8: 256 right halves; with a tail of period<=64: p7:6
+tr=2 w=10: 1024 right halves; with a tail of period<=64: p7:20 p14:4 p28:1
+tr=3 w=10: 1024 right halves; with a tail of period<=64: p7:14 p14:3 p28:3
+tr=2 w=12: 4096 right halves; with a tail of period<=64: p7:49 p14:36 p28:12
+tr=3 w=12: 4096 right halves; with a tail of period<=64: p7:41 p14:39 p28:14
+tr=2 w=14: 16384 right halves; with a tail of period<=64: p7:165 p14:169 p28:66
+tr=3 w=14: 16384 right halves; with a tail of period<=64: p7:136 p14:182 p28:62
+tr=2 w=16: 65536 right halves; with a tail of period<=64: p7:691 p14:628 p28:284
+tr=3 w=16: 65536 right halves; with a tail of period<=64: p7:542 p14:684 p28:233

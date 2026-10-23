@@ -106,3 +106,16 @@ Side by side with t0 = 0 (T, tail length T - t0 in the text below):
 - Larger pre-periods push the horizon out, by about 0 to 12 at A=40 for t0=10 and 20, so the periodic tail needed to force a contradiction is roughly 40 to 49 steps at A=40, about the same order as the width.
 - So the t0=0 data in `p2_all_A.txt` is a fair proxy for the "eventually periodic" quantity at moderate pre-periods, but a general t0 (the real "eventually") is not covered. Evidence only; no law found.
 Per the owner, none of this is being sent to Condrey. Repo log only.
+
+## 2026-10-22 (forced left halves for period-1 and period-2 traces)
+Method (`src/forced.c`, `src/forced_run.py`): Rule 30 is left-permutive, so for a prescribed center trace and a right half x_1..x_r there is exactly one left half (cell x_{-k} first affects the center at time k, so each cell is
+forced one at a time). A seed truncated at left radius r keeps the trace for exactly as many steps as the depth of the first forced one beyond r; this is the horizon. Same viewpoint as Condrey's fiber classification.
+Validation: (1) period-1 traces reproduce horizon r+2 and Condrey's extremizer counts (2^r for even r, 2^r - 1 for odd r), r = 2..14. (2) period-2 horizons for r = 2..22 equal the SAT first-UNSAT horizons exactly
+(7,7,7,9,10,10,15,17,17,17,17,17,20,22,26,26,26,36,36,36,36), by an independent method.
+Results (`results/forced_p2_extremizers.txt`, `results/forced_tails_p2.txt`):
+- Extremizer counts for period 2 are irregular at small r (1,1,2,7,11,67,3,1,2,4,7,909,504 for r = 2..14) but double with each width inside a plateau: 101, 203, 406 (r = 16,17,18); 6376, 12762, 25520, 51044 (r = 19..22).
+  Extremizers have small right halves; the horizon is the end of a long zero gap in the forced left half. Example: trace 0101.., right half a single 1 at x_6 has forced left half 1(000000)^infinity, spatially periodic with period 7 (checked to depth 400).
+- Tails: for the constant traces EVERY right half (r = 12) gives an eventually period-2 left tail (Condrey's alternating tails). For the period-2 traces only some right halves do: about 2.4% at r = 12 and again at r = 16 (1603 of 65536),
+  always with tail period 7, 14 or 28 (window: depths 150..300, period <= 64), so at least that fraction. Generic right halves show no period <= 800 up to depth 1600.
+Reading, with caveats: period-2 traces have exceptional fibers with spatially periodic left tails (period 7 times a power of 2), a positive fraction at these widths; the rest look aperiodic. All have infinitely many ones, so they do not
+give a finite seed, consistent with period-2 exclusion. This is NOT a proof, and the "generic" left halves are unclassified. I have not searched the literature for the period-7 structure; check before claiming novelty.
