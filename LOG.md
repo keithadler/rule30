@@ -32,3 +32,11 @@ Status: no solution to any prize problem. Evidence only.
   for A = 2,3,4,5,6,8,10,12,14,16,20,24 (Tmin = 7,7,7,9,10,15,17,17,20,26,36,36).
 - Reading: the core grows roughly with the cone area, not with a constant. No fixed-size local contradiction is visible for p=2.
   Caveat: a different MUS could be smaller; deletion order biases which one is found.
+
+## 2026-10-22 (cores, periods 1, 3, 4)
+- Same tight-horizon MUS analysis (`results/mus_tight_p{1,3,4}.txt`, A = 2..24).
+- p=1: first UNSAT horizon is exactly T = A+2 for every A tested (2..24). |MUS| = 17, 25, 34, 47, 60, 86, 121, 162, 209, 262, 400, 534
+  for A = 2,3,4,5,6,8,10,12,14,16,20,24 (roughly quadratic). Clean law, so a for-all-A statement ("no finite seed has a constant column on [0,A+2]") looks provable.
+- p=3: Tmin = 6,10,10,10,14,17,17,19,24,24,32,32; |MUS| 35..772. p=4: Tmin = 7,8,11,13,14,17,19,20,24,26,36,36; |MUS| 43..906.
+  Both are irregular, with plateaus (equal Tmin for consecutive A) and growing cores.
+- All four periods: core size grows with A (about the cone area). No fixed-size local contradiction for any period tested.
