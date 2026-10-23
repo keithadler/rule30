@@ -1,0 +1,2 @@
+FOUND P=155 (d=31, k=5, j=1) tau=2 shift=124: verified (True, (10, 5))
+done; found 1

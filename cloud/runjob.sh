@@ -6,6 +6,7 @@ case $kind in
       ./forced64 T $1 $2 1500 750 700 $3 $4 | awk '$2!=7&&$2!=14&&$2!=28{print "X",$1,$2} {c[$2]++} END{for(p in c)print "C",p,c[p]}' > $tmp ;;
   H)  ./forced64 H $1 $2 $3 $4 > $tmp ;;
   RS) timeout 3000 python3 reach2.py $1 $2 $3 $4 $5 $6 > $tmp 2>&1 ;;
+  TS) timeout 1500 python3 travel_job.py $1 $2 $3 > $tmp 2>&1 ;;
   ES) timeout 3000 python3 ether_sat.py $1 $1 $2 > $tmp 2>&1 ;;
 esac
 flock out/results.lock sh -c "sed 's/^/$tag | /' $tmp >> out/results.txt; echo done >> out/done.log"

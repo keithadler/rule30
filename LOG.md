@@ -168,3 +168,15 @@ Of the tails with no periodic tail at all (~96%): sampled (w=14, 2400 right halv
 Cloud run, stopped at 34 min / about $4.4 of the $28.82 (balance after: $24.40) because the scan design had the 700-period blind spot and the pods ran ~8x slower per job than this Mac; all 11 pods deleted; the saved partial results are in `results/cloud/` (SUMMARY.txt).
 It did finish: 120/120 ring-size SAT searches P=201..320 (no new alternating-site backgrounds), 4 of 6 depth-700 period-84 checks (all UNSAT), tails w=27 (63/64 and 62/64 chunks), w=28 (101/128 and 109/128), w=29 (23-24/256), horizons r=33 (60/64 chunks each; best 42 for tr3).
 Those tail counts only cover periods <= 700, so they miss the 728 family. Lesson recorded: when a conjecture says "only these", test the detector's limits before counting.
+
+## 2026-10-22 (the family of traveling backgrounds; family search local + cloud)
+Structure found by computing each background's space-time symmetries (`src/travel_sat.py`): the larger ones are TRAVELING patterns, F^tau(x) = x shifted by s, on a ring of size P = k*d, with k alternating sites spaced d apart:
+  84  = 6 x 14  (tau=1, shift -14 per step; cycle 6)     155 = 5 x 31 (tau=2, shift -31 per 2 steps; cycle 10)     728 = 7 x 104 (tau=2, shift -3*104 per 2 steps; cycle 14)     7 (static; tau=4, shift 0; cycle 4).
+Row weights: 84: constant 43; 155: alternating 68/88; 728: alternating 342/389 (density about 0.50).
+SAT search for traveling alternating-site backgrounds with shift a multiple of d (exact: minimal period P, site 0 alternates over the whole cycle, every hit re-verified by simulation), tau in {1,2}:
+- local, d = 2..160, k = 2..12 (`results/travel_sat_d160_k12_p*.txt`): exactly 84, 155, 728 (84 appears twice as the same state).
+- RunPod, d = 161..300 with k = 2..12, and d = 2..160 with k = 13..16 (4,352 jobs, all finished, `results/cloud3/`): NO new backgrounds.
+So within that family the list {84, 155, 728} looks complete, and with the static 7-ether the periodic tails seen are all explained by {7, 155, 728} (84 is never a tail). Limits: tau only 1 and 2 (plus 4 for the 7-ether), shifts only multiples of d, k <= 12 for d > 160, k <= 16 for d <= 160, nothing beyond.
+Wide tail scan (`results/tails_wide_w19_24.txt`, N=3000, periods up to 1500): widths 19..24, 3.3% to 3.7% of right halves have periodic tails, periods {7, 14, 28, 155, 728} only; at width 24, about 610k (tr2) and 549k (tr3) tails.
+Two RunPod incidents: the first batch of five pods disappeared mid-run (removed by something other than my kill timer; another session's perft6-* pods appeared on the account), so I now copy results off the pods every 3 minutes (`cloud/collect3.py`).
+All r30-* pods deleted afterward. Still no bearing on Prize Problem 1.
