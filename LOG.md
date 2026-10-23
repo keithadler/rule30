@@ -71,3 +71,21 @@ Status: no solution to any prize problem. Evidence only.
   nonzero finite Rule 30 orbit is eventually constant, with the same sharp quantitative horizon (maximum constant prefix w+2 for support radius w).
   The ancillary files include a Lean file (Rule30ZeroTail.lean) and a `periodicity_bridge_probe.py`; I have not read them. Our `lean/ConstColumn.lean`
   is an independent re-derivation, not a new result. Do not present it as one.
+
+## 2026-10-22 (originality assessment; read before claiming anything)
+Prior art checked: Condrey, arXiv:2609.09431 (and its ancillary files, including a partial Lean file `Rule30ZeroTail.lean` that states it is not a full formalization
+and does not contain the w+2 horizon bound); Jen 1986/1990 (at most one eventually periodic column); Kopra (width-two). Searches for other Lean formalizations found none
+(a few web and GitHub queries only, not a survey; `dcondrey/rule30` returned 404 when checked).
+
+Not original:
+- Period 1 (constant column) for finite seeds, including the sharp w+2 horizon. Published by Condrey. Our `lean/ConstColumn.lean` is an independent re-derivation whose route
+  is close to his forced-left-half argument. Public repo: keithadler/rule30-constant-column-lean (Apache-2.0), which says exactly this.
+- Cone-of-influence pruning of the SAT encoding (standard). Ring transient/period study (standard, and the 1.5x hypothesis was false). Finite-seed brute-force scan.
+
+Possibly new, unverified, modest:
+1. Exact first-UNSAT horizons T(A,p) from SAT: p=2..16 for A<=16, p=2 for A up to 64 (`results/tmin_table.txt`, `results/period2_minT.txt`). Condrey proves only that H(2,w) >= w grows at least linearly and says a structural account is open;
+   his code has no SAT and no table. CAVEAT: our runs require periodicity from time 0 (no pre-period), so they lower-bound his H(p,w) (eventually periodic) and are not the same quantity. Rerun with a pre-period before sharing.
+2. Minimal-unsatisfiable-core diagnostic for "is there a fixed-size local contradiction": cores grow with the cone area for p=1..4 (`results/mus_*.txt`). Deletion-based, so irreducible but not proven minimum. No prior use on Rule 30 found, but the search was shallow.
+3. Methodological: the nonzero-seed clause creates a fake threshold near T=A. Not a result.
+
+Not shared publicly: items 1 and 2 (not part of the Lean proof; item 1 not yet comparable). Nothing here bears on Prize Problem 1; every nonconstant eventual period remains open.
