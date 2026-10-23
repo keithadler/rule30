@@ -40,3 +40,11 @@ Status: no solution to any prize problem. Evidence only.
 - p=3: Tmin = 6,10,10,10,14,17,17,19,24,24,32,32; |MUS| 35..772. p=4: Tmin = 7,8,11,13,14,17,19,20,24,26,36,36; |MUS| 43..906.
   Both are irregular, with plateaus (equal Tmin for consecutive A) and growing cores.
 - All four periods: core size grows with A (about the cone area). No fixed-size local contradiction for any period tested.
+
+## 2026-10-22 (ring test: is transient about 1.5 x period?)
+- Rule 30 on rings of N cells. `src/ring.c`: exhaustive functional graph for N=3..24 (`results/ring_all.txt`), and the single-cell seed with Brent cycle detection for N=3..40
+  (`results/ring_seed.txt`). Validated against a Python reference (seed N<=20 all match; exhaustive N=10 identical (t,p) histogram).
+- Analysis `src/ring_analysis.py`, plot `results/ring_transient_vs_period.png`.
+- Result: a cloud, and the ratio drifts. Exhaustive set: log t vs log p slope 0.30 (r=0.53). Weighted median t/p by decade of p:
+  109 (p<10), 27, 3.6, 0.39, 0.072, 0.012 (p~1e5). Single seed N<=40: slope 0.78 (r=0.89), median t/p 0.05, max 68.
+  The "t ~ 1.5 p" hypothesis is false on rings. (It was about the SAT horizon offset T-A on open lattices, a different quantity.)
