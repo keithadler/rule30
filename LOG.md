@@ -56,3 +56,12 @@ Status: no solution to any prize problem. Evidence only.
   Mean-over-A offset fits p^0.63 (r=0.991) as well as a line (r=0.988), so linear vs sublinear in p is undetermined.
 - Verdict: the "offset about 1.5 p, independent of A" idea does not hold. No clean law. Stop rule met (the ring test and this table were
   the two chances to find structure; neither did). Rule 30 work paused here. Nothing proved; everything above is evidence only.
+
+## 2026-10-22 (Lean: period-1 theorem)
+- `lean/ConstColumn.lean` (Lean 4.35.0, core only, no Mathlib): theorem `no_const_column`. For any configuration with finite support in [-A,A]
+  that is nonzero, the center column is not constant on times 0..A+2, for every A. Matches the SAT result (first impossible horizon exactly A+2).
+  Proof: constant 1 propagates an alternating pattern leftward until it hits the zero region; constant 0 makes the right neighbor column monotone,
+  gives the recurrence y(k+2)(t) = y(k)(t+2) for the left columns, and forces the whole seed to vanish.
+- Checks: compiles with no `sorry`; `#print axioms` shows only propext, Classical.choice, Quot.sound. No `native_decide`.
+  Sanity examples in the file: the center column of the single cell is 1 1 0 1 1 1 0 0, and the bound is sharp for A=0.
+- Scope: this is the period-1, finite-seed case only. It does not bear on Problem 1 for the single-cell pattern. Not re-checked by an independent kernel.
