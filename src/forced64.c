@@ -46,6 +46,11 @@ int main(int argc,char**argv){
     int best=0; for(int k=N+1;k>=0;k--) if(hist[k]){best=k;break;}
     printf("r=%d tr=%d R=[%llu,%llu) best=%d count=%ld\n",r,tr,(unsigned long long)lo,(unsigned long long)hi,best,hist[best]);
     return 0; }
+  if(!strcmp(argv[1],"Q")){ // Q r tr W lo hi : for every valid right half print "R pattern" where pattern = forced cells at depths r+1..r+W as an integer (bit j = depth r+1+j)
+    int r=atoi(argv[2]),tr=atoi(argv[3]),Wn=atoi(argv[4]); uint64_t lo=strtoull(argv[5],0,10),hi=strtoull(argv[6],0,10); int N=r+Wn+2;
+    for(uint64_t R0=lo;R0<hi;R0+=64){ forced(tr,r,R0,N,L);
+      for(int lane=0;lane<64;lane++){ unsigned pat=0; for(int j=0;j<Wn;j++) pat|=((L[r+1+j]>>lane)&1u)<<j; printf("%llu %u\n",(unsigned long long)(R0+lane),pat); } }
+    return 0; }
   if(!strcmp(argv[1],"G")){ // G r tr lo hi : histogram of the gap = (depth of first forced one beyond r) - r, over nonzero seeds of radius <= r
     int r=atoi(argv[2]),tr=atoi(argv[3]); uint64_t lo=strtoull(argv[4],0,10),hi=strtoull(argv[5],0,10); int N=2*r+60; if(N>MAXN)N=MAXN;
     static long gh[MAXN+4]; 

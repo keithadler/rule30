@@ -1,0 +1,5 @@
+name = "rule30"
+[[lean_lib]]
+name = "ConstColumn"
+[[lean_lib]]
+name = "Reduction"
