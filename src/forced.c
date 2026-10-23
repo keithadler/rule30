@@ -6,8 +6,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#ifndef MAXN
 #define MAXN 400
+#endif
+#ifndef MAXW
 #define MAXW 700
+#endif
 static uint8_t A[MAXN+2][2*MAXN+MAXW+8];
 #define OFF (MAXN+2)
 static inline int rule(int l,int c,int r){return l^(c|r);}
@@ -30,6 +34,13 @@ static void forced(int tr,int w,uint64_t R,int N,uint8_t*L){
 int main(int argc,char**argv){
   if(!strcmp(argv[1],"L")){ int tr=atoi(argv[2]),w=atoi(argv[3]); uint64_t R=strtoull(argv[4],0,10); int N=atoi(argv[5]);
     uint8_t L[MAXN+2]; forced(tr,w,R,N,L); for(int k=1;k<=N;k++) putchar('0'+L[k]); putchar('\n'); return 0; }
+  if(!strcmp(argv[1],"T2")){ // T2 tr w N start maxp lo hi : print R and the smallest period p <= maxp with L[k]==L[k+p] for k in [start,N-p]
+    int tr=atoi(argv[2]),w=atoi(argv[3]),N=atoi(argv[4]),start=atoi(argv[5]),maxp=atoi(argv[6]); uint64_t lo=strtoull(argv[7],0,10),hi=strtoull(argv[8],0,10);
+    static uint8_t L[MAXN+2];
+    for(uint64_t R=lo;R<hi;R++){ forced(tr,w,R,N,L);
+      for(int p=1;p<=maxp&&start+p<N;p++){ int ok=1; for(int k=start;k+p<=N;k++) if(L[k]!=L[k+p]){ok=0;break;}
+        if(ok){printf("%llu %d\n",(unsigned long long)R,p);break;} } }
+    return 0; }
   if(!strcmp(argv[1],"T")){ // tails: forced left halves with an eventually periodic tail (period <= 64 over depths 150..N)
     int tr=atoi(argv[2]),w=atoi(argv[3]); int N=300; uint8_t L[MAXN+2]; long hist[65]; memset(hist,0,sizeof hist); long tot=0;
     for(uint64_t R=0;R<(1ULL<<w);R++){ forced(tr,w,R,N,L); tot++;

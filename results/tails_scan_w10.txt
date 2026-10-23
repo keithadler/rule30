@@ -1,0 +1,8 @@
+tr=2 w=10: 28/1024 right halves with a tail of period<=700 (depth 750..1500); periods: {7: 20, 14: 4, 28: 4}
+tr=3 w=10: 22/1024 right halves with a tail of period<=700 (depth 750..1500); periods: {7: 14, 14: 3, 28: 5}
+tr=2 w=12: 118/4096 right halves with a tail of period<=700 (depth 750..1500); periods: {7: 49, 14: 36, 28: 33}
+tr=3 w=12: 110/4096 right halves with a tail of period<=700 (depth 750..1500); periods: {7: 41, 14: 39, 28: 30}
+tr=2 w=14: 485/16384 right halves with a tail of period<=700 (depth 750..1500); periods: {7: 165, 14: 169, 28: 150, 155: 1}
+tr=3 w=14: 453/16384 right halves with a tail of period<=700 (depth 750..1500); periods: {7: 136, 14: 182, 28: 135}
+tr=2 w=16: 1917/65536 right halves with a tail of period<=700 (depth 750..1500); periods: {7: 691, 14: 628, 28: 593, 155: 5}
+tr=3 w=16: 1751/65536 right halves with a tail of period<=700 (depth 750..1500); periods: {7: 542, 14: 684, 28: 522, 155: 3}

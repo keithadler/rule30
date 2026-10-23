@@ -119,3 +119,15 @@ Results (`results/forced_p2_extremizers.txt`, `results/forced_tails_p2.txt`):
   always with tail period 7, 14 or 28 (window: depths 150..300, period <= 64), so at least that fraction. Generic right halves show no period <= 800 up to depth 1600.
 Reading, with caveats: period-2 traces have exceptional fibers with spatially periodic left tails (period 7 times a power of 2), a positive fraction at these widths; the rest look aperiodic. All have infinitely many ones, so they do not
 give a finite seed, consistent with period-2 exclusion. This is NOT a proof, and the "generic" left halves are unclassified. I have not searched the literature for the period-7 structure; check before claiming novelty.
+
+## 2026-10-22 (the period-7 tails explained; "every tail is 7*2^j" is FALSE)
+Scan `src/tails_scan.py` (`results/tails_scan_w10.txt`): forced left halves for the period-2 traces, depths 750..1500, tail period <= 700. About 2.9% of right halves have a periodic tail
+(w=12: 118 + 110 of 4096 per trace; w=14: 485 / 453 of 16384; w=16: 1917 / 1751 of 65536). Tail periods: 7, 14, 28, and, from w=14, also 155 (1 right half at w=14, 5 and 3 at w=16). So not every periodic tail is 7*2^j.
+Explanation (checked by direct simulation, not proved): the tail row is a Rule 30 state that settles onto a short cycle of the ring of the tail's spatial period.
+- Period 7: the tail state lies ON a length-4 cycle of Rule 30 on the 7-ring (the ring-7 cycles are 1 of length 1, 7 of length 4, 1 of length 63). Some site of such a cycle alternates 0,1,0,1, which is exactly the alternating center trace.
+- Periods 14 and 28: the tail state is a transient preimage of that same length-4 cycle (transients 3..95, cycle always 4). So 14 and 28 are not new backgrounds; they are 7-ether in disguise.
+- Period 155: the tail state is on a length-10 cycle of the 155-ring (returns only after 10 steps, 5 sites alternate, row weights 68/88). A second, different periodic background (ether) with an alternating site.
+- Exhaustive ring search (`src/ringcyc.c`, `results/ring_alternating_cycles.txt`, N = 2..24): the only cycles with an alternating site are the seven length-4 cycles at N = 7 (and their repeats at N = 14, 21). So any other ether has spatial period > 24 (155 is one).
+So the picture: the forced left half of a period-2 trace is either chaotic-looking (about 97%) or settles into a periodic Rule 30 background that carries an alternating site. How many such backgrounds exist is open here (found: 7-ether, 155-ether).
+Literature (shallow, one search): arXiv 2503.19572 ("Spin models from nonlinear cellular automata") tabulates Rule 30 ring orbit periods and lists time periods 63, 4, 1 for L=7, consistent with the ring-7 cycles above. I found nothing connecting these cycles to forced left halves or to Prize Problem 1 or Condrey's period-2 case.
+Do NOT claim novelty. The new-looking bit is the link (alternating-trace left tails = short ring cycles with an alternating site); it is simple enough that it may well be known.
