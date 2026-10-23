@@ -142,3 +142,14 @@ So, on this data, (q, m) IS a function of P, with q dividing P: P in {7,14,28} a
 the tail's spatial period doubles as it sits further from the cycle, as expected of preimages of a periodic state under a left-permutive rule. Limits: only four values of P occur, so "a function of P for every P" is not tested beyond them; the P-free statement
 that holds on all of these tails is "the landing cycle has an alternating site" (earlier check, 4,884 tails; the 7- and 155-ether cycles both verified to have one). Nothing here covers the ~97% of right halves whose left tails are not periodic. No period-84 tail
 appears in the local scan through w=23 even though a period-84 alternating-site cycle exists on the 84-ring (SAT, P<=200); its SAT 'reach' at depth 320 breaks later, so it is not a real tail so far.
+
+## 2026-10-22 (conjecture, with cloud counts so far)
+Conjecture (evidence only, NOT proved): every eventually periodic left tail of the forced left half of a period-2 trace (0101.. or 1010..) is a state that settles onto one of exactly two Rule 30 periodic backgrounds:
+the 7-ether (the length-4 cycles on the 7-ring; tails of spatial period 7, 14 or 28, the latter two being transient preimages) or the 155-ether (a length-10 cycle on the 155-ring; tails of period 155).
+Both are alternating-site cycles (some site flips 0,1,0,1 on the cycle), which is what makes the center trace alternate.
+Evidence:
+- Local bitsliced scan, widths 12..23 (`results/tails64_w17_24.txt`, `results/tails_classify.txt`, `results/landing.txt`): only periods 7, 14, 28, 155; every one lands on an alternating-site cycle; (q, m) is a function of P on the data.
+- RunPod run (`cloud/`, 11 pods, GPU-class pods used only for their vCPUs; partial coverage when this was written, 26 min in): width 27 about 95% of chunks and width 28 about 70%, roughly 15 million periodic tails in all. Periods seen: 7, 14, 28, 155 only (155 about 0.2% of tails).
+- SAT search for alternating-site backgrounds (`src/ether_sat.py`, `results/ether_sat_5_30.txt`, `results/ether_sat_31_200.txt`, and the P=201..320 jobs on the pods): only the 7-ring (cycle 4), 84-ring (cycle 6) and 155-ring (cycle 10), for even cycle lengths up to 40 (up to 16 for P<=30).
+  The 84-ether is NOT a real tail: its SAT 'reach' at depth 320 breaks later, and the depth-700 reach checks (`src/reach2.py`) were UNSAT for (tr2,w22), (tr2,w24), (tr3,w22).
+Not covered: the ~97% of right halves whose left tail is not periodic, cycle lengths above 40, ring sizes above 320, widths above 28. No bearing on Prize Problem 1 or on excluding finite seeds for period 2. Final counts will be added when the pods finish.
