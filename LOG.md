@@ -249,3 +249,11 @@ that every finite seed eventually deviates (`FiniteNeverPeriodic`, equivalent in
 Finding: a small gap for NON-constant periodic targets is generic: every one of these rules, including trivial ones (pure shift), gives gaps of 1 to 10 for the alternating and period 3 to 5 targets. What is special to Rule 30 is that even the CONSTANT targets (zero, one) have finite gaps (Condrey's theorem); in all the other rules some finite seed follows the zero pattern forever (inf).
 So the slow-growth observation is much less diagnostic for Rule 30 than I had implied: it is not evidence of a hidden structure unique to Rule 30. Rule 30's gaps are somewhat larger than the trivial rules' (5-10 vs 1-3 at r=10..18 for 01), but I did not compare growth rates beyond r=18 for other rules.
 Implication for what has been said publicly: the X post's claims remain accurate as stated (a measurement, not a proof), but a short update is warranted: 'other simple rules also show small gaps, so this may be generic rather than special to Rule 30'.
+
+## 2026-10-23 (gap vs width for other rules, r = 14..26)
+Longest gap, per rule and target, r = 14, 18, 20, 22, 24, 26:
+ rule 30  : 01: 6 8 15 13 11 9 | 10: 5 7 16 14 12 10 | 001: 10 6 7 5 5 7 | 011: 7 9 12 10 8 6 | 00101: 3 6 10 8 6 10
+ rule 120 : 01: 5 5 3 7 5 5   | 10: 6 4 4 6 6 4   | 001: 6 5 6 4 5 6   | 011: 3 6 5 5 6 5   | 00101: 4 5 4 4 4 3
+ rule 180 : 01: 1 1 1 1 1 1 | 00101: 1 1 2 1 3 1 ; rule 210: 01: 3 1 3 1 1 3 | 00101: 3 4 2 2 2 1 ; rule 90: 01: 3 1 3 1 1 3 | 00101: 1 1 1 1 3 1
+Reading: Rule 30's gaps are larger than the others' (up to 16 versus 7 for rule 120 and 3 for 90/180/210) and irregular (they rise and fall, matching the staircase of the exact table); rule 120 is flat around 5; the linear/trivial rules stay at 1 to 3.
+So Rule 30 has a larger and more structured gap than the generic baseline, but its growth with r is NOT cleanly distinguishable from the others at r <= 26. Whether the slow growth (9 to 13 over r = 30..56) is specific to Rule 30 is open.
