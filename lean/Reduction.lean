@@ -7,7 +7,11 @@ Everything here is a formal REDUCTION. Nothing in this file proves `GapLemma` (i
 
 * `Problem1NonPeriodic`: the center column of the single-cell pattern is not eventually periodic.
 * `FiniteNeverPeriodic`: no nonzero finite configuration has a center column that is periodic from time 0.
-* `GapLemma`: for each period p there is a G such that no nonzero finite seed of radius r has a p-periodic center column on times 0 .. r + G.
+* `UniformGapLemma`: for each period p there is ONE G such that no nonzero finite seed of radius r has a p-periodic center column on times 0 .. r + G, for every r.
+
+IMPORTANT (correction, 2026-10-23): the measured gap grows slowly with r (about 9 for r = 29..37, 12-13 at r = 55..56, roughly 2*log2 r), so `UniformGapLemma` is probably FALSE as stated.
+The statement the evidence actually supports is weaker: every finite seed eventually deviates from every periodic center column (`FiniteNeverPeriodic`, which is exactly the open question of Condrey and Kopra),
+quantitatively with gap at most about C*log2(r). Only `FiniteNeverPeriodic` is needed for Problem 1; the theorems below are sound reductions either way.
 -/
 
 def Fin' (x : Int → Bool) : Prop := ∃ B : Nat, ∀ i : Int, B < i.natAbs → x i = false
@@ -71,20 +75,20 @@ theorem finite_never_periodic_gives_problem1 : FiniteNeverPeriodic → Problem1N
   have := hper (t0 + t) (by omega)
   rw [show t0 + (t + p) = t0 + t + p by omega]; exact this
 
-/-- the conjecture the numerical evidence points to: for each period p a finite gap G, whatever the seed radius r -/
-def GapLemma : Prop :=
+/-- NOT supported by the data in this uniform form (the gap grows slowly with r); kept because the implication to Problem 1 is formal -/
+def UniformGapLemma : Prop :=
   ∀ p : Nat, 0 < p → ∃ G : Nat, ∀ (r : Nat) (x : Int → Bool), (∀ i : Int, r < i.natAbs → x i = false) → (∃ i, x i = true) →
     ¬ ∀ t, t ≤ r + G → evo x (t + p) 0 = evo x t 0
 
-theorem gap_gives_finite_never_periodic : GapLemma → FiniteNeverPeriodic := by
+theorem gap_gives_finite_never_periodic : UniformGapLemma → FiniteNeverPeriodic := by
   intro hg x p ⟨B, hB⟩ hne hp hall
   obtain ⟨G, hG⟩ := hg p hp
   exact hG B x hB hne (fun t _ => hall t)
 
-/-- so the gap lemma (open) would settle Prize Problem 1 -/
-theorem gap_gives_problem1 : GapLemma → Problem1NonPeriodic := fun h => finite_never_periodic_gives_problem1 (gap_gives_finite_never_periodic h)
+/-- the weaker `FiniteNeverPeriodic` already settles Problem 1 (`finite_never_periodic_gives_problem1`); this is the uniform version -/
+theorem gap_gives_problem1 : UniformGapLemma → Problem1NonPeriodic := fun h => finite_never_periodic_gives_problem1 (gap_gives_finite_never_periodic h)
 
-/-- the period-1 instance of the gap lemma is a theorem: G = 1 works (this is `no_const_column`) -/
+/-- the period-1 instance of the uniform gap lemma IS a theorem: G = 1 works (this is `no_const_column`); for periods >= 2 the uniform form is likely false -/
 theorem gap_period_one : ∃ G : Nat, ∀ (r : Nat) (x : Int → Bool), (∀ i : Int, r < i.natAbs → x i = false) → (∃ i, x i = true) →
     ¬ ∀ t, t ≤ r + G → evo x (t + 1) 0 = evo x t 0 := by
   refine ⟨1, fun r x hz hne hall => ?_⟩
