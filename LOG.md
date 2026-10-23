@@ -257,3 +257,7 @@ Longest gap, per rule and target, r = 14, 18, 20, 22, 24, 26:
  rule 180 : 01: 1 1 1 1 1 1 | 00101: 1 1 2 1 3 1 ; rule 210: 01: 3 1 3 1 1 3 | 00101: 3 4 2 2 2 1 ; rule 90: 01: 3 1 3 1 1 3 | 00101: 1 1 1 1 3 1
 Reading: Rule 30's gaps are larger than the others' (up to 16 versus 7 for rule 120 and 3 for 90/180/210) and irregular (they rise and fall, matching the staircase of the exact table); rule 120 is flat around 5; the linear/trivial rules stay at 1 to 3.
 So Rule 30 has a larger and more structured gap than the generic baseline, but its growth with r is NOT cleanly distinguishable from the others at r <= 26. Whether the slow growth (9 to 13 over r = 30..56) is specific to Rule 30 is open.
+
+## 2026-10-23 (RunPod wave 7 finished and shut down)
+All r30-* pods deleted, spend rate 0, balance $6.56. Final numbers in `results/cloud7/SUMMARY.txt`. Brute force over ALL right halves, both alternating traces: r=36: gap 9 (1.4e11 seeds), r=37: 9 (2.7e11), r=38: 10 (98% of chunks done, 5.4e11 seeds). Other targets (periods 3..10 and random) at r = 24..30: largest gap 14, 13, 12, 11 (partial coverage; 17 to 37 patterns per width).
+Reading: period 2 matches the exact SAT table (9, 9, 10); beyond r=37 it begins to rise slowly.
