@@ -21,3 +21,14 @@ Status: no solution to any prize problem. Evidence only.
 - A free-edge band (cells outside |i|<=w unconstrained) is NOT used: Rule 30 is left-permutive, so it is always satisfiable and says nothing.
 - Period 2, pruned, t0=0 (`results/period2_minT.txt`): first UNSAT horizon T = 7, 15, 26, 41, 76 for A = 4, 8, 16, 32, 64
   (T-A = 3, 7, 10, 9, 12). A=64 took 143 s, the hard part is the instance just at the threshold. A=128 running.
+
+## 2026-10-22 (cores)
+- Correction: the earlier "UNSAT first appears near T = A" is mostly an artifact of the nonzero-seed clause: a seed bit at distance A cannot reach
+  column 0 before time A, so for T < A it can hide the nonzero bit while everything relevant is zero. Only the offset T - A is informative.
+- Minimal unsatisfiable subsets, `src/mus.py` (selector per cell update, per periodicity equation, and the nonzero clause; deletion-based, so
+  irreducible but not necessarily minimum). Period 2.
+  At slack horizon T=3A+8 (`results/mus_p2.txt`): |MUS| = 35, 42, 46, 65, 74, 226, 272, 221, 315, 477, 899 for A = 2,3,4,5,6,8,10,12,14,16,20.
+  At the tight horizon T = first UNSAT (`results/mus_tight_p2.txt`): |MUS| = 41, 46, 51, 60, 74, 183, 206, 220, 279, 438, 793, 868
+  for A = 2,3,4,5,6,8,10,12,14,16,20,24 (Tmin = 7,7,7,9,10,15,17,17,20,26,36,36).
+- Reading: the core grows roughly with the cone area, not with a constant. No fixed-size local contradiction is visible for p=2.
+  Caveat: a different MUS could be smaller; deletion order biases which one is found.
