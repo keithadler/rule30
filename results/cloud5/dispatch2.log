@@ -1,0 +1,8 @@
+waiting for pods to compile and report READY ...
+ready: 5 of 6
+r30-t12 63bam6cq45zjnp 28 vCPU 992 jobs -> ok
+r30-t40 io8exrm8ufkpu9 42 vCPU 1470 jobs -> ok
+r30-t46 jtsi98xtvm7c64 14 vCPU 490 jobs -> ok
+r30-t57 3fecgsummnqaob 32 vCPU 1120 jobs -> ok
+r30-t78 0qj2db6vf6gcu9 8 vCPU 280 jobs -> ok
+dispatched. total jobs 4352 V 124

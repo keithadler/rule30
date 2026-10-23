@@ -1,0 +1,11 @@
+r30-g5 {'id': 'ubj8g3ibqgh9ox', 'vcpu': 9, 'cost': 0.69, 'gpu': 'NVIDIA L40', 'cloud': 'COMMUNITY'}
+r30-g8 {'id': 'vt411ixdnhvbx8', 'vcpu': 10, 'cost': 0.22, 'gpu': 'NVIDIA GeForce RTX 3090', 'cloud': 'COMMUNITY'}
+r30-g12 {'id': 'd5b643niwafcwg', 'vcpu': 24, 'cost': 0.89, 'gpu': 'NVIDIA GeForce RTX 4090', 'cloud': 'SECURE'}
+r30-g16 {'id': 'uuk5ug4pkeg1n7', 'vcpu': 16, 'cost': 0.89, 'gpu': 'NVIDIA GeForce RTX 4090', 'cloud': 'SECURE'}
+r30-g20 {'id': 'r7hf6zmsn6qvlu', 'vcpu': 16, 'cost': 0.89, 'gpu': 'NVIDIA GeForce RTX 4090', 'cloud': 'SECURE'}
+r30-g24 {'id': 'qac63ys3uh4c94', 'vcpu': 16, 'cost': 0.89, 'gpu': 'NVIDIA GeForce RTX 4090', 'cloud': 'SECURE'}
+r30-g28 {'id': 'ju4ancedjrbgvv', 'vcpu': 16, 'cost': 0.89, 'gpu': 'NVIDIA GeForce RTX 4090', 'cloud': 'SECURE'}
+r30-g32 {'id': 'i47c7nvjcgvih7', 'vcpu': 16, 'cost': 0.89, 'gpu': 'NVIDIA GeForce RTX 4090', 'cloud': 'SECURE'}
+r30-g36 {'id': 'ujyetr7t6bo4k2', 'vcpu': 16, 'cost': 0.89, 'gpu': 'NVIDIA GeForce RTX 4090', 'cloud': 'SECURE'}
+r30-g40 {'id': 'itkkwbf9wvue5p', 'vcpu': 16, 'cost': 0.89, 'gpu': 'NVIDIA GeForce RTX 4090', 'cloud': 'SECURE'}
+pods 12 vCPU 219 cost/hr 8.58

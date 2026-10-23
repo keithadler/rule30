@@ -1,0 +1,2 @@
+D=30: 18 cycles; self-check failures 0; alternating-site backgrounds (P, cycle, (alt sites, min period)): []
+D=31: 16 cycles; self-check failures 0; alternating-site backgrounds (P, cycle, (alt sites, min period)): [(155, 10, (5, 155)), (155, 10, (5, 155))]

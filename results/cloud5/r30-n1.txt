@@ -1,0 +1,2 @@
+NL 33 | D=33: 14 cycles; self-check failures 0; alternating-site backgrounds (P, cycle, (alt sites, min period)): []
+NL 31 | D=31: 16 cycles; self-check failures 0; alternating-site backgrounds (P, cycle, (alt sites, min period)): [(155, 10, (5, 155)), (155, 10, (5, 155))]

@@ -180,3 +180,17 @@ So within that family the list {84, 155, 728} looks complete, and with the stati
 Wide tail scan (`results/tails_wide_w19_24.txt`, N=3000, periods up to 1500): widths 19..24, 3.3% to 3.7% of right halves have periodic tails, periods {7, 14, 28, 155, 728} only; at width 24, about 610k (tr2) and 549k (tr3) tails.
 Two RunPod incidents: the first batch of five pods disappeared mid-run (removed by something other than my kill timer; another session's perft6-* pods appeared on the account), so I now copy results off the pods every 3 minutes (`cloud/collect3.py`).
 All r30-* pods deleted afterward. Still no bearing on Prize Problem 1.
+
+## 2026-10-22 (routes to a proof: zero runs; and why 7, 84, 155, 728)
+Hint from Keith: the block sizes d look like (1 + r + r^2) times a power of 2: d = 7 (r=2), 28 or 14 (r=2), 31 (r=5), 104 = 8*13 (r=3); P itself: 84 = 4*21 (r=4), 728 = 8*91 (r=9). 39 of the integers <= 300 have that form (13%), all 5 found d values do (chance ~4e-5), but the family was fixed after seeing the data
+and it is not sufficient: 34 other members <= 300 give no background in the searches. Necessary-looking, not generating.
+Exact shift-register classification (the OR makes the register non-invertible, so each delay has only a handful of cycles):
+- tau=1 backward delays D = 2..29 (`src/nlfsr.c`, results/nlfsr_tau1_D2_26.txt): the ONLY alternating-site background is (D=14, ring 84). Forward shifts 2..27 (`src/nlfsr_fwd.c`): none.
+- tau=2 (F^2, `src/nlfsr2.c`, `src/nlfsr2_check.py`; formula F^2(x)(i) = e^(a|b)^((a^(b|c))|(b^(c|d))) verified by brute force), D = 3..34: ring 84 at D=28, ring 155 at D=31 (two cycles, both ring 155), nothing else. D=31..34 were run on RunPod pods with 100-125 GB RAM (results/cloud5/).
+- 728 needs delay 312 (tau=2) or tau=4 shift 104 on a 108-cell register, out of reach of this method.
+- Cloud extended family search (`results/cloud4/`, about 6,200 of 13,951 jobs when written: all P <= 2000, k <= 16, tau in 1,2,3,4,5,6,8): only 84, 155, 728, each found again at several tau (e.g. 155 at tau 4, 6, 8; 728 at tau 2, 4).
+Zero runs in the forced left halves (period-2 traces) (`forced64 Z`, `forced64 G`):
+- Deep in the left half (depth 800+, w=16, 26M runs) zero-run lengths are geometric: 49.9%, 25.2%, 12.4%, 6.4%, 3.1%, ... exactly like random bits; longest run 25 (about log2 of the sample size).
+- BUT right beyond the seed edge the gap before the next forced 1 has a hard cutoff, far below the random expectation (~r): longest gap r=14: 6, r=18: 8, r=22: 14 (the 3-4% periodic-tail seeds create a shoulder), and 9..13 for r up to 56 from the exact SAT table. So H(2,w) - w looks like about 2*log2(w) + c, not like w.
+- This is not special to alternating traces: for other targets (period 3, 4, 5 and three random traces) the longest gap is also small (2..16 at r = 12..20), longest for alternating. So the 'finite seed cannot follow a long target trace past its own radius' behaviour is general; periodic targets are merely the longest.
+Reading: a proof that H_p(w) < infinity for every p and w would exclude exactly-periodic traces for ALL finite seeds (and, applied to the row at time t0, eventually periodic ones: Problem 1). The data say H_p(w) - w grows like log w, but nothing here proves it. Related literature to read: Rowland, 'Local nested structure in rule 30' (period-doubling of the left diagonals, which would give a natural log).

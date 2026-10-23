@@ -1,0 +1,7 @@
+r30-t3 {'id': 'ojqdy2djhqc2lp', 'vcpu': 8, 'cost': 0.22, 'gpu': 'NVIDIA GeForce RTX 3090'}
+r30-t12 {'id': '63bam6cq45zjnp', 'vcpu': 28, 'cost': 0.22, 'gpu': 'NVIDIA GeForce RTX 3090'}
+r30-t40 {'id': 'io8exrm8ufkpu9', 'vcpu': 42, 'cost': 0.22, 'gpu': 'NVIDIA GeForce RTX 3090'}
+r30-t46 {'id': 'jtsi98xtvm7c64', 'vcpu': 14, 'cost': 0.17, 'gpu': 'NVIDIA RTX A4000'}
+r30-t57 {'id': '3fecgsummnqaob', 'vcpu': 32, 'cost': 0.33, 'gpu': 'NVIDIA RTX A6000'}
+r30-t78 {'id': '0qj2db6vf6gcu9', 'vcpu': 8, 'cost': 0.22, 'gpu': 'NVIDIA GeForce RTX 3090'}
+pods 6 vCPU 132 cost/hr 1.38

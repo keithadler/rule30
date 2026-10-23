@@ -1,0 +1,14 @@
+waiting for pods to compile and report READY ...
+ready: 11 of 11
+r30-g3 u4cblxsy4cfk2w 32 vCPU 1248 jobs -> ok
+r30-g6 4962p1s1obpith 32 vCPU 1248 jobs -> ok
+r30-g8 vt411ixdnhvbx8 10 vCPU 390 jobs -> ok
+r30-g12 d5b643niwafcwg 24 vCPU 920 jobs -> ok
+r30-g16 uuk5ug4pkeg1n7 16 vCPU 608 jobs -> ok
+r30-g20 r7hf6zmsn6qvlu 16 vCPU 608 jobs -> ok
+r30-g24 qac63ys3uh4c94 16 vCPU 608 jobs -> ok
+r30-g28 ju4ancedjrbgvv 16 vCPU 608 jobs -> ok
+r30-g32 i47c7nvjcgvih7 16 vCPU 608 jobs -> ok
+r30-g36 ujyetr7t6bo4k2 16 vCPU 608 jobs -> ok
+r30-g40 itkkwbf9wvue5p 16 vCPU 608 jobs -> ok
+dispatched. total jobs 8062 V 210

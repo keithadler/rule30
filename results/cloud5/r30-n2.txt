@@ -1,0 +1,1 @@
+NL 32 | D=32: 17 cycles; self-check failures 0; alternating-site backgrounds (P, cycle, (alt sites, min period)): []

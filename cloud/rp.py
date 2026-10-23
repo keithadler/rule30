@@ -27,8 +27,8 @@ if __name__ == "__main__":
         for p in call("GET", "/pods"):          # only pods this project created (names start with r30-); never touch other projects' pods
             if p.get("name", "").startswith("r30-"): print("delete", p["id"], p["name"], call("DELETE", "/pods/" + p["id"]))
 GPU_TYPES = ["NVIDIA GeForce RTX 3090", "NVIDIA RTX A4000", "NVIDIA GeForce RTX 3090 Ti", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090", "NVIDIA A40", "NVIDIA RTX A6000", "NVIDIA L40"]
-def create_gpu(name, bundle_path, min_vcpu=24, cloud="COMMUNITY"):
+def create_gpu(name, bundle_path, min_vcpu=24, cloud="COMMUNITY", min_ram=16):
     b64 = base64.b64encode(open(bundle_path, "rb").read()).decode()
     return call("POST", "/pods", {"name": name, "computeType": "GPU", "cloudType": cloud, "gpuTypeIds": GPU_TYPES, "gpuCount": 1,
-        "minVCPUPerGPU": min_vcpu, "minRAMPerGPU": 16, "imageName": "python:3.11", "containerDiskInGb": 20, "volumeInGb": 0, "ports": ["8000/http"],
+        "minVCPUPerGPU": min_vcpu, "minRAMPerGPU": min_ram, "imageName": "python:3.11", "containerDiskInGb": 20, "volumeInGb": 0, "ports": ["8000/http"],
         "env": {"BUNDLE_B64": b64}, "dockerStartCmd": ["bash", "-c", 'echo "$BUNDLE_B64" | base64 -d > /tmp/b.tgz && mkdir -p /work && cd /work && tar xzf /tmp/b.tgz && bash boot2.sh']})
