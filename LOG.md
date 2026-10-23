@@ -261,3 +261,5 @@ So Rule 30 has a larger and more structured gap than the generic baseline, but i
 ## 2026-10-23 (RunPod wave 7 finished and shut down)
 All r30-* pods deleted, spend rate 0, balance $6.56. Final numbers in `results/cloud7/SUMMARY.txt`. Brute force over ALL right halves, both alternating traces: r=36: gap 9 (1.4e11 seeds), r=37: 9 (2.7e11), r=38: 10 (98% of chunks done, 5.4e11 seeds). Other targets (periods 3..10 and random) at r = 24..30: largest gap 14, 13, 12, 11 (partial coverage; 17 to 37 patterns per width).
 Reading: period 2 matches the exact SAT table (9, 9, 10); beyond r=37 it begins to rise slowly.
+
+## 2026-10-23: PUBLIC REPO https://github.com/keithadler/rule30-seed-gap (Apache-2.0) published at the owner's request; private working repo keithadler/rule30 stays private.
