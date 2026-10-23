@@ -1,0 +1,5 @@
+Model name:                              AMD EPYC 7352 24-Core Processor
+total        used        free      shared  buff/cache   available
+Mem:             220          67          58          11         108         152
+Swap:              0           0           0
+24 5400

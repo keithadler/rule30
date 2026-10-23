@@ -1,0 +1,5 @@
+Model name:                           AMD EPYC 7C13 64-Core Processor
+total        used        free      shared  buff/cache   available
+Mem:             251          23         147           0          82         227
+Swap:              0           0           0
+32 5400

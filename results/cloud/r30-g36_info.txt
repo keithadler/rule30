@@ -1,0 +1,5 @@
+Model name:                              AMD Ryzen 9 7950X 16-Core Processor
+total        used        free      shared  buff/cache   available
+Mem:             124          51           5           0          68          73
+Swap:              0           0           0
+16 5400

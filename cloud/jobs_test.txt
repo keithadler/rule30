@@ -1,0 +1,4 @@
+./forced64 T 12 2 1500 750 700 0 4096 > out/test_tails_w12_tr2.txt
+./forced64 T 12 3 1500 750 700 0 4096 > out/test_tails_w12_tr3.txt
+./forced64 H 16 2 0 65536 > out/test_H16_tr2.txt
+python3 ether_sat.py 7 7 8 > out/test_ether7.txt

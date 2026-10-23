@@ -153,3 +153,18 @@ Evidence:
 - SAT search for alternating-site backgrounds (`src/ether_sat.py`, `results/ether_sat_5_30.txt`, `results/ether_sat_31_200.txt`, and the P=201..320 jobs on the pods): only the 7-ring (cycle 4), 84-ring (cycle 6) and 155-ring (cycle 10), for even cycle lengths up to 40 (up to 16 for P<=30).
   The 84-ether is NOT a real tail: its SAT 'reach' at depth 320 breaks later, and the depth-700 reach checks (`src/reach2.py`) were UNSAT for (tr2,w22), (tr2,w24), (tr3,w22).
 Not covered: the ~97% of right halves whose left tail is not periodic, cycle lengths above 40, ring sizes above 320, widths above 28. No bearing on Prize Problem 1 or on excluding finite seeds for period 2. Final counts will be added when the pods finish.
+
+## 2026-10-22 (CORRECTION: the "two ethers" conjecture is false; a third background, period 728)
+The 97% "non-periodic" tails were not all non-periodic: my detector only looked for periods <= 700 (cloud runs: N=1500 depths, window 750..1500). `src/generic_tails.py` sampled right halves without a flagged tail and found a few with a very low
+compression ratio; they have an EXACT periodic tail of spatial period 728 (holds from depth 41 to 3500, 4.8 periods). Rescans with a wider detector (`forced64 T`, N=3000, start 1000, maxp 1500; and N=6000, start 2000, maxp 3500):
+  w=12: 3.9% of right halves have a periodic tail; periods {7, 14, 28, 728} (tr2: 49/36/33/42)
+  w=14: 3.9%; {7,14,28,155,728}  (tr2: 165/169/150/1/151)      w=16: 3.8%; {7,14,28,155,728} (tr2: 691/628/594/5/577)      w=18 (N=3000): 9702 tails (tr2) {7:2790, 14:2458, 28:2316, 155:20, 728:2118}
+The 728 family is about as common as the 7 family. No other period up to 3500 at widths <= 16 (depth 6000).
+The 728 tail lands on its own background: ring-728, transient 0, cycle length 14, 7 alternating sites (spacing 104), row weights alternating 342/389, minimal spatial period 728.
+Backgrounds so far: (P, cycle length) = (7, 4), (155, 10), (728, 14); also (84, 6) exists on the 84-ring but is never a real tail (depth-700 SAT reach UNSAT for tr2 w22, w24, tr3 w22, w24).
+Therefore the earlier statement "exactly two ethers, 7 and 155" and all counts that excluded 728 are superseded; the SAT ether search (P <= 320) could not have seen P=728. The corrected conjecture would be "periodic tails land on one of a small
+family of alternating-site backgrounds (7, 155, 728, ...)" with the family unbounded in what we have checked, so this remains a pattern, not a classification.
+Of the tails with no periodic tail at all (~96%): sampled (w=14, 2400 right halves): density of ones 0.500 (sd 0.015, binomial), incompressible (zlib ratio ~1.07), essentially no ether domains (period-7 windows in ~0.1% of depths). They look random.
+Cloud run, stopped at 34 min / about $4.4 of the $28.82 (balance after: $24.40) because the scan design had the 700-period blind spot and the pods ran ~8x slower per job than this Mac; all 11 pods deleted; the saved partial results are in `results/cloud/` (SUMMARY.txt).
+It did finish: 120/120 ring-size SAT searches P=201..320 (no new alternating-site backgrounds), 4 of 6 depth-700 period-84 checks (all UNSAT), tails w=27 (63/64 and 62/64 chunks), w=28 (101/128 and 109/128), w=29 (23-24/256), horizons r=33 (60/64 chunks each; best 42 for tr3).
+Those tail counts only cover periods <= 700, so they miss the 728 family. Lesson recorded: when a conjecture says "only these", test the detector's limits before counting.

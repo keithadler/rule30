@@ -1,0 +1,5 @@
+Model name:                           AMD EPYC 7532 32-Core Processor
+total        used        free      shared  buff/cache   available
+Mem:             251          31         152           0          69         219
+Swap:              0           0           0
+32 5400

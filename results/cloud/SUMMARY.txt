@@ -1,0 +1,12 @@
+  T w=27 tr=2: 63/64 chunks, periods {7: 1415173, 14: 1234334, 28: 1142149, 155: 5462}
+  T w=27 tr=3: 62/64 chunks, periods {7: 1080719, 14: 1286789, 28: 964383, 155: 5536}
+  T w=28 tr=2: 101/128 chunks, periods {7: 2268751, 14: 1978999, 28: 1831416, 155: 8640}
+  T w=28 tr=3: 109/128 chunks, periods {7: 1900134, 14: 2262055, 28: 1695462, 155: 9594}
+  T w=29 tr=2: 23/256 chunks, periods {7: 516767, 14: 450692, 28: 417591, 155: 1963}
+  T w=29 tr=3: 24/256 chunks, periods {7: 418659, 14: 498084, 28: 373538, 155: 2084}
+  H r=33 tr=2: 60/64 chunks, best so far 40, count at best (partial) 48354240
+  H r=33 tr=3: 60/64 chunks, best so far 42, count at best (partial) 1136640
+  RS 84 6 2 22 20 700 -> P=84 m=6 tr=2 w=22 K=20 T=700: UNSAT (602s)
+  RS 84 6 2 24 20 700 -> P=84 m=6 tr=2 w=24 K=20 T=700: UNSAT (1222s)
+  RS 84 6 3 22 20 700 -> P=84 m=6 tr=3 w=22 K=20 T=700: UNSAT (1550s)
+  RS 84 6 3 24 20 700 -> P=84 m=6 tr=3 w=24 K=20 T=700: UNSAT (1816s)

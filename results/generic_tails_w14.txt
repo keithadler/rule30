@@ -1,0 +1,13 @@
+non-periodic tails: n=2400  density of ones: mean 0.500, sd 0.015, range 0.445..0.556 | zlib ratio mean 1.069 (min 0.707) | density drift between depth halves: mean 0.023 | frac of depths inside exact period-7 windows: mean 0.001 max 0.037; period-155: mean 0.0000 max 0.000
+periodic tails (control): n=240  density of ones: mean 0.504, sd 0.144, range 0.142..0.858 | zlib ratio mean 0.127 (min 0.120) | density drift between depth halves: mean 0.002 | frac of depths inside exact period-7 windows: mean 0.312 max 1.000; period-155: mean 0.0042 max 1.000
+non-periodic outliers (lowest zlib ratio, highest ether-window fraction):
+  tr=2 R=13690 dens=0.472 zlib=0.707 period7-frac=0.000 period155-frac=0.0000
+  tr=2 R=10107 dens=0.472 zlib=0.707 period7-frac=0.000 period155-frac=0.0000
+  tr=2 R=307 dens=0.475 zlib=0.707 period7-frac=0.000 period155-frac=0.0000
+  tr=2 R=10214 dens=0.477 zlib=0.707 period7-frac=0.000 period155-frac=0.0000
+  tr=2 R=1841 dens=0.477 zlib=0.707 period7-frac=0.000 period155-frac=0.0000
+  tr=3 R=3322 dens=0.485 zlib=1.073 period7-frac=0.037 period155-frac=0.0000
+  tr=2 R=12308 dens=0.478 zlib=1.073 period7-frac=0.022 period155-frac=0.0000
+  tr=2 R=4362 dens=0.487 zlib=1.073 period7-frac=0.022 period155-frac=0.0000
+  tr=2 R=7853 dens=0.511 zlib=1.073 period7-frac=0.021 period155-frac=0.0000
+  tr=3 R=8869 dens=0.472 zlib=1.073 period7-frac=0.021 period155-frac=0.0000
