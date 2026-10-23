@@ -1,0 +1,15 @@
+TR w=27 tr=2: 128/128 chunks; periods {7: 1437574, 14: 1253918, 28: 1165501, 155: 5523, 728: 1017343}
+TR w=27 tr=3: 128/128 chunks; periods {7: 1115610, 14: 1328419, 28: 1000063, 155: 5671, 728: 945747}
+TR w=28 tr=2: 256/256 chunks; periods {7: 2875196, 14: 2507750, 28: 2331177, 155: 10953, 728: 2034510}
+TR w=28 tr=3: 256/256 chunks; periods {7: 2231203, 14: 2656553, 28: 2000816, 155: 11221, 728: 1891441}
+TR w=29 tr=2: 436/512 chunks; periods {7: 4896626, 14: 4271845, 28: 3972422, 155: 18510, 728: 3464679}
+TR w=29 tr=3: 442/512 chunks; periods {7: 3852286, 14: 4586096, 28: 3456659, 155: 19243, 728: 3265729}
+TR w=30 tr=2: 68/1024 chunks; periods {7: 763973, 14: 666116, 28: 618464, 155: 2900, 728: 539515}
+TR w=30 tr=3: 60/1024 chunks; periods {7: 522893, 14: 622136, 28: 469408, 155: 2605, 728: 443545}
+tails with a period outside 7/14/28/155/728: none
+GG r=28: 8/8 chunks, longest gap 8, sample 536870912
+GG r=29: 16/16 chunks, longest gap 9, sample 1073741824
+GG r=30: 32/32 chunks, longest gap 9, sample 2147483648
+GG r=31: 64/64 chunks, longest gap 9, sample 4294967296
+GG r=32: 101/128 chunks, longest gap 9, sample 6777995264
+GG r=33: 169/256 chunks, longest gap 9, sample 11341398016
