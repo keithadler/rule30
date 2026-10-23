@@ -65,3 +65,9 @@ Status: no solution to any prize problem. Evidence only.
 - Checks: compiles with no `sorry`; `#print axioms` shows only propext, Classical.choice, Quot.sound. No `native_decide`.
   Sanity examples in the file: the center column of the single cell is 1 1 0 1 1 1 0 0, and the bound is sharp for A=0.
 - Scope: this is the period-1, finite-seed case only. It does not bear on Problem 1 for the single-cell pattern. Not re-checked by an independent kernel.
+
+## 2026-10-22 (literature check on the period-1 theorem)
+- NOT NEW. D. L. Condrey, "Finite Configurations Cannot Generate a Constant Trace in Rule 30", arXiv:2609.09431 (8 Sept 2026) proves that no column of a
+  nonzero finite Rule 30 orbit is eventually constant, with the same sharp quantitative horizon (maximum constant prefix w+2 for support radius w).
+  The ancillary files include a Lean file (Rule30ZeroTail.lean) and a `periodicity_bridge_probe.py`; I have not read them. Our `lean/ConstColumn.lean`
+  is an independent re-derivation, not a new result. Do not present it as one.
