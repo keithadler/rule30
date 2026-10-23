@@ -236,3 +236,8 @@ Next steps worth doing: (1) periods 7..10 at r <= 24; (2) count distinct edge pa
    - `gap_gives_problem1 : GapLemma -> Problem1NonPeriodic` (proved; axioms propext, Quot.sound only), via `FiniteNeverPeriodic` and the facts that the single cell's row at time t0 is finite (radius t0) and nonzero (left edge cell at -t0 is black),
    - `gap_period_one`: the period-1 case of GapLemma holds with G = 1 (from `no_const_column`).
    The reduction is easy and certainly known in spirit; its value is that the statement is now exact and machine-checked. GapLemma itself is open for every p >= 2.
+
+## 2026-10-23 (CORRECTION to the "flat gap" claim)
+The exact SAT table and the cloud brute force agree: the period-2 longest gap is 8-9 for w = 28..37 but then rises slowly: 10 at w=38, 39, 41, 42, 44; 12 at w=45, 47, 48, 51, 54, 56; 13 at w=55 (cloud G: r=38 gives 10). That is about 2*log2(w), NOT flat/bounded.
+Consequences: (1) every public statement must say 'grows very slowly', not 'stays flat'; (2) the Lean `GapLemma` in lean/Reduction.lean asserts ONE G for all radii r; the data suggest that exact statement is false (the gap keeps growing, slowly), so it should be replaced by the weaker, still open, statement
+that every finite seed eventually deviates (`FiniteNeverPeriodic`, equivalent in content to Condrey's open question) together with a log-growth conjecture: gap(w) <= C * log2(w). The reduction theorems `finite_never_periodic_gives_problem1` and `gap_gives_problem1` stay valid but `GapLemma` should not be presented as supported by the data.
