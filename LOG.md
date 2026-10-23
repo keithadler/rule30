@@ -89,3 +89,11 @@ Possibly new, unverified, modest:
 3. Methodological: the nonzero-seed clause creates a fake threshold near T=A. Not a result.
 
 Not shared publicly: items 1 and 2 (not part of the Lean proof; item 1 not yet comparable). Nothing here bears on Prize Problem 1; every nonconstant eventual period remains open.
+
+## 2026-10-22 (period-2 exact horizons for every width 2..56)
+`results/p2_all_A.txt`: first impossible horizon T for a period-2 center column from time 0 (pruned SAT, seed support in [-A,A]); the longest such prefix is T values.
+A: T = 2:7 3:7 4:7 5:9 6:10 7:10 8:15 9..13:17 14:20 15:22 16..18:26 19..28:36 29:38 30:39 31:40 32:41 33:42 34:42 35:43 36:45 37:46 38:48 39:49 40:49 41:51 42:52 43:52 44:54 45:57 46:57 47:59 48:60 49:60 50:60 51:63 52:63 53:64 54:66 55:68 56:68.
+- T is nondecreasing in A (as it must be), a staircase with one long plateau (36 for A=19..28).
+- For A>=29, T-A runs 9,9,9,9,9,8,8,9,9,10,10,9,10,10,9,10,12,11,12,12,11,10,12,11,11,12,13,12: slowly growing, roughly 9 to 12 by A=56.
+- Reading, with caveats: consistent with Condrey's stated lower bound H(2,w) >= w and close to it (within about 12 up to w=56). Not a law: the slow growth of the offset and the plateau are unexplained,
+  and the data assumes periodicity from time 0 (no pre-period), so it lower-bounds his eventually-periodic quantity. Evidence only.
