@@ -1,0 +1,13 @@
+w=12 tr=2: 118 tails
+w=12 tr=3: 110 tails
+w=14 tr=2: 485 tails
+w=14 tr=3: 453 tails
+w=16 tr=2: 1917 tails
+w=16 tr=3: 1751 tails
+w=18 tr=2: 7575 tails
+w=18 tr=3: 6756 tails
+tail period P -> landing (min spatial period q, cycle length m): count; transient range
+  P=7    -> {(7, 4): 6593}   transient 0..1
+  P=14   -> {(7, 4): 6806}   transient 2..10
+  P=28   -> {(7, 4): 5722}   transient 11..124
+  P=155  -> {(155, 10): 44}   transient 0..0

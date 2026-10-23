@@ -131,3 +131,14 @@ Explanation (checked by direct simulation, not proved): the tail row is a Rule 3
 So the picture: the forced left half of a period-2 trace is either chaotic-looking (about 97%) or settles into a periodic Rule 30 background that carries an alternating site. How many such backgrounds exist is open here (found: 7-ether, 155-ether).
 Literature (shallow, one search): arXiv 2503.19572 ("Spin models from nonlinear cellular automata") tabulates Rule 30 ring orbit periods and lists time periods 63, 4, 1 for L=7, consistent with the ring-7 cycles above. I found nothing connecting these cycles to forced left halves or to Prize Problem 1 or Condrey's period-2 case.
 Do NOT claim novelty. The new-looking bit is the link (alternating-trace left tails = short ring cycles with an alternating site); it is simple enough that it may well be known.
+
+## 2026-10-22 (is the landing ring a function of the tail period P?)
+`src/landing.py`, `results/landing.txt`: 29,000+ periodic tails (period-2 traces, right-half widths 12, 14, 16, 18), each run on the ring of its spatial period P to see where it lands:
+  P=7   -> (min spatial period q=7,   cycle length m=4):  6593 tails, transient 0..1
+  P=14  -> (q=7,   m=4): 6806 tails, transient 2..10
+  P=28  -> (q=7,   m=4): 5722 tails, transient 11..124
+  P=155 -> (q=155, m=10):  44 tails, transient 0
+So, on this data, (q, m) IS a function of P, with q dividing P: P in {7,14,28} all land on the 7-ether (the length-4 cycle on the 7-ring), P=155 lands on the 155-ether (length 10). The transient bands for 7, 14, 28 are disjoint and increasing:
+the tail's spatial period doubles as it sits further from the cycle, as expected of preimages of a periodic state under a left-permutive rule. Limits: only four values of P occur, so "a function of P for every P" is not tested beyond them; the P-free statement
+that holds on all of these tails is "the landing cycle has an alternating site" (earlier check, 4,884 tails; the 7- and 155-ether cycles both verified to have one). Nothing here covers the ~97% of right halves whose left tails are not periodic. No period-84 tail
+appears in the local scan through w=23 even though a period-84 alternating-site cycle exists on the 84-ring (SAT, P<=200); its SAT 'reach' at depth 320 breaks later, so it is not a real tail so far.
