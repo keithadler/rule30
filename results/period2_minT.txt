@@ -1,0 +1,5 @@
+p=2 A=4: UNSAT first at T=7  (0s)
+p=2 A=8: UNSAT first at T=15  (0s)
+p=2 A=16: UNSAT first at T=26  (0s)
+p=2 A=32: UNSAT first at T=41  (2s)
+p=2 A=64: UNSAT first at T=76  (143s)

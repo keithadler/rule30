@@ -3,20 +3,26 @@ Rule 30: y = l ^ (c | r).  UNSAT means: no seed of that width looks periodic ove
 import sys, time
 from pysat.solvers import Cadical153
 
-def build(A, T, p, t0, col=0, rule=30):
+def build(A, T, p, t0, col=0, rule=30, prune=False):
     nv = [0]
     def new():
         nv[0] += 1; return nv[0]
     cl = []
     X = {}
     for t in range(T + 1):
-        for i in range(-(A + t), A + t + 1):
+        # prune: a cell at (t,i) can only reach column 0 by time T if |i| <= T-t (exact, not a relaxation)
+        lim = min(A + t, T - t) if prune else A + t
+        for i in range(-lim, lim + 1):
             X[t, i] = new()
-    def get(t, i):  # None means constant 0
-        return X.get((t, i))
+    def get(t, i):  # None means constant 0 (outside the seed's cone)
+        if (t, i) in X: return X[t, i]
+        if abs(i) > A + t: return None
+        raise AssertionError("pruned cell referenced")
     for t in range(T):
         for i in range(-(A + t + 1), A + t + 2):
-            y = X[t + 1, i]
+            y = X.get((t + 1, i))
+            if y is None:
+                continue
             l, c, r = get(t, i - 1), get(t, i), get(t, i + 1)
             if rule == 30:
                 # o = c | r
@@ -38,7 +44,7 @@ def build(A, T, p, t0, col=0, rule=30):
     for t in range(t0, T - p + 1):
         a, b = X[t, col], X[t + p, col]
         cl += [[-a, b], [a, -b]]
-    cl.append([X[0, i] for i in range(-A, A + 1)])  # nonzero seed
+    cl.append([X[0, i] for i in range(-A, A + 1) if (0, i) in X])  # nonzero seed
     return cl, X
 
 def sim(seed, A, T, rule=30):
