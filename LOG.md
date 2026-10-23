@@ -97,3 +97,12 @@ A: T = 2:7 3:7 4:7 5:9 6:10 7:10 8:15 9..13:17 14:20 15:22 16..18:26 19..28:36 2
 - For A>=29, T-A runs 9,9,9,9,9,8,8,9,9,10,10,9,10,10,9,10,12,11,12,12,11,10,12,11,11,12,13,12: slowly growing, roughly 9 to 12 by A=56.
 - Reading, with caveats: consistent with Condrey's stated lower bound H(2,w) >= w and close to it (within about 12 up to w=56). Not a law: the slow growth of the offset and the plateau are unexplained,
   and the data assumes periodicity from time 0 (no pre-period), so it lower-bounds his eventually-periodic quantity. Evidence only.
+
+## 2026-10-22 (period 2 with a pre-period)
+`results/p2_preperiod.txt`: first impossible horizon T when the center column must be period-2 only on [t0, T] (nothing required before t0), t0 = 5, 10, 20, widths A = 2..40.
+Side by side with t0 = 0 (T, tail length T - t0 in the text below):
+- A=40: t0=0: 49, t0=5: 49, t0=10: 55, t0=20: 61.   A=32: 41, 41, 49, 53.   A=20: 36, 36, 38, 46.   A=8: 15, 19, 22, 36.   A=2: 7, 10, 15, 24.
+- For A >= 32 the t0=5 horizon equals the t0=0 horizon (checked A=32..40 except 37, which is +1): a pre-period of 5 does not change the answer at larger widths. For small A it matters a lot (A=8: 15 -> 19).
+- Larger pre-periods push the horizon out, by about 0 to 12 at A=40 for t0=10 and 20, so the periodic tail needed to force a contradiction is roughly 40 to 49 steps at A=40, about the same order as the width.
+- So the t0=0 data in `p2_all_A.txt` is a fair proxy for the "eventually periodic" quantity at moderate pre-periods, but a general t0 (the real "eventually") is not covered. Evidence only; no law found.
+Per the owner, none of this is being sent to Condrey. Repo log only.
