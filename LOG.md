@@ -350,3 +350,9 @@ Question: column 0 is periodic and column -1 is known at odd times only. Is that
 CaDiCaL via `src/mint.py`, period 2, A:T = 57:68 58:69 59:69 60:70 61:74 62:74 63:76 64:76 65:76 66:81 67:81 68:81 69:81 70:83 71:83 72:83 73:84 74:85 75:86 76:87 77:89 78:89 79:90 80:93 81:93 82:97. Horizon never decreases. Gap = T - A between 10 and 15 (15 at A = 66 and 82), still below the 17 at A = 19.
 A = 82 took 12,937 s. Widths 83 to 86 were running for more than three hours each when stopped; 87 to 100 never started. UNSAT answers are not certified.
 The rows 57..82 are appended to the public `results/gap_period2_exact.csv` (not committed when written).
+
+## 2026-11-22 (the Lean files re-checked by Tenet)
+Tenet (github.com/keithadler/tenet, commit 985ab13, C#, built with .NET SDK 10 and run with DOTNET_ROLL_FORWARD=Major because it targets net8.0) on the public repo's compiled files, Lean 4.36.0, `tenet check <file>.olean --all`:
+ConstColumn: 64,948 checked in 669 modules, 0 failed. Reduction: 64,982 in 670, 0 failed. Period2: 64,958 in 670, 0 failed. Repeat: 65,055 in 672, 0 failed. About 11 s each.
+`tenet axioms`: no_const_column: propext, Classical.choice, Quot.sound. finite_never_periodic_gives_problem1, repeat_bound, repeat_bound_alt, two_columns_never_periodic, seed0_two_columns, alt_e_never_periodic: propext, Quot.sound. alt_forces_col4: propext. Same as Lean's `#print axioms` in every case.
+Tenet is the owner's own kernel: a second implementation, not a second party. nanoda was not run (not installed).
