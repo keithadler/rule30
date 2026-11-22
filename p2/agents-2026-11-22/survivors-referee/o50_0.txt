@@ -1,0 +1,10 @@
+a=41 n=1048576 best=75 excess=34 ratio=0.83 cap=0
+a=42 n=1045189 best=77 excess=35 ratio=0.83 cap=0
+a=43 n=2097152 best=73 excess=30 ratio=0.70 cap=0
+a=44 n=2096689 best=87 excess=43 ratio=0.98 cap=0
+a=45 n=4194304 best=79 excess=34 ratio=0.76 cap=0
+a=46 n=4183655 best=85 excess=39 ratio=0.85 cap=0
+a=47 n=8388608 best=87 excess=40 ratio=0.85 cap=0
+a=48 n=8371821 best=83 excess=35 ratio=0.73 cap=0
+a=49 n=16777216 best=93 excess=44 ratio=0.90 cap=0
+a=50 n=16757427 best=97 excess=47 ratio=0.94 cap=0
