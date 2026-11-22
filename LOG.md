@@ -430,3 +430,12 @@ Public repo `lean/Wall.lean` + `lean/WallData.lean` (copied to `lean/` here), ge
 - No sorry. Axioms: propext, Classical.choice, Quot.sound (Classical.choice is new relative to Repeat.lean; it comes in through simp/decide lemmas, not looked into). Build 6 s.
 - Tenet on Wall.olean --all: 65,117 checked in 674 modules, 0 failed; same three axioms for `wallT2_example`.
 The main trap T35 is not formalised (it excludes nothing by itself). Public README, PERIOD2_NOTES.md (new subsection in section 4) and OPEN_QUESTIONS.md updated; nothing committed in either repo.
+
+## 2026-11-22 (the main trap proved in Lean)
+Public repo `lean/Trap.lean` + `lean/TrapData.lean` (copied to `lean/` here), generator `src/p2/mktrap.py`, certificate `results/p2/walls/cert_T35.txt`.
+- Data: the 1,518 states labelled by age = steps since the last event (center 0 and cell 1 = 1): 1,570 labelled states (52 states carry two ages), in ten buckets by age; the center value is the parity of the age.
+- `TClosed` (closed under `wstep` for both values of cell 17; age updated correctly; an event only after age 5 or 9; age never passes 9) and `TLabeled` (at an event: age 0 and cells 2,3,4 = 1,1,0), both by `decide +kernel`.
+- `trap_forever`, `trap_cells` (cells 1..4 = 1110 at every event), `trap_gap` (next event exactly 6 or exactly 10 steps later, none between). Hypothesis: alternating center column only.
+- No sorry; axioms propext, Classical.choice, Quot.sound. Build 9 s. Tenet on Trap.olean --all: 65,146 checked in 676 modules, 0 failed.
+- First attempt with one flat list of 1,570 triples and list membership did not finish in 10 minutes; bucketing by age fixed it.
+Period 2 now stands as two unproved statements: (a) every finite right half ends in the trap or a wall; (b) no finite left half matches a 3/5 sequence the trap allows.
