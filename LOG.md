@@ -356,3 +356,11 @@ Tenet (github.com/keithadler/tenet, commit 985ab13, C#, built with .NET SDK 10 a
 ConstColumn: 64,948 checked in 669 modules, 0 failed. Reduction: 64,982 in 670, 0 failed. Period2: 64,958 in 670, 0 failed. Repeat: 65,055 in 672, 0 failed. About 11 s each.
 `tenet axioms`: no_const_column: propext, Classical.choice, Quot.sound. finite_never_periodic_gives_problem1, repeat_bound, repeat_bound_alt, two_columns_never_periodic, seed0_two_columns, alt_e_never_periodic: propext, Quot.sound. alt_forces_col4: propext. Same as Lean's `#print axioms` in every case.
 Tenet is the owner's own kernel: a second implementation, not a second party. nanoda was not run (not installed).
+
+## 2026-11-22 (two side experiments: XOR of the two sides; horizon by left width and right width)
+1. XOR of the sides (`p2/xorsides.py 3000 1200 200`): six configurations with an alternating column (random right half of width 40 plus its forced left half), times 600..1199, k = 1..200, offsets d = -4..4: x(-k) == x(k+d) in 49.5% to 50.4% of cases at every offset. No relation in bulk.
+   Exact at even times in all 1,800 samples: x(-1) != x(1), x(-2) == x(1) (both known), x(-1) == x(4), x(-2) != x(4), x(-5) == x(3) (observed, not proved; all within five cells, the strip again).
+   On paper: D(k) = x(-k) xor x(k) evolves by Rule 150 plus x(k)x(k+1) + x(-k)x(-k+1), which does not cancel, so D obeys no rule of its own.
+2. Horizon grid (`p2/grid.py 20 150 4`, output `p2/grid_r20_a150.txt`, 73 s). H(a, r) = max over right halves of width <= r, both phases, of the depth of the first forced one beyond a. Diagonal equals the SAT table for w = 2..12.
+   Mean gap H - a for a in 50..150, r = 0..20: 2.2 3.4 3.7 4.8 5.2 6.1 6.8 7.7 8.4 9.6 10.2 10.7 11.2 11.7 12.4 12.7 12.8 13.4 13.6 13.9 14.0. Largest gap per r: 6 10 10 10 10 15 17 17 17 17 17 17 17 17 18 18 18 19 19 19 20.
+   For fixed r the gap is flat in a (r = 8: 8.8, 8.2, 8.6 over three bands of a); for fixed a it saturates once r > a. So the gap is governed by the smaller width. The 17 at w = 19 needs right width 6 only.
