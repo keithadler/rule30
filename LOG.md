@@ -263,3 +263,24 @@ All r30-* pods deleted, spend rate 0, balance $6.56. Final numbers in `results/c
 Reading: period 2 matches the exact SAT table (9, 9, 10); beyond r=37 it begins to rise slowly.
 
 ## 2026-10-23: PUBLIC REPO https://github.com/keithadler/rule30-seed-gap (Apache-2.0) published at the owner's request; private working repo keithadler/rule30 stays private.
+
+## 2026-11-21 (period 2: attempt at a proof; one-sided reduction, right-side language, one Lean lemma; NO proof)
+Code in `p2/`, Lean in `lean/Period2.lean`. Phase 0 means the center column is 0,1,0,1,... from time 0; y = column 1, e(s) = y(2s).
+1. Exact reformulation. With column 0 fixed, the left half-plane evolves on its own (boundary = column 0). An alternating center column is equivalent to:
+   (R1) x_t(-1) = 1 at odd t; at even t, y(t) = not x_t(-1), no condition on the left. The right side adds (R2) e has no two consecutive ones (y(2s)=1 forces y(2s+1)=1, y(2s+2)=0).
+   Sideways formulas (hand-derived, then machine-checked in item 5): column -1 = (not e(s), 1), column -2 = (e(s), e(s+1)), column -3 = (not e(s+1), not e(s+1)), column -4 = (e(s)e(s+1) = 0, e(s+2)) at times (2s, 2s+1).
+2. Left halves compatible with R1+R2 for A steps are counted exactly by Fibonacci numbers (1,2,2,3,3,5,5,8,8,13,... for A = 0,1,2,...; `p2/onesided.c`): the forced left half is a bijective image of the no-11 words e.
+   So an exhaustive search over left halves costs about 1.27^A, not 2^A.
+3. One-sided relaxation (R1+R2 only, right half ignored), `p2/onesided.c`, A <= 56: first-fail horizon T1(A) = 8, 18, 26, 38, 45, 57, 70, 75, 82 at A = 1, 8, 16, 19, 30, 40, 43, 48, 54. T1 >= the SAT horizon, as it must be, and the excess over A grows (7, 10, 19, 27, 28):
+   about what independent coin-flip checks over 1.27^A candidates would give. The gap histogram at A = 55, 56 decays geometrically with no cutoff. So the left side alone has no small-gap structure; the small two-sided gap comes from the right side.
+4. Right-side language (`p2/rightlang.c` brute force to length 13, `p2/rightlang_sat.py` SAT to length 30; the two agree): number of words e of length n that some right half can produce (phase 0):
+   2 3 5 8 12 17 25 36 50 68 91 119 156 199 251 316 393 487 596 721 875 1054 1255 1493 1780 2111 2483 2904 3378 3908. Fibonacci would be 2 3 5 8 13 21 ...; the growth ratio falls from 1.31 (n=13) to 1.157 (n=30) and is still falling.
+   The language is factorial (checked). Zero runs are at most 4 long. It has 237 minimal forbidden words up to length 30 (11, 00000, 101001, 0100101, 010010001, ...), with new ones at every length from 9 on, so it is not given by finitely many forbidden patterns.
+   Whether the growth is subexponential (zero entropy) or exponential with a small base is NOT decided by n <= 30.
+   With the right width unconstrained, the longest zero run in the forced left half after a left edge at A (words of length 30, `p2/forced.py`): 6, 8, 9, 14, 10 at A = 1, 8, 16, 20, 22 and 7 to 9 for A = 26..44.
+5. Lean (`lean/Period2.lean`, core only, `lake build Period2`, axioms: propext): `alt_forces_col4`: if the center column is 0,1,0,1,0 on times t..t+4 then column -4 is 0 at time t. A structural lemma only.
+6. SAT horizons past 56 (CaDiCaL, `src/mint.py`, run in progress when written): A:T = 57:68 58:69 59:69 60:70 61:74 62:74 63:76 64:76 65:76 66:81 67:81 68:81 (gap up to 15 at A = 66; 64:76 matches `results/period2_minT.txt`).
+What was tried for a proof and why it stopped: (a) forced cells on the left that would contradict a finite seed: only finitely deep ones found (column -4), and the one-sided gap is unbounded, so no bounded-window argument exists on the left alone;
+(b) left diagonals: each is eventually periodic with period a power of 2 for every finite seed (immediate from D_d(t+1) = D_{d-2}(t) xor (D_{d-1}(t) or D_d(t))), but column -1 samples each diagonal once, at birth;
+(c) right diagonals: purely periodic, G_d(t+1) = G_d(t) xor (G_{d-1}(t) or G_{d-2}(t)), which forces x_{t-mP}(-mP) = c(t) for P the period of diagonal R+t; a contradiction would need periods below (t-A)/2, and they grow much faster.
+Status: period 2 is NOT proved. The new handle is item 4: a proof would have to characterise the right-side language and show its words never force a finite left half.

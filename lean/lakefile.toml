@@ -3,3 +3,6 @@ name = "rule30"
 name = "ConstColumn"
 [[lean_lib]]
 name = "Reduction"
+
+[[lean_lib]]
+name = "Period2"
