@@ -886,6 +886,31 @@ any subset of rows, including those with a prescribed head and index.
 
 The existence of missing histories at arbitrarily large indices remains open.
 
+### What one permanent seed would imply
+
+[EndpointTotal.lean](EndpointTotal.lean) proves `Endpoint.abundance`.
+If any finite seed survives forever, there is an infinite arithmetic
+progression of top indices with step 16. At each such index at least
+**185,431,544,730 distinct finite seeds** of that same width and head
+survive forever and merge into one later row of the original orbit.
+The common merging time D lies between 308 and 316 ticks. The count
+is exactly C(D) for the chosen endpoint, by `Endpoint.maximal`.
+
+The proof first preserves 1,800 leading bits while prescribing up to
+158 observations, using the 3,800-bit certificate in [EndpointBand.lean](EndpointBand.lean).
+It then prescribes 158 earlier observations while retaining the leading
+100 bits. A legal gap may cross the join. Requiring a reset there would
+only give the product bound 154,603 × 313,701.
+
+[EndpointTest.lean](EndpointTest.lean) reduces the missing-history test
+to exactly 158 steps and two specific leading 1,800-bit patterns.
+For each pattern and each residue modulo 16, one must find arbitrarily
+large free lengths q and some H ≥ 11 excluding every endpoint with that
+pattern above q low bits. In this class any surviving endpoint realizes
+all the legal histories for a compatible head. The required exclusions
+remain open. Regenerate the certificate using
+`python3 gen_endpoint_band.py | cmp - EndpointBand.lean`.
+
 ### Full 16-bit suffix experiment
 
 ```sh
