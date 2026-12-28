@@ -1,5 +1,7 @@
 # B35 mass divergence
 
+[A sharp one-tick boundary](MERGERS.md) gives a strict upper bound at b + 458 and exact finite saturation at b + 459. The remaining test concerns 24 consecutive block starts.
+
 [Counting seeds that reach one row](COUNTING.md) gives a conditional lower bound of 869,922,706,427,835,735 permanent seeds per aligned block of 16 widths. The strict upper bound needed for a contradiction remains open.
 
 This directory uses the official [ZeroCoastBridge](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30ZeroCoastBridge.lean)

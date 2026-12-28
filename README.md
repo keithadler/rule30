@@ -1,5 +1,7 @@
 # Rule 30 in Lean
 
+[A sharp one-tick boundary](mass/MERGERS.md) gives a strict upper bound at b + 458 and exact finite saturation at b + 459. The remaining test concerns 24 consecutive block starts.
+
 This research branch studies whether the Rule 30 center column eventually becomes periodic. **Problem 1 and mass divergence remain open.**
 
 [Counting seeds that reach one row](mass/COUNTING.md) gives a conditional lower bound of 869,922,706,427,835,735 permanent seeds per aligned block of 16 widths. The strict upper bound needed for a contradiction remains open.

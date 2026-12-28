@@ -1,5 +1,7 @@
 # Counting seeds that reach one Rule 30 row
 
+[A sharp one-tick boundary](MERGERS.md) gives a strict upper bound at b + 458 and exact finite saturation at b + 459. The remaining test concerns 24 consecutive block starts.
+
 **Mass divergence remains open.** If one finite seed passes the one-sided B35 test forever, then for every positive n there are at least **869,922,706,427,835,735 × n** distinct permanent seeds in n consecutive aligned blocks of 16 widths that reach a single row on its orbit. The starts have different widths, so they run for different numbers of ticks.
 
 ## The finite upper bound still needed
