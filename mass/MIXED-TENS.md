@@ -1,5 +1,7 @@
 # Mixed histories after the second ten-step gap
 
+[Successive ten-step gaps](DRIFT.md) gives an exact nine-bit test after each departure from the six-step clock and improves the third-ten deadline to **3r + 171**. Unrestricted termination remains open.
+
 **Mass divergence remains open.** For either of the two [5,500-bit headers](SINGLE.md#parallel-header-test-and-credit), a survivor with the second ten-step gap detected before the cutoff must complete a third by **3r + 3,960 observations**. Here r + 50 is the number of free low bits under the header. The third gap can lie beyond the free portion.
 
 ## What the deadline rules out

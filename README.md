@@ -1,5 +1,7 @@
 # Rule 30 in Lean
 
+[Successive ten-step gaps](mass/DRIFT.md) gives an exact nine-bit test after each departure from the six-step clock and improves the third-ten deadline to **3r + 171**. Unrestricted termination remains open.
+
 [Mixed histories after the second ten](mass/MIXED-TENS.md) gives a uniform deadline for a third ten-step gap and a 102-bit restriction on the remaining mass-divergence test. The general case remains open.
 
 [One reset index per parity](mass/SINGLE.md) reduces the 24-start test to arbitrarily late individual starts and one fixed 22-bit residue. Eventual failure remains open.
