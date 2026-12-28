@@ -507,3 +507,12 @@ for budgets 25 and 36 respectively. Proved mass_iff_exits, raise_by_count
 and mass_iff_any_min in Lean. The last criterion incorporates the
 Formalize chat's suggestion to allow any tied minimum. Its unbounded
 hypothesis remains open. No submission made.
+
+## 2026-12-27 (simultaneous B35 failures and density of low-mass returns)
+
+[Rescue and Density](mass/README.md#counting-simultaneous-failures) passed
+the official-kit check. Exactly 37 simultaneous failures through horizon
+100. At every odd horizon some seed within one live cell of the minimum
+fails next. Uniform geometric upper bound on the fraction of low-mass
+later rows using the Formalize chat's spacing idea. The missing result is
+an unbounded supply of failures at the exact minimum initial mass.

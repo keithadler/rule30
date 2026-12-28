@@ -60,3 +60,48 @@ The Python experiment enumerates reset times and reconstructs the row.
 It checks leader retention by forward evolution. It reports changes only.
 At horizon 1 it initializes the leader. Through 100 it records 56 changes,
 19 with unchanged minimum mass. These counts are experimental.
+
+## Counting simultaneous failures
+
+[Rescue.lean](Rescue.lean) uses the official trace-bit flip law. A lightest
+seed at horizon h has no bits above index h−1. If it fails at h+1, adding
+2^h keeps the first h observations and flips exactly the next observation.
+The B35 language always has a continuation, so the new seed passes and
+costs exactly one extra live bit.
+
+Write μ(h) for minimum initial mass among seeds surviving h observations.
+It can rise only by one, precisely when every lightest seed fails together.
+Equivalently, at least one new minimum at h+1 uses bit h. The number of
+simultaneous failures through horizon H equals μ(H), starting from μ(0)=0.
+There are exactly 26 through 72 and 37 through 100. These count changes of
+mass, whereas the 56 leader changes above also include tie changes.
+
+At every odd h a failing seed exists with mass at most μ(h)+1 (odd_near).
+The extra bit may be outside the first h bits. This fact cannot be read
+as a failure of a minimum seed. Arbitrarily late simultaneous failures
+are equivalent to MassDiverges (simultaneous_iff) and remain open.
+
+## How sparse can later rows be?
+
+[Density.lean](Density.lean) uses an empty-band argument from the Formalize
+chat. Consider a seed surviving through s + 6^n + 1 observations. Among
+the 6^n times starting at s, at most 2^r · 5^n rows have at most 1+r live
+bits in their first 3 · 6^n positions (finite_rows). This also bounds
+the number with that few live bits in the entire row. The fraction is at
+most 2^r · (5/6)^n, tending to zero for each fixed r.
+
+The proof pairs blocks 0 and 4, then 1 and 5, among six equal subintervals.
+An empty band above a nonzero prefix cannot occur on both sides of a pair.
+The top bit of the prefix moves into the band before more distant bits
+can interfere. At least two subintervals therefore gain a bit at the wider
+scale. Induction gives the factor five per scale.
+
+For resets with 100 observations remaining, low_returns starts at mass 37.
+In 34 · 6^n ticks, at most 34 · 2^r · 5^n such resets have mass at most
+37+r in the first 102 · 6^n bits. The theorem ready_often supplies a reset
+within ten ticks given enough lookahead.
+
+These bounds apply to later rows. A finite initial seed can grow, so they
+do not rule out a permanent minimum. Formalize also identified the limit
+of using only the edge. While the top bit stays below a band's upper end,
+emptiness of that band just tests whether the top bit reached its lower end.

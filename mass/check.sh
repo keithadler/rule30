@@ -8,5 +8,9 @@ if [ "$(git rev-parse HEAD)" != "$pin" ]; then
   echo "Warning: tested against $pin, checking the supplied revision instead." >&2
 fi
 lake build Ruliology.CellularAutomata.Rule30ZeroCoastBridge Ruliology.CellularAutomata.Rule30PackedReconstruction
-lake env lean "$here/Leader.lean"
-lake env lean "$here/MassFrontier.lean"
+obj=$(mktemp -d)
+trap 'rm -f "$obj/Leader.olean" "$obj/MassFrontier.olean"; rmdir "$obj"' EXIT
+lake env lean -R "$here" -o "$obj/Leader.olean" "$here/Leader.lean"
+lake env lean -R "$here" -o "$obj/MassFrontier.olean" "$here/MassFrontier.lean"
+LEAN_PATH="$obj${LEAN_PATH:+:$LEAN_PATH}" lake env lean "$here/Rescue.lean"
+LEAN_PATH="$obj${LEAN_PATH:+:$LEAN_PATH}" lake env lean "$here/Density.lean"
