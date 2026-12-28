@@ -477,6 +477,48 @@ gives 3 L(v) ≤ n for every endpoint v at that size. Proving that such
 misses occur for unbounded b, even allowing arbitrary n > b + 3 and
 H ≥ n, remains open.
 
+### Counting only arrivals that agree with one source
+
+[FinitePressure.lean](FinitePressure.lean) and [SplitScale.lean](SplitScale.lean)
+integrate Formalize's finite pressure and separate parity arguments.
+The original test passes at n = H = 495 with d = 0 for every N ≤ 125.
+For odd n ≥ 200, H ≥ n and odd origin j, the full count always satisfies
+2 L + 125 ≤ n. The unbounded odd test still needs arbitrarily large N.
+
+[SampleCap.lean](SampleCap.lean) uses one finite source y of the first
+endpoint u at width j. Let C count those arriving widths k ≥ j of the
+same parity as j where y reads one at 2k−j−6. We have C ≤ L. An arrival
+joining the orbit after that observation can contribute to L without
+contributing to C. For H ≥ n the following bounds hold.
+
+| Hypotheses | Bound |
+|---|---|
+| 2^r (j + 1939) ≤ n + 17 | n + r ≤ 3 C + j + 1926 |
+| j even, j ≥ 6, 2^r (j + 35) ≤ n + 27 | 5 C + 2 j + r ≤ 2 n + 4 + 2 (n mod 2) |
+
+For the upper bound, after a sampled reset at width k there is another
+within ten widths. A gap shorter than ten saves at least one unit in
+the score 5 C − 2 n. A run of full gaps forces pairs of ten-tick blocks.
+The official Jen clock forces a saving by width 2k + 27, provided the
+search extends that far. Iterating gives the r term.
+[SampleTest.lean](SampleTest.lean) proves the uniform version for even
+leaders. For any R, if n ≥ 200 and n ≥ 2^(R+6) (R+41), then 5 C + R ≤ 2 n,
+even if the chosen leader and source vary with n.
+
+The theorem `SampleCap.mass_iff` permits replacing the even test by
+3 C ≤ n + d for **one** source of the first endpoint. The odd test
+still uses L. A pass at the explicit scale in `shrink` clears an entire
+smaller table. The even inequality with d = 0 holds for 200 ≤ n ≤ 732,
+so the combined test passes for odd n from 201 through 731 at N = 125.
+These are table bounds, not individual seed rejection deadlines.
+
+The gap between two fifths and one third remains. One possible route
+is to certify arbitrarily large cleared odd widths and arbitrarily large
+cleared even pairs k, k+2 or k, k+4. The two searches are independent.
+For the even test, `SampleCap.pair` allows k ≥ 1886 + ⌈(n+18)/6⌉
+with H large enough for both deadlines. No unbounded family of these
+certificates has been established.
+
 ### Full 16-bit suffix experiment
 
 ```sh

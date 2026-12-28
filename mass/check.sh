@@ -9,7 +9,7 @@ if [ "$(git rev-parse HEAD)" != "$pin" ]; then
 fi
 lake build Ruliology.CellularAutomata.Rule30ZeroCoastBridge Ruliology.CellularAutomata.Rule30PackedReconstruction Ruliology.CellularAutomata.Rule30ConeTip Ruliology.CellularAutomata.Rule30LateTwins
 obj=$(mktemp -d)
-modules="Leader MassFrontier Rescue Plateau EarlyExit Exact Drop ForcedGrowth TwoBits RepairTransfer Parity Returns Adjacent SwitchRepair HeadBand Band500 History History44 ForcedSwitch Residues Deadlines Triple Delay220 Delay223 Pressure Meetings Cut124 CutProof MeetingCap Predictions EvenCap FiniteTransfer OriginWindow OriginCascade OriginLeader OneOrigin EarlyProbe LeaderLoad"
+modules="Leader MassFrontier Rescue Plateau EarlyExit Exact Drop ForcedGrowth TwoBits RepairTransfer Parity Returns Adjacent SwitchRepair HeadBand Band500 History History44 ForcedSwitch Residues Deadlines Triple Delay220 Delay223 Pressure Meetings Cut124 CutProof MeetingCap Predictions EvenCap FiniteTransfer OriginWindow OriginCascade OriginLeader OneOrigin EarlyProbe LeaderLoad FinitePressure SplitScale SampleCap SampleTest"
 cleanup() {
   for name in $modules; do
     rm -f "$obj/$name.olean"
