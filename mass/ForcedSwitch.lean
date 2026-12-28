@@ -155,10 +155,11 @@ private theorem fill (d : Nat) (even : d%2 = 0) (lo : 32 ≤ d) (hi : d ≤ 42) 
   · exact ⟨_,.six (.six (.six (.six .empty))),rfl⟩
   · exact ⟨_,.ten (.ten (.six .empty)),rfl⟩
 
-theorem forced_at_read {y : Nat} (perm : Immortal y) (k : Nat)
+theorem meeting_at_read {y : Nat} (perm : Immortal y) (k : Nat)
     (big : y.log2+1921 ≤ k) (par : k%2 = y.log2%2)
     (mark : readBit y (2*k-y.log2-6) = true) :
-    ForcedAt k := by
+    ∃ x, SwitchParent x k k ∧ Immortal (x+2^k) ∧
+      ∀ m, k+42 ≤ m → iter F (m-k) (x+2^k) = iter F (m-y.log2) y := by
   let r := (k+34-y.log2)/2
   obtain ⟨a,ha,reset,_⟩ := survivesTo_exists_reset_in_five_even_steps y r 1
     (by decide) (perm _)
@@ -171,11 +172,22 @@ theorem forced_at_read {y : Nat} (perm : Immortal y) (k : Nat)
   obtain ⟨b,good,len⟩ := fill d bounds.2.2 (by omega) bounds.2.1
   obtain ⟨u,cu,eu,_⟩ := prepend (nonzero perm) (by omega) live b good d len (by omega)
   rw [show y.log2+t-d = k by omega] at cu
-  apply forced_of_bit (by omega) cu
-  unfold readBit
-  rw [show k-6 = d+(k-6-d) by omega,iter_F_add,eu,← iter_F_add,
-    show t+(k-6-d) = 2*k-y.log2-6 by omega]
-  exact mark
+  have bit : readBit u (k-6) = true := by
+    unfold readBit
+    rw [show k-6 = d+(k-6-d) by omega,iter_F_add,eu,← iter_F_add,
+      show t+(k-6-d) = 2*k-y.log2-6 by omega]
+    exact mark
+  obtain ⟨x,p,live',rfl⟩ := parent_of_bit (by omega) cu bit
+  refine ⟨x,p,live',fun m le => ?_⟩
+  rw [show m-k=d+(m-k-d) by omega,iter_F_add,eu,← iter_F_add,
+    show t+(m-k-d)=m-y.log2 by omega]
+
+theorem forced_at_read {y : Nat} (perm : Immortal y) (k : Nat)
+    (big : y.log2+1921 ≤ k) (par : k%2 = y.log2%2)
+    (mark : readBit y (2*k-y.log2-6) = true) :
+    ForcedAt k := by
+  obtain ⟨x,p,s,_⟩ := meeting_at_read perm k big par mark
+  exact ⟨x,p,s⟩
 
 /-- For any sufficiently late width of the orbit's parity, one of
 that width and the next width of the same parity is forced. -/

@@ -334,7 +334,7 @@ diagonal XOR, and prunes on the fixed 38 bits. At k it requires leading
 110 and a forced tick. It follows each accepted seed with zero higher
 initial bits until rejection. The suffix fixes the parent because k ≥ 38.
 A blank deadline means there were no candidates at that width.
-The program exits with an error if any candidate reaches horizon 256.
+The program exits with an error if any candidate reaches horizon 320.
 
 For k from 38 through 220 the scan counted **18,870,525** candidates.
 All failed by horizon 248. The independent Python forward simulation
@@ -360,3 +360,91 @@ has top three bits 110. The stronger bound is 138 in this case.
 `first_124` proves cleared(k,141) for every k ≤ 123. These results
 upgrade the earlier finite deadline experiment to proofs. They leave
 arbitrarily late windows open.
+
+## Counting widths that reach one common row
+
+The next results use Formalize's idea of counting distinct widths at a
+meeting. Here the count is taken separately for each endpoint. It is
+enough to exclude large counts even if different endpoints together
+account for every width. All the unbounded criteria below remain open.
+
+### Why one third appears
+
+Suppose y survives forever. Put p = floor(log₂ y). For k ≥ p+1921 with
+k and p of the same parity, sample the original trace at time 2k−p−6.
+A one forces a mandatory 8156 repair at k. The construction in
+[ForcedSwitch.lean](ForcedSwitch.lean) now retains the equality of its
+later rows to the original orbit at every common top index m ≥ k+42.
+
+A zero forces the next two samples to be ones. They occur four and eight
+ticks later, both impossible reset gaps. Thus a zero can be charged to a
+group of six consecutive widths containing two hits. A one at the start
+of a group pays for two widths with one hit. This second outcome must
+recur. Otherwise the original trace would reset every twelve ticks.
+Each twelve consists of two gaps of six. The official
+[zero-wall Jen clock](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean)
+bounds how long this periodic stretch can last. From k, the first
+increase in the score (three times the hit count minus the width span)
+is reached by width 2k+17. [Pressure.lean](Pressure.lean) iterates this
+bound and controls the final incomplete group.
+
+### Finite test
+
+Fix n and H. For every k < n and mandatory parent x of width k, take
+the repaired seed x+2^k. Require survival for n+42−k+H observations.
+Group the repairs by their entire row u after n+42−k steps. Let L(u)
+count the **distinct widths** in that group. A width counts once even
+when several of its seeds reach the same row. There are finitely many
+possible endpoints since u < 2^(n+43).
+
+[Meetings.lean](Meetings.lean) proves that if y survives forever, the
+specific row u obtained by advancing y for n+42−p steps satisfies
+
+    n + r ≤ 3 L(u) + p + 1926    whenever    2^r (p + 1939) ≤ n + 17.
+
+This holds for every H. Consequently, to establish mass divergence it
+suffices to find a fixed C and arbitrarily large n with some finite H
+such that every endpoint satisfies 3 L(u) ≤ n+C. The reverse direction
+also holds. The allowance C may be positive. The theorem does not assume
+a uniform death time across different n.
+
+[MeetingCap.lean](MeetingCap.lean) proves an upper bound. With H ≥ 10,
+each nonempty group has just one width parity, since its common future
+contains a zero that must occur at even time for every repair. Applying
+the checked cutoff through width 123 leaves at most one parity among
+the remaining widths. In particular, **3 L(u) ≤ n for every u and every
+n ≤ 370 at H = 141**. The index 370 is a bound on n in this grouped test.
+It does not certify rejection of individual seeds of width 370.
+
+### A second test using predicted origins
+
+For H ≥ n and sufficiently large n, a permanent y would give a nonempty
+endpoint whose arriving widths in the range n+48 ≤ 2k and k < n are
+exactly those satisfying both conditions below.
+
+* k has the parity of p.
+* The trace from u reads one at time 2k−n−48.
+
+The second condition reads the six-back bit on the common future. In
+[Predictions.lean](Predictions.lean), `missing_iff_windows` proves that
+the requested arbitrarily late four-width gaps are equivalent to finding
+arbitrarily large n with some H ≥ n where every nonempty endpoint, for
+each proposed parity, lacks at least one predicted origin.
+
+### Full 16-bit suffix experiment
+
+```sh
+c++ -std=c++17 -O3 -Wall -Wextra mass/switch_scan.cpp -o /tmp/rule30-switch
+/tmp/rule30-switch 224 16 > /tmp/mandatory224.csv
+cmp /tmp/mandatory224.csv mass/mandatory224.csv
+python3 mass/verify_switch.py /tmp/mandatory224.csv 16
+```
+
+[mandatory224.csv](mandatory224.csv) covers k = 16 through 224 with
+leading 10 on the parent, suffix 8156, and immediate rejection of the
+parent. The traversal found 188,885,566 repairs that passed their first
+new tick. Every one was rejected by horizon 256. The independent forward
+check reproduced counts and maxima through 123 and verified every
+displayed witness. [Delay223.lean](Delay223.lean) certifies the width-223
+example surviving through 255 and failing at 256. The new exhaustive
+counts and upper bound through 224 are computational evidence.

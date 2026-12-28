@@ -1,4 +1,4 @@
-// Enumerate inferred seed bits for B35 traces starting with the fixed 38 bits.
+// Enumerate inferred seed bits for B35 traces starting with the specified 16 or 38 bits.
 // Check the zero continuation at every mandatory 110 repair. C++17.
 #include <array>
 #include <cstdint>
@@ -7,12 +7,12 @@
 #include <algorithm>
 
 using Word = std::uint64_t;
-using Bits = std::array<Word,4>;
-constexpr int cap = 256;
+using Bits = std::array<Word,5>;
+constexpr int cap = 320;
 constexpr Word suffix = 0x301c9f8156ULL;
 struct Row { Word count=0; int cutoff=0; Bits witness{}; };
 Row table[cap];
-int limit;
+int limit, width;
 
 bool bit(const Bits& x, int t) { return (x[t/64] >> (t%64)) & 1; }
 
@@ -58,11 +58,11 @@ void visit(int t, int last, const Bits& a, const Bits& b, Bits seed) {
         auto d=base;
         finish(d,t,obs);
         const bool top=bit(d,t);
-        if (t<38 && top!=bool((suffix>>t)&1)) continue;
+        if (t<width && top!=bool((suffix>>t)&1)) continue;
         auto z=seed;
         if (top) z[t/64] |= Word(1)<<(t%64);
         const int reset=obs ? last : t;
-        if (t>=38 && age!=6 && top && bit(seed,t-1) && !bit(seed,t-2)) {
+        if (t>=width && age!=6 && top && bit(seed,t-1) && !bit(seed,t-2)) {
             const int h=death(t+1,reset,d,a);
             Row& r=table[t];
             ++r.count;
@@ -74,10 +74,11 @@ void visit(int t, int last, const Bits& a, const Bits& b, Bits seed) {
 
 int main(int argc,char** argv) {
     limit=argc>1 ? std::atoi(argv[1]) : 200;
-    if (limit<38 || limit>=cap) return 2;
+    width=argc>2 ? std::atoi(argv[2]) : 38;
+    if ((width!=16 && width!=38) || limit<width || limit>=cap) return 2;
     visit(0,0,{},{},{});
     std::puts("k,candidates,first_empty_horizon,repaired_witness_hex");
-    for (int k=38;k<=limit;++k) {
+    for (int k=width;k<=limit;++k) {
         const auto& r=table[k];
         std::printf("%d,%llu,",k,(unsigned long long)r.count);
         if (r.count) {
