@@ -2,6 +2,8 @@
 
 This research branch studies whether the Rule 30 center column eventually becomes periodic. **Problem 1 and mass divergence remain open.**
 
+[Balanced mixed histories](mass/BALANCE.md) gives a linear failure deadline at every width and a pair of disjoint gap patterns that any permanent survivor must produce arbitrarily late.
+
 [After the fifth ten-step gap](mass/CONTINUATION.md) reduces the common continuation to three clock states and proves a sharp deadline at unbounded widths for histories with a long run of six-step gaps. See the [public overview and prior work](https://github.com/keithadler/rule30/tree/main#prior-work).
 
 Proved in Lean: the period-1 case, the reduction to Problem 1, and (2026-11-21) a repetition bound for the two columns beside the center (`lean/Repeat.lean`). The public companion repo is keithadler/rule30-seed-gap. See `LOG.md` for what has been done, `PRIZE_REQUIREMENTS.md` for the bar a submission must clear,

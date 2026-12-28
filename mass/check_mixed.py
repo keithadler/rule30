@@ -8,7 +8,8 @@ here = Path(__file__).resolve().parent
 for generator, module in [
     ("first_ten", "FirstTenBand"), ("ten_cases", "TenCases"), ("ten_suffix", "TenSuffix"),
     ("second_band", "SecondBand"), ("paired", "PairedSuffix"),
-    ("third_band", "ThirdBand"), ("fifth_band", "FifthBand"), ("six_merge", "SixRows")
+    ("third_band", "ThirdBand"), ("fifth_band", "FifthBand"),
+    ("marker_band", "MarkerBand"), ("six_merge", "SixRows")
 ]:
     data = subprocess.check_output([sys.executable, str(here / f"gen_{generator}.py")], cwd=here)
     if data != (here / (module + ".lean")).read_bytes():
