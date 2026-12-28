@@ -11,3 +11,9 @@ prove that every row in T35 under the alternating-center hypothesis
 has a live cell 110 to 140 places left of center. At an event the
 stronger interval 120 to 130 holds. Run `cd lean && lake build TrapEntry`.
 The [log](LOG.md) records the remaining unbounded-width question.
+
+### Mass divergence with the official PrizeKit
+
+[Mass proofs and reproduction](mass/README.md) give exact B35 thresholds
+for budgets 25 and 36, and two equivalences to arbitrarily late failures
+of minimum-mass seeds. Mass divergence remains open.

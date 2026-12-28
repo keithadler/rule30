@@ -498,3 +498,12 @@ minimum deepest one over these truncated reconstructions.
 | 200 | 73217 | 187 |
 
 Only the first two rows have corresponding Lean lower bounds.
+
+## 2026-12-27 (official B35 mass divergence)
+
+See [mass/README.md](mass/README.md). Checked against the unchanged
+WolframInstitute/Rule30PrizeKit d21a0ec. Exact thresholds 72 and 100
+for budgets 25 and 36 respectively. Proved mass_iff_exits, raise_by_count
+and mass_iff_any_min in Lean. The last criterion incorporates the
+Formalize chat's suggestion to allow any tied minimum. Its unbounded
+hypothesis remains open. No submission made.
