@@ -6,6 +6,26 @@
 
 ## Findings
 
+### When two rows can merge
+
+Take two B35 rows x and z that first differ at bit r, counting from zero. Give x an eight-tick head start. If the rows become identical after d more ticks, how small can d be?
+
+**Avoiding consecutive six-tick gaps delays a possible merge by at least 12 ticks.** In one orientation the extra delay is at least 20 ticks. These are necessary conditions, and the proofs use only finite observations.
+
+| Conditions | Earliest tick allowed by the bound |
+| --- | ---: |
+| Both rows survive the test horizon | d ≥ r − 1 |
+| Both also avoid 6,6 in the tested portion | d ≥ r + 11 |
+| Both avoid 6,6 and x has a zero observation at tick r | d ≥ r + 19 |
+
+The table uses r ≥ 104 and a horizon of at least r + 35 observations. The avoidance test checks each reset t ≥ 98 with t + 16 below the horizon. For example, at r = 104, the three lower bounds are 103, 115 and 123. A merge at d = r − 1 forces x to have three consecutive six-tick gaps starting at r − 6, while z starts with a ten-tick gap there.
+
+At **all four final split positions** (100, 102, 104 and 106), even the weaker condition that x alone avoids 6,6 in the tested portion forces d ≥ r + 1.
+
+[Exact hypotheses and proof outline](mass/RECURRENCE.md#eight-tick-merge-bounds) · [Baseline proof](mass/ChainCut.lean) · [Delay proof](mass/ReverseCut.lean)
+
+A later merge or a pair that never merges can still satisfy these bounds. **All-four recurrence and initial mass divergence remain open.**
+
 ### Reset triples recur in pairs
 
 For **any** finite seed that survives forever in the one-sided B35 model, at least one of these two pairs must recur arbitrarily late on the same orbit.
@@ -15,7 +35,7 @@ For **any** finite seed that survives forever in the one-sided B35 model, at lea
 | 6,6 | (10,6,6) and (6,6,10) |
 | 10,10 | (6,10,10) and (10,10,6) |
 
-Exactly one or three recurring triples among these four is impossible. **Whether all four must recur remains open.** Lean reduces that question to two finite tests that must succeed at arbitrarily large scales. One test needs only four nearby indices per parity, two leading patterns and one fixed suffix.
+The number of recurring triples among these four must be two or four. **Whether all four must recur remains open.** Lean reduces that question to two finite tests that must succeed at arbitrarily large scales. One test needs only four nearby indices per parity, two leading patterns and one fixed suffix.
 
 [Proof guide](mass/RECURRENCE.md) · [Lean theorems](mass/FourTriples.lean)
 
@@ -80,7 +100,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 65 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
+The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 73 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
 
 ## More results and experiments
 

@@ -1,3 +1,4 @@
+import ReverseCut
 import SparseChain
 import Frontier265
 import HeadSharp
@@ -83,3 +84,12 @@ end Repeat84
 #print axioms MixedClock.after_tail
 #print axioms MixedClock.break_four
 #print axioms MixedClock.break_mass
+
+#print axioms Frame80.cut8
+#print axioms Frame80.link_break
+#print axioms Frame80.forced_face
+#print axioms Frame80.delayed_merge
+#print axioms Frame80.finite_delay
+#print axioms Frame80.reverse_tens
+#print axioms Frame80.no_short_link
+#print axioms Frame80.all_final_positions

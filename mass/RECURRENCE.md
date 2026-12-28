@@ -63,3 +63,32 @@ In the [chain test](README.md#branching-and-mixed-schedules), replace the separa
 For a missing double, both reconstructed rows must still avoid that double from observation index 98 until the test horizon, counting only starts t with t+16 < H. [ForkChain.lean](ForkChain.lean) retains the time at which a reconstructed row joins the source orbit. That time is at most 98, so the restriction transfers to every link.
 
 The equivalence `break_four` requires successful breaks in both missing-double cases for each representative head at arbitrarily large starting indices. The unrestricted equivalence `break_mass` uses the same test with both doubles allowed. The proofs establish these equivalences. The required unbounded exclusions remain open.
+
+## Eight-tick merge bounds
+
+Let F be the one-sided update. Suppose x and z agree in their lowest r bits and differ at bit r. The observations first differ at time r. An eight-tick merge at d means F applied d + 8 times to x equals F applied d times to z. Equality persists under subsequent updates.
+
+[Frame80.cut8](ChainCut.lean) assumes r ≥ 12 and survival for r + 24 observations of x and r + 16 of z. It proves d ≥ r − 1. In particular the comparison at ticks 106 and 98 cannot witness a merge for any of the four final split positions 100, 102, 104 and 106.
+
+[ReverseCut.lean](ReverseCut.lean) uses the common reset at r − 6. Two rows with distinct observations at r must make opposite choices of gap at this reset. The proof checks the admissible words around that choice and compares observations eight ticks apart.
+
+| Theorem | Implication |
+| --- | --- |
+| `forced_face` | If d ≤ r, the gaps in x from r − 6 are 6,6,6. The corresponding first gap in z is 10. |
+| `reverse_tens` | If x reads one at r and d ≤ r + 6, the first two gaps in x from r − 6 are 10,10. |
+| `delayed_merge` | If neither local word contains 6,6, then d ≥ r + 11. If x reads zero at r, then d ≥ r + 19. |
+
+These three statements use r ≥ 12 and survival for r + 31 observations of x and r + 23 of z. The two local words start at r − 6 and have lengths 37 and 29 respectively. A double six is witnessed by three zeros spaced six ticks apart, all within the word.
+
+For the [chain tests](#tighter-chain-tests), `finite_delay` gives both delay bounds directly when r ≥ 104, H ≥ r + 35 and neither row is rejected by the missing-6,6 test at H. The restriction r ≥ 104 ensures the entire comparison starts at or after tick 98. For r = 100 or 102, the common reset is earlier, so the same argument needs additional information. No sharpness claim is made for the two delay bounds.
+
+The weaker bound `all_final_positions` covers r ≥ 98, including all four final positions. It needs H ≥ r + 31, survival of z and only the missing-6,6 test on x. A merge by d = r would force a second and third six-tick gap in x starting at r itself. That double is visible even when the first reset falls before 98.
+
+| First differing bit r | Baseline d | Only x avoids 6,6 | Both avoid 6,6 | Both avoid 6,6 and x reads zero at r |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | ≥ 99 | ≥ 101 | ≥ 101 | ≥ 101 |
+| 102 | ≥ 101 | ≥ 103 | ≥ 103 | ≥ 103 |
+| 104 | ≥ 103 | ≥ 105 | ≥ 115 | ≥ 123 |
+| 106 | ≥ 105 | ≥ 107 | ≥ 117 | ≥ 125 |
+
+The table assumes H ≥ r + 35 throughout. Entries are proved lower bounds.

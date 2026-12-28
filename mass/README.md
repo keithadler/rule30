@@ -1,5 +1,7 @@
 # B35 mass divergence
 
+[Eight-tick merge bounds](RECURRENCE.md#eight-tick-merge-bounds) give a finite obstruction to early synchronization. The checked cases include the extra 12- and 20-tick delays when the double gap 6,6 is absent.
+
 This directory uses the official [ZeroCoastBridge](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30ZeroCoastBridge.lean)
 and [PackedReconstruction](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PackedReconstruction.lean)
 directly. These are local extensions. They assume the full B35 trace test,
