@@ -2,6 +2,8 @@
 
 This research branch studies whether the Rule 30 center column eventually becomes periodic. **Problem 1 and mass divergence remain open.**
 
+[Unbalanced mixed histories](mass/GROWTH.md) gives a finite lower bound on observation variety and shows when a survivor must exhibit large drops in the frequency of ten-step gaps.
+
 [Balanced mixed histories](mass/BALANCE.md) gives a linear failure deadline at every width and a pair of disjoint gap patterns that any permanent survivor must produce arbitrarily late.
 
 [After the fifth ten-step gap](mass/CONTINUATION.md) reduces the common continuation to three clock states and proves a sharp deadline at unbounded widths for histories with a long run of six-step gaps. See the [public overview and prior work](https://github.com/keithadler/rule30/tree/main#prior-work).

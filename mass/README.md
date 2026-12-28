@@ -6,6 +6,8 @@ directly. These are local extensions. They assume the full B35 trace test,
 including consecutive gaps of 3. No T35 membership or eastern realization
 is required. The general conjecture remains open.
 
+[Unbalanced mixed histories](GROWTH.md) gives a finite lower bound on observation variety and shows when a survivor must exhibit large drops in the frequency of ten-step gaps.
+
 [Balanced mixed histories](BALANCE.md) gives a linear failure deadline at every width and a pair of disjoint gap patterns that any permanent survivor must produce arbitrarily late.
 
 [After the fifth ten-step gap](CONTINUATION.md) gives the three-state test, the sharp deadline and the remaining mixed histories.
