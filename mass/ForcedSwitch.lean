@@ -37,7 +37,7 @@ private theorem glue (w : List Bool) (choice : Blocks w)
       · exact ⟨ih.1,by simp [block10]⟩
       · simp [accept] at ih
 
-private theorem extend {x d : Nat} {b : List Bool} (choice : Blocks b)
+theorem extend {x d : Nat} {b : List Bool} (choice : Blocks b)
     (tr : trace x d = past b) (live : Immortal (iter F d x)) : Immortal x := by
   intro h
   apply survivesTo_mono (show h ≤ d+(h+1) by omega)

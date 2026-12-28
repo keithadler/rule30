@@ -519,6 +519,65 @@ For the even test, `SampleCap.pair` allows k ≥ 1886 + ⌈(n+18)/6⌉
 with H large enough for both deadlines. No unbounded family of these
 certificates has been established.
 
+### Leading 100 bits and trailing 80 bits
+
+[Odd34.lean](Odd34.lean), [Odd80.lean](Odd80.lean) and
+[OddDescent.lean](OddDescent.lean) integrate Formalize's suffix and
+finite descent proofs. Every permanent source with odd highest bit j
+would produce twelve repairs at every odd width k ≥ j+4714. The
+80-bit suffixes are distinct. The repairs meet after 90 to 98 ticks.
+
+[Outer100.lean](Outer100.lean) extends the verified band to 1,200 bits
+and prescribes 100 ticks of history while preserving the outer 100 bits.
+Regenerate the extension with `python3 gen_band1200.py | cmp - Band1200.lean`.
+[Frame80.lean](Frame80.lean) proves that for either parity, at every
+marked width k ≥ j+5173 of matching parity, all twelve repairs can also
+have the exact leading 100 bits of the original orbit at width k.
+Marked means that the source reads one at time 2k−j−6.
+
+[FramePhase.lean](FramePhase.lean) proves the leading pattern is one
+of eight possibilities and repeats after eight widths. For each base
+width b and each possible pattern h, search at widths k = b + 8r.
+Each pattern may use a different r, suffix and deadline. A block at
+(k,h) rules out one prescribed suffix for that pattern by a finite
+deadline. The exact phase criterion asks for the following.
+
+* Odd b requires a block at (k,h).
+* Even b also requires a block two or four widths later with the
+  corresponding advanced pattern. Two resets cannot be four or eight
+  ticks apart.
+
+[PhaseCounts.lean](PhaseCounts.lean) identifies the odd condition with
+unbounded odd-origin deficits and the even condition with the sampled
+one-third test at arbitrarily large sizes. The two searches may use
+different sizes and observation horizons.
+
+### Checked range for the restricted tests
+
+[FrameCut.lean](FrameCut.lean) fixes the suffix 593562502978903736287574
+modulo 2^80. For a seed of highest index k, its outer 100 bits must be
+in the verified eight-element set. Every such seed with k ≤ 210 fails
+by observation 230. The checker reconstructs the unknown lower bits
+from legal traces and appends each possible high part. The cutoff
+applies only with both restrictions.
+
+[FrameTests.lean](FrameTests.lean) defines Fits(k,H) by these restrictions
+and survival through H. The theorem `tests_iff` proves that both tests
+below together, at unbounded scales, are equivalent to MassDiverges.
+
+| Test | Finite result | Remaining target |
+|---|---|---|
+| O counts odd k below n satisfying Fits(k,H), across all endpoints | 2 O + 210 + (n mod 2) ≤ n for n ≥ 211 and H ≥ 230 | For every N find n > N and H ≥ n with 2 O + N ≤ n |
+| Use C only for even entries j satisfying Fits(j,H) | 3 C ≤ n for n ≤ 1260 and H ≥ max(n,230) | Obtain this bound at arbitrarily large n with H ≥ n |
+
+In the even test, Fits is a condition on the index. The witness can
+differ from the source used to compute C. In the odd test, O counts
+widths admitting a seed, even if it is not a mandatory repair.
+These restrictions preserve any hypothetical permanent obstruction
+at sufficiently late widths. The checked cutoff 210 is below the
+threshold for applying the new history construction to force descent.
+The asymptotic gap and the unbounded odd deficit remain open.
+
 ### Full 16-bit suffix experiment
 
 ```sh
