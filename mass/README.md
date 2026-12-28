@@ -35,6 +35,12 @@ The proof checks that the low 17 bits of each of the eight possible 100-bit head
 
 The [outer 1200-bit certificate](Band1200.lean) places the high end of the row in a list of 16 possibilities. For shift 325, each possibility already disagrees at one of the first four comparisons, counting from the low end of that band. The spatial bounds apply to any nonzero seed. [GapPairs.lean](GapPairs.lean) uses B35 acceptance to turn them into the pair test above. These bounds are sufficient for the test. Their sharpness is unknown.
 
+## Individual triple recurrence
+
+[Proof guide and remaining cases](RECURRENCE.md) · [FourTriples.lean](FourTriples.lean) · [Screen264.lean](Screen264.lean) · [Frontier265.lean](Frontier265.lean)
+
+At least two of the four mixed triples recur on every infinite B35 survivor. The two unresolved cases are eventual avoidance of 6,6 or of 10,10. The leading-pattern and suffix checks now exclude index 264 and below in the reduced search. The bound of 181 observations over indices 233 through 264 is sharp.
+
 ## Six-step histories
 
 [Sharp deadlines and the 84-bit reduction](SIX_STEP.md) cover an infinite family of unmatched seeds. The [two-pattern reduction](PhaseWitness.lean) describes the remaining survival question.

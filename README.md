@@ -6,9 +6,22 @@
 
 ## Findings
 
+### Reset triples recur in pairs
+
+For **any** finite seed that survives forever in the one-sided B35 model, at least one of these two pairs must recur arbitrarily late on the same orbit.
+
+| If this double recurs | Both of these triples recur |
+| --- | --- |
+| 6,6 | (10,6,6) and (6,6,10) |
+| 10,10 | (6,10,10) and (10,10,6) |
+
+Exactly one or three recurring triples among these four is impossible. **Whether all four must recur remains open.** Lean reduces that question to two finite tests that must succeed at arbitrarily large scales. One test needs only four nearby indices per parity, two leading patterns and one fixed suffix.
+
+[Proof guide](mass/RECURRENCE.md) · [Lean theorems](mass/FourTriples.lean)
+
 ### What a counterexample would have to do
 
-The search for an infinite B35 survivor now starts at **highest live bit index 257** among two selected leading patterns with a fixed suffix and extra predecessor conditions. The [finite check](mass/PackedRange.lean) rules out indices 233 through 256 by observation 174. [A seed at index 248](mass/PackedSharp.lean) passes 173.
+The search for an infinite B35 survivor now starts at **highest live bit index 265** among two selected leading patterns with a fixed suffix and extra predecessor conditions. The [finite check](mass/Screen264.lean) rules out these heads and the fixed suffix at indices 233 through 264 by observation 181. [A seed at index 264](mass/Frontier265.lean) passes 180, so the uniform deadline is sharp.
 
 Every such infinite survivor would have to show **both directions of change** between the first and third gaps in a run of three consecutive reset gaps. From any starting time, both rows below must occur again.
 
@@ -61,7 +74,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 39 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
+The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 54 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
 
 ## More results and experiments
 

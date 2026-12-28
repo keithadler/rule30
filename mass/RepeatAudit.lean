@@ -1,3 +1,4 @@
+import Frontier265
 import HeadSharp
 import CombinedFrontier
 import DirectedTriple
@@ -53,3 +54,19 @@ end Repeat84
 #print axioms MixedClock.both_directions
 #print axioms Frame80.combined_failure
 #print axioms Frame80.directed_failure
+
+#print axioms Frame80.synchronized
+#print axioms MixedClock.paired
+#print axioms MixedClock.flanks
+#print axioms MixedClock.four_iff
+#print axioms MixedClock.sparse_windows
+#print axioms MixedClock.low
+#print axioms MixedClock.recurrence_iff
+#print axioms MixedClock.mass_split
+#print axioms MixedClock.screen_hit
+#print axioms MixedClock.four_screens
+#print axioms PackedHeads.through264
+#print axioms PackedHeads.screens
+#print axioms PackedHeads.sharp264
+#print axioms Frame80.frontier265
+#print axioms Frame80.mass_iff_screens

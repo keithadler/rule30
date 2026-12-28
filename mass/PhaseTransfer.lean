@@ -10,11 +10,11 @@ whose leading cell is optional. -/
 def ClearAt (k h v D : Nat) := ∀ u : Nat, u ≠ 0 → u.log2=k →
     u >>> (k-99)=h → u%2^80=v → ¬SurvivesTo u D
 
-theorem transport {y k D v : Nat} (nz : y ≠ 0) (big : y.log2+5173 ≤ k)
+theorem synchronized {y k D v : Nat} (nz : y ≠ 0) (big : y.log2+5173 ≤ k)
     (par : k%2=y.log2%2) (mem : v ∈ Odd80.codes)
     (s : SurvivesTo y (k-y.log2+max 99 D)) :
     ∃ u : Nat, u ≠ 0 ∧ u.log2=k ∧ u >>> (k-99)=headAt y k ∧
-      u%2^80=v ∧ SurvivesTo u D := by
+      u%2^80=v ∧ SurvivesTo u D ∧ iter F 98 u = iter F (k-y.log2+98) y := by
   let r := (k+90-y.log2)/2
   obtain ⟨i,hi,z,_⟩ := survivesTo_exists_reset_in_five_even_steps y r 1
     (by decide) (survivesTo_mono (by unfold r; omega) s)
@@ -45,13 +45,24 @@ theorem transport {y k D v : Nat} (nz : y ≠ 0) (big : y.log2+5173 ≤ k)
   have top := Top_iter (top_log2 nz) t
   rw [← meet] at top
   have size := Top_unique (Top_iter (top_log2 unz) d) top
-  refine ⟨u,unz,by omega,head,low,survivesTo_mono (show D ≤ d+L by unfold L; omega) ?_⟩
+  refine ⟨u,unz,by omega,head,low,survivesTo_mono (show D ≤ d+L by unfold L; omega) ?_,?_⟩
+  case refine_2 =>
+    rw [show 98=d+(98-d) by omega,iter_F_add,meet,← iter_F_add]
+    rw [show t+(98-d)=k-y.log2+(d+(98-d)) by omega]
   unfold SurvivesTo
   rw [trace_add,tr,meet]
   unfold past
   rw [List.append_assoc block10 block6]
   exact (OddDescent.glue _ (.ten (.six (Odd80.combine hw ht))) _ ok
     (fun a => pos ((trace_length _ _).symm.trans (congrArg List.length a)))).1
+
+theorem transport {y k D v : Nat} (nz : y ≠ 0) (big : y.log2+5173 ≤ k)
+    (par : k%2=y.log2%2) (mem : v ∈ Odd80.codes)
+    (s : SurvivesTo y (k-y.log2+max 99 D)) :
+    ∃ u : Nat, u ≠ 0 ∧ u.log2=k ∧ u >>> (k-99)=headAt y k ∧
+      u%2^80=v ∧ SurvivesTo u D := by
+  obtain ⟨u,nzU,size,head,low,surv,_⟩ := synchronized nz big par mem s
+  exact ⟨u,nzU,size,head,low,surv⟩
 
 /-- Two representatives of the two cycles under two steps. -/
 def reps : List Nat := [992145261121046494135603373358,1101337690433202424432760815348]
