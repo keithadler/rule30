@@ -841,6 +841,51 @@ This witness concerns the first row only. Unrestricted mixed histories
 remain open from index 265. Regenerate the 1800-bit band certificate with
 `python3 gen_chain_band.py | cmp - ChainBand.lean`.
 
+### Short chains and missing histories
+
+All results in this section are in the Lean namespace `ResetCount`.
+A reset endpoint Y has low bit zero. A legal history of length d between
+resets consists of complete blocks of length 6 or 10. Their number C(d)
+satisfies C(0) = 1 and C(d) = C(d−6) + C(d−10) for positive d, with
+negative arguments contributing zero.
+
+The theorem `ResetCount.exact_iff` in
+[ResetFiber.lean](ResetFiber.lean) proves that C(d) distinct rows
+surviving d+11 observations and reaching the same reset endpoint after d
+ticks exhaust all legal histories. Each history has at most one such row
+by joint injectivity of the trace and endpoint. The bound also holds for
+any subset of rows, including those with a prescribed head and index.
+
+* [ShortPropagation.lean](ShortPropagation.lean) proves that a
+  `FiniteRun.Common` chain at starting index k ≥ 1209 and horizon T forces
+  at least 750 distinct survivors at **every** index k+8u+8 with
+  8u+117 ≤ T. They survive T−8u−8 observations and share a settled row
+  at tick 98. Those shared rows lie on one orbit. This holds even for
+  N = 0 and u beyond the last chain step.
+* [FullScreen.lean](FullScreen.lean) proves a stronger result for
+  i ≥ k+7912 with i ≡ k modulo 8. For either representative head,
+  survival through i−k+158+H forces a common reset endpoint Y and
+  an even D from 150 through 158. At indices i+8u for u = 0,1,2,3
+  there are C(D−8u) distinct rows reaching Y in D−8u ticks and surviving
+  H more observations. At i this gives at least 154,603 rows, including
+  at least 230 per prescribed 80-bit suffix. The per-suffix bound is
+  C(D−74) because the first six observations after tick 74 are shared
+  by both block types.
+* [MissingHistory.lean](MissingHistory.lean) gives an equivalent test
+  for mass divergence. For each representative head and residue modulo 8,
+  find arbitrarily large i of that residue and some H ≥ 11 such that
+  for every even D in [150,158] and every reset endpoint Y, at least
+  one legal length-D history is missing among rows of that head and
+  index reaching Y and surviving D+H observations. The missing word can
+  depend on D and Y. The theorem `break_chain` excludes every aligned
+  chain starting at 99 ≤ k ≤ i−7912 at horizon i−k+158+H.
+* [FullBarrier.lean](FullBarrier.lean) constructs simultaneous families
+  for both choices of head whenever i ≥ 1799 and 11 ≤ H ≤ i−1641.
+  It takes D = 158 and realizes all 313,701 histories at i. Consequently
+  the missing-history test must go strictly beyond that range.
+
+The existence of missing histories at arbitrarily large indices remains open.
+
 ### Full 16-bit suffix experiment
 
 ```sh
