@@ -2,7 +2,7 @@
 
 This research branch studies whether the Rule 30 center column eventually becomes periodic. **Problem 1 and mass divergence remain open.**
 
-[Unbalanced mixed histories](mass/GROWTH.md) gives a finite lower bound on observation variety and shows when a survivor must exhibit large drops in the frequency of ten-step gaps.
+[Unbalanced mixed histories](mass/GROWTH.md) applies factor counts to the frequency of ten-step gaps. [Prior work](mass/GROWTH.md#prior-work-and-attribution) includes a stronger general counting bound by @jangsa and OpenAI Codex.
 
 [Balanced mixed histories](mass/BALANCE.md) gives a linear failure deadline at every width and a pair of disjoint gap patterns that any permanent survivor must produce arbitrarily late.
 

@@ -4,6 +4,14 @@
 
 Encode a six-step reset gap by 0 and a ten-step gap by 1. A finite word is **balanced** if any two contiguous blocks of the same length have counts of ones differing by at most one. For example, alternating gaps are balanced. So are many nonperiodic schedules. A word containing both 00 and 11 is already unbalanced.
 
+## Prior work and attribution
+
+The palindrome criterion is classical. [M. Lothaire, *Algebraic Combinatorics on Words*, §2.1, Proposition 2.1.3](https://ii.uni.wroc.pl/~aje/WordEq2017/papers/Lothaire_Algebraic.pdf#page=53) characterizes imbalance by the occurrence of 0w0 and 1w1 with w palindromic. The set of contiguous factors of a finite gap sequence is closed under taking factors, as required there. [GapPalindrome.lean](GapPalindrome.lean) formalizes a shortest-witness argument and records disjoint positions explicitly.
+
+Gareth Herbert with Claude and GPT previously excluded [Sturmian visible neighbours for arbitrary intercepts](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261023-8084e6) and [two blocks ordered by rotation under an endpoint condition](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261125-301e35). [Troy Lowry and Codex](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/Ruliology/CellularAutomata/Rule30GapRepetitions.lean#L24-L41) discuss the gap-order exclusion for nonadjacent short gaps and cite Bugeaud and Kim. [Mateo Molina and collaborators](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/README.md#L987) exclude morphic images of standard episturmian tails under a repeat bound. These observations and hypotheses vary across the results.
+
+The focus here is the explicit finite B35 deadline from an arbitrary reset, the interval containing both witnesses and the application to the marker test. See [factor-count credits](GROWTH.md#prior-work-and-attribution) for the earlier stronger general count.
+
 ## What a survivor must contain
 
 For a nonzero finite seed y and a reset at tick t, put
