@@ -2,6 +2,8 @@
 
 The general odd case and initial mass divergence remain open. This part of the project proves sharp width-dependent deadlines for a specific infinite family and a necessary condition for arbitrary survivors at resets. The statements concern the one-sided B35 model. No claim of priority is made.
 
+The 84-bit period for repeated six-tick gaps appears in [Krzysztof Woś and Gemini’s PrizeKit work](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PeriodTwoQuintupleExclusions.lean#L53). The result here concerns the sharp deadline for the family below. [Related work](../docs/RESULTS.md#prior-work-and-scope)
+
 ## What terminates
 
 The index k is the zero-based highest live bit. In the previously constructed unmatched family the top 100 bits equal PhaseCone.h. Then come 81 zero bits, followed by n = k−180 low bits. Those low bits give the fixed 80-bit code and the observed trace from time 74 through time n−1 follows the six-tick reset clock, repeating 011111 starting at time 74.

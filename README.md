@@ -1,28 +1,28 @@
-# Rule 30 in Lean
+# Rule 30 in Lean · Inverse histories up to 340 ticks
 
 **Does the center column ever settle into a repeating pattern?** Start with one live cell and read straight down the middle. This is [Rule 30 Prize Problem 1](https://www.rule30prize.org/). **It remains open.**
 
 ![Rule 30 over 32 generations, with the center column highlighted in gold and its bits listed in groups of eight](docs/rule30.svg)
 
-[Research guide](docs/RESULTS.md) · [Lean proofs](mass/README.md) · [Verify the proofs](#verify-the-proofs) · [Experiments](REPRODUCE.md)
+[Research guide](docs/RESULTS.md) · [Prior work](#prior-work) · [Lean proofs](mass/README.md) · [Verify the proofs](#verify-the-proofs) · [Experiments](REPRODUCE.md)
 
 ## Findings
 
 The proofs study a possible alternating center column using **B35**, a one-sided model from the [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit). A seed survives as long as its observations follow the model’s rules. A zero marks a reset. Consecutive resets are 6 or 10 ticks apart.
 
-### What if just one seed survives forever?
+### Reconstructing a B35 seed
 
-**One infinite B35 survivor would force at least 1,554,605,830,999 distinct infinite survivors at each of infinitely many widths.** Those widths increase by 16 bits at a time.
+Given a later row and a sequence of observations, can an earlier seed produce both? For selected rows, Lean verifies the reconstruction at **332, 334, 336, 338 and 340 ticks**. The proof joins a 158-tick reconstruction to a second stretch of 174–182 ticks while preserving 100 leading bits.
 
-At each such width, the seeds share the same first 100 bits and all reach one common row after 332–340 ticks. For that row and time, **every legal sequence of reset gaps occurs exactly once**. Whether even one seed survives forever remains open.
+[Moncef Benboubakeur and collaborators](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-e2e0e2) previously proved that one surviving row can force many others in a related model. The result here gives explicit reconstruction depths and exact counts for B35. **Whether any finite B35 seed survives forever remains open.**
 
-[Lean proof](mass/PairCount.lean) · [Where the number comes from](docs/RESULTS.md#counting-survivors) · [Missing-pair test](mass/PairTest.lean)
+[Reconstruction](mass/PairTest.lean) · [Combined proof](mass/EndpointTotal.lean) · [Conditional counts](docs/RESULTS.md#counting-survivors)
 
 ### A sharp six-step bound for an infinite family
 
 Consider seeds whose resets come every six ticks over a prescribed interval. Let **k** be the position of the highest live bit, counting from zero. For each odd **k ≥ 1,283**, at least one seed in the [specified family](mass/SIX_STEP.md) survives **k − 180** observations. Every seed in that family fails by **k − 174**. At **k = 1,357**, a seed needs all six extra observations.
 
-An **84-bit repeating block** lets the proof remove one block at a time. Lean checks 241 table entries across 42 residue classes. Induction covers every remaining length. [See the proof](mass/SIX_STEP.md)
+The proof uses the [84-bit period documented by Krzysztof Woś and Gemini](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PeriodTwoQuintupleExclusions.lean#L53) to remove one block at a time. Lean checks 241 table entries across 42 residue classes. Induction covers every remaining length. [See the proof](mass/SIX_STEP.md)
 
 ### Other constraints on survival
 
@@ -35,6 +35,12 @@ An **84-bit repeating block** lets the proof remove one block at a time. Lean ch
 [Tests at arbitrarily large widths](mass/README.md#which-continuations-can-be-excluded) exclude specified continuations across all 16 residue classes. A surviving seed could still follow a different sequence.
 
 **Open questions.** Must all four triples recur? Can any finite seed survive forever? Ruling out every such seed would prove initial mass divergence, meaning that surviving longer eventually requires more live cells than any fixed starting budget allows.
+
+## Prior work
+
+The [PrizeKit catalog](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/README.md) credits [Gareth Herbert and collaborators](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/README.md#L570) for inverse synchronization, [Emerson Villafuerte and collaborators](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/README.md#L631) for the B35 mass-divergence bridge, and [G.P.J.W. Quint and Gemini](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/README.md#L533) for extensions to packed reconstruction. [lhallee/rule30-open](https://github.com/lhallee/rule30-open/blob/d41a1cb0ad3997a8da348c3b66f6a9fa32f5dfb8/Rule30Open/PeriodTwo/GapMass.md#L55-L71) previously reported the mass thresholds used here.
+
+[Sources and differences in scope](docs/RESULTS.md#prior-work-and-scope) · No priority claim is made.
 
 ## Verify the proofs
 

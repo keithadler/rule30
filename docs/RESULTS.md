@@ -4,7 +4,19 @@
 
 **Problem 1 remains open.** The results below concern the one-sided B35 model from the [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit). A seed passes a horizon of H if its first H observations obey the model’s rules. Its initial mass is the number of live bits in the starting row. Mass divergence would mean that every fixed mass budget eventually becomes insufficient.
 
-[Overview and verification](../README.md) · [B35 proof index](../mass/README.md)
+[Overview and verification](../README.md) · [B35 proof index](../mass/README.md) · [Prior work](#prior-work-and-scope)
+
+## Prior work and scope
+
+**Multiplicity.** In the [November 26 submission R30-20261126-e2e0e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-e2e0e2), Moncef Benboubakeur and collaborators prove that an immortal white-wall row of width n implies at least 4,096 immortal rows at every same-parity width from n + 390 onward. That survival condition concerns the wall-adjacent cell at even ticks. The B35 theorem below imposes a specific reset rule and selects widths spaced 16 bits apart. The counts do not measure the same claim.
+
+**Inverse histories.** The [PrizeKit catalog](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/README.md#L570) credits Gareth Herbert and collaborators for late twins and synchronization, and G.P.J.W. Quint and Gemini for subsequent extensions. The kit already gives [uniqueness of the ancestor under the history hypothesis](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30ZeroCoastBridge.lean#L6691-L6705). Its [B35 bridge](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/README.md#L631) credits Emerson Villafuerte and collaborators, with further equivalences and counts by Quint and Gemini.
+
+Here [Endpoint.recover](../mass/PairTest.lean) reconstructs 174–182 ticks in steps of two at the selected phases. [Endpoint.combine](../mass/EndpointTotal.lean) prepends 158 ticks, giving the five depths below. The [survivor theorem](../mass/PairCount.lean) uses a reset to choose one depth at each width. It does not assert that every endpoint works at every depth.
+
+**Periodic gaps.** Krzysztof Woś and Gemini documented the [84- and 155-bit periods](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PeriodTwoQuintupleExclusions.lean) for repeated six- and ten-tick gaps and the [325-bit period](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PeriodTwoPreperiodicWalls.lean) for alternating gaps. The [six-step result here](../mass/SIX_STEP.md) gives a sharp deadline for a specified family of finite seeds.
+
+**Mass thresholds.** The [table in lhallee/rule30-open](https://github.com/lhallee/rule30-open/blob/d41a1cb0ad3997a8da348c3b66f6a9fa32f5dfb8/Rule30Open/PeriodTwo/GapMass.md#L55-L71) includes 25 → 72, 36 → 100, 42 → 120 and 43 → 123, where each arrow maps a starting mass budget to the least excluding horizon. That project also provides a [Lean proof for 40 → 116](https://github.com/lhallee/rule30-open/blob/d41a1cb0ad3997a8da348c3b66f6a9fa32f5dfb8/Rule30Open/PeriodTwo/GapMass.lean). The local proofs cover [25 and 36](../mass/MassFrontier.lean) and [42 and 43](../mass/EarlyExit.lean#L279-L305). No priority claim is made for the values or their formalization.
 
 ## Counting survivors
 
