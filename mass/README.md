@@ -1,6 +1,8 @@
 # B35 mass divergence
 
-[A sharp one-tick boundary](MERGERS.md) gives a strict upper bound at b + 458 and exact finite saturation at b + 459. The remaining test concerns 24 consecutive block starts.
+[One reset index per parity](SINGLE.md) reduces the 24-start test to arbitrarily late individual starts and one fixed 22-bit residue. Eventual failure remains open.
+
+[A sharp one-tick boundary](MERGERS.md) gives a strict upper bound at b + 458 and exact finite saturation at b + 459. That test uses 24 consecutive block starts.
 
 [Counting seeds that reach one row](COUNTING.md) gives a conditional lower bound of 869,922,706,427,835,735 permanent seeds per aligned block of 16 widths. The strict upper bound needed for a contradiction remains open.
 

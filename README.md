@@ -1,6 +1,8 @@
 # Rule 30 in Lean
 
-[A sharp one-tick boundary](mass/MERGERS.md) gives a strict upper bound at b + 458 and exact finite saturation at b + 459. The remaining test concerns 24 consecutive block starts.
+[One reset index per parity](mass/SINGLE.md) reduces the 24-start test to arbitrarily late individual starts and one fixed 22-bit residue. Eventual failure remains open.
+
+[A sharp one-tick boundary](mass/MERGERS.md) gives a strict upper bound at b + 458 and exact finite saturation at b + 459. That test uses 24 consecutive block starts.
 
 This research branch studies whether the Rule 30 center column eventually becomes periodic. **Problem 1 and mass divergence remain open.**
 

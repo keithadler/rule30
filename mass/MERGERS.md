@@ -1,5 +1,7 @@
 # A sharp one-tick boundary for common rows
 
+[One reset index per parity](SINGLE.md) reduces the 24-start test to arbitrarily late individual starts and one fixed 22-bit residue. Eventual failure remains open.
+
 **Mass divergence remains open.** The strict inequality holds one tick before the first possible saturation. At the critical tick equality occurs at every sufficiently large starting index, even with a growing finite survival requirement.
 
 ## The count
