@@ -29,8 +29,14 @@ At b ≥ 5,085, the fixed-residue failure test requires H > b − 5,035. [OuterF
 
 At b ≥ 5,599, [LongFloor](LongFloor.lean) realizes the entire table, separately for each D, through H = b + 2D − 5,535 observations from Y. In particular all seven histories at D = 40 can coexist through b − 5,455 observations. The witnesses can change with b and D. These finite examples leave eventual exclusion open.
 
+## A deadline across 16 consecutive starts
+
+[OuterWindow](OuterWindow.lean) proves that for arbitrarily large k, the **same deadline k + 116** works for all 16 values k ≤ r < k + 16 and both prescribed headers. If the observations from tick 16 for k + 34 ticks are the six-step clock (a reset followed by five ones, repeating), the row fails by the deadline. This conclusion needs no low-bit assumption. It only covers the specified headers and clock continuation.
+
+For the fixed residue 0x364116, the first two gaps are 6 and 10. [OuterResidual](OuterResidual.lean) reduces the header test to rows where another ten-step gap is detectable before the specified cutoff. The detection occurs six ticks into that gap. Proving eventual failure in the mixed case remains open.
+
 ## Parallel header test and credit
 
-The Formalize session contributed [OuterBand](OuterBand.lean), [OuterProgress](OuterProgress.lean), [OuterTest](OuterTest.lean), [OuterFloor](OuterFloor.lean), [OuterBits](OuterBits.lean) and the outer band generator. Its separate test fixes one of two 5,500-bit headers and the same low 22 bits. For each header and each residue modulo 16 it suffices to exclude the resulting rows at arbitrarily large free lengths r + 50, where r has the prescribed residue. In this test the header supplies the inverse reconstruction.
+The Formalize session contributed [OuterBand](OuterBand.lean), [OuterProgress](OuterProgress.lean), [OuterTest](OuterTest.lean), [OuterFloor](OuterFloor.lean), [OuterBits](OuterBits.lean) the outer band generator, [OuterWave](OuterWave.lean), [OuterLate](OuterLate.lean) and OuterResidual. The latter modules specialize the existing WaveRange and WaveMixed arguments. Its separate test fixes one of two 5,500-bit headers and the same low 22 bits. For each header and each residue modulo 16 it suffices to exclude the resulting rows at arbitrarily large free lengths r + 50, where r has the prescribed residue. In this test the header supplies the inverse reconstruction.
 
 Keith Adler directed both OpenAI Codex sessions. This session extended the rewind, proved the simultaneous saturation and individual parity results, and combined them with the fixed residue. See [prior work and PrizeKit attribution](COUNTING.md#credit-and-verification). The new modules are listed in [check.sh](check.sh).
