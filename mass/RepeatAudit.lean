@@ -1,3 +1,6 @@
+import HeadSharp
+import CombinedFrontier
+import DirectedTriple
 import EarlyMixed
 import GapPairs
 import PhaseWitness
@@ -40,3 +43,13 @@ end Repeat84
 
 #print axioms MixedClock.early
 #print axioms MixedClock.coded
+
+#print axioms PackedHeads.through256
+#print axioms PackedHeads.sharp
+#print axioms HeadOrbit.uniform
+#print axioms HeadOrbit.sharp
+#print axioms HeadOrbit.firstTen
+#print axioms MixedClock.triple_window
+#print axioms MixedClock.both_directions
+#print axioms Frame80.combined_failure
+#print axioms Frame80.directed_failure

@@ -696,6 +696,74 @@ The finite covers above are too early to use the general settling
 bound. Neither unbounded savings nor termination of all remaining
 cases has been proved.
 
+### Two heads and the first ten-tick gap
+
+Here k is the zero-based top bit index, so the row has k+1 bits.
+The selected 100-bit head starts at q = k−99. All rows below have the
+fixed low 80 bits `Frame80.code`. Horizons count observations starting at
+time zero.
+
+* [PackedRange.lean](PackedRange.lean) rules out survival through 174
+  observations for both heads at every k from 233 through 256, with no
+  restriction on reset history. [PackedSharp.lean](PackedSharp.lean)
+  gives a row at k = 248 surviving 173 observations.
+  [ParallelTrace.lean](ParallelTrace.lean) stores candidate traces in
+  disjoint bit intervals and reconstructs their columns together.
+  [PackedCover.lean](PackedCover.lean) proves that a mismatch in the
+  visible part of the head excludes the candidate.
+* [HeadUniform.lean](HeadUniform.lean) proves that for every q ≥ 158,
+  a row following the six-tick clock from time 74 up to but excluding q
+  fails by horizon q+19. The head follows the free bits immediately.
+  [HeadSharp.lean](HeadSharp.lean) proves that a row with the second head
+  at q = 20,947 survives q+18 and fails at q+19. This sharpness concerns
+  the clock family, without any unmatched condition.
+* [HeadSwitch.lean](HeadSwitch.lean) shows that survival to q+19 forces
+  a first ten-tick gap starting at a reset j ≥ 74, with j+6 < q.
+  The initial six-tick clock holds through j. The ten-tick gap can end
+  beyond the boundary.
+
+The Formalize session supplied the 84-bit repetition and clock lemmas
+in [Repeat84.lean](Repeat84.lean) and [RepeatClock.lean](RepeatClock.lean).
+[HeadBoundary.lean](HeadBoundary.lean) identifies the row uniquely from
+the clock and head. For q = 1102 + 84m + r, [HeadOrbit.lean](HeadOrbit.lean)
+removes complete repeated blocks while tracking a finite low part of
+the remaining tail. [HeadCases.lean](HeadCases.lean) gives 168 closed
+lists, one per head and residue, with 1,017 entries in total. Each list
+contains the initial state, is closed under the next block, and certifies
+failure within its deadline. [HeadDispatch.lean](HeadDispatch.lean)
+covers all residues and all m. [HeadSmall.lean](HeadSmall.lean) checks
+the 944 earlier boundaries from 158 through 1101 using the same forced
+prefix.
+
+[CombinedFrontier.lean](CombinedFrontier.lean) joins these results with
+Formalize's [MixedClock.lean](MixedClock.lean) and [GapPairs.lean](GapPairs.lean).
+[MixedTriple.lean](MixedTriple.lean) uses Formalize's
+[EarlyMixed.lean](EarlyMixed.lean) to show that for any s ≥ 0, survival
+to k+2s−52 forces a triple of consecutive gaps starting in [s, k+2s−63)
+with exactly one equal neighboring pair. The four possibilities are
+(6,6,10), (6,10,10), (10,10,6) and (10,6,6). The proof starts at a reset
+within nine ticks of s and follows the comparisons up to their first change.
+
+The theorem `Frame80.combined_failure` says that mass divergence fails
+exactly when a permanent residual row exists at k ≥ 257 with the first
+ten-tick gap above, the triple condition for every s, and both of the
+following properties for every s ≥ 5163.
+
+* Two consecutive unequal reset gaps start at some j in [s, k+2s−1022).
+* Two consecutive equal reset gaps start at some j in [s, k+2s−851).
+
+The remaining question is whether a mixed history meeting these
+conditions can survive forever. These conditions alone do not prove
+mass divergence.
+
+### Both directions of change
+
+[MixedClock.both_directions](DirectedTriple.lean) takes a selected row at k ≥ 257, any starting tick s and survival through 7k + 8s − 430 observations. In the half-open interval [s, 7k + 8s − 441), one triple must start with 6 and end with 10, and another must start with 10 and end with 6. The middle gap in either triple can be 6 or 10.
+
+The proof counts how often a chosen gap length appears in a sliding pair of consecutive gaps. The count lies between zero and two. If one direction of change is missing, the count can only increase or stay fixed. Each of three successive applications of the triple theorem forces a strict increase somewhere, which is impossible. Applying this argument in both directions gives the recurrence bound.
+
+The theorem `Frame80.directed_failure` adds these conditions for every s to the counterexample characterization. It leaves open whether all four individual triples must recur and whether any such infinite survivor exists.
+
 ### Full 16-bit suffix experiment
 
 ```sh

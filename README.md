@@ -6,6 +6,21 @@
 
 ## Findings
 
+### What a counterexample would have to do
+
+The search for an infinite B35 survivor now starts at **highest live bit index 257** among two selected leading patterns with a fixed suffix and extra predecessor conditions. The [finite check](mass/PackedRange.lean) rules out indices 233 through 256 by observation 174. [A seed at index 248](mass/PackedSharp.lean) passes 173.
+
+Every such infinite survivor would have to show **both directions of change** between the first and third gaps in a run of three consecutive reset gaps. From any starting time, both rows below must occur again.
+
+| First gap → third gap | Possible triples |
+| --- | --- |
+| 6 → 10 | (6,6,10) or (6,10,10) |
+| 10 → 6 | (10,10,6) or (10,6,6) |
+
+[Directed recurrence and counterexample theorem](mass/DirectedTriple.lean) · [Bounds and proof guide](mass/README.md#both-directions-of-change)
+
+For these two heads, a run of six-step gaps from tick 74 up to the head boundary q must fail by observation **q + 19**. The bound is sharp at q = 20,947. [Uniform proof](mass/HeadUniform.lean) · [Sharp example](mass/HeadSharp.lean)
+
 ### Mixed histories must contain both repeats and switches
 
 In B35, a reset is a zero in the observed trace. Consecutive resets are separated by 6 or 10 ticks. **Any seed that survives forever must repeatedly exhibit both an equal pair of gaps** (6,6 or 10,10) **and an unequal pair** (6,10 or 10,6).
@@ -28,7 +43,7 @@ At an even reset time, suppose the next n observations follow `011111` repeatedl
 
 ### Two leading patterns and 13 predecessor checks
 
-A separate reduction proves that initial mass divergence fails **if and only if** a seed that survives forever exists among a restricted set. Its highest bit index is at least 233, its first 100 bits match one of two patterns, and its last 80 bits are fixed. It must also fail all 13 candidate checks for a matching row eight bits shorter.
+The original reduction proves that initial mass divergence fails **if and only if** a seed that survives forever exists among a restricted set. Its highest bit index is at least 233, its first 100 bits match one of two patterns, and its last 80 bits are fixed. It must also fail all 13 candidate checks for a matching row eight bits shorter.
 
 [Equivalence](mass/PhaseWitness.lean) · [Full conditions](mass/PhaseResidual.lean) · [Exact predecessor search](mass/PhaseLinks.lean)
 
@@ -46,7 +61,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 30 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
+The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 39 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
 
 ## More results and experiments
 
