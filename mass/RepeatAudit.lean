@@ -1,4 +1,6 @@
+import Sharp272
 import EntryProof
+import Frontier273
 import OrbitScreen
 import FreePrefix
 import ReverseCut
@@ -112,3 +114,7 @@ end Repeat84
 #print axioms FreePrefix.unrestricted_floor
 #print axioms HeadEntry.every_width
 #print axioms HeadEntry.necessary
+#print axioms PackedHeads.through272
+#print axioms PackedHeads.screens272
+#print axioms PackedHeads.sharp272
+#print axioms Frame80.frontier273

@@ -86,3 +86,7 @@
 'FreePrefix.unrestricted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HeadEntry.every_width' depends on axioms: [propext, Quot.sound]
 'HeadEntry.necessary' depends on axioms: [propext, Quot.sound]
+'PackedHeads.through272' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackedHeads.screens272' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackedHeads.sharp272' depends on axioms: [propext, Quot.sound]
+'Frame80.frontier273' depends on axioms: [propext, Classical.choice, Quot.sound]

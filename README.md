@@ -20,7 +20,7 @@ An **84-bit repeating block** lets the proof remove one block at a time. Lean ch
 
 | Result | What Lean proves |
 | --- | --- |
-| [Starting bits](mass/Frontier265.lean) | If a seed survives forever, one does so with one of two 100-bit prefixes, a fixed 80-bit suffix and k ≥ 265. |
+| [Starting bits](mass/Frontier273.lean) | If a seed survives forever, one does so with one of two 100-bit prefixes, a fixed 80-bit suffix and k ≥ 273. |
 | [Reset patterns](mass/RECURRENCE.md) | If a seed survives forever, at least one pair of triples recurs arbitrarily late. A recurring 6,6 forces both 10,6,6 and 6,6,10. The same holds with 6 and 10 exchanged. |
 | [Observation time](mass/EntryProof.lean) | For every k ≥ 699, some candidate still avoids both 6,6 and 10,10 in the tested interval after the test reads two bits of the prefix. |
 
@@ -36,7 +36,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 proofs from source. The [recorded audit](mass/RepeatAudit.txt) covers [88 declarations](mass/RepeatAudit.lean) and lists only `propext`, `Classical.choice` and `Quot.sound`.
+The [check script](mass/check.sh) builds the B35 proofs from source. The [recorded audit](mass/RepeatAudit.txt) covers [92 declarations](mass/RepeatAudit.lean) and lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Explore further
 

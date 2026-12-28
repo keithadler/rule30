@@ -14,7 +14,7 @@ At highest live bit index n ≥ 200, the four-index test therefore needs **more 
 
 [Construction and proof](../mass/FreePrefix.lean) · [Chain horizon bounds](../mass/RECURRENCE.md#how-long-the-tests-must-run)
 
-The [four-row test](../mass/SquareScreen.lean) excludes a specific synchronized pattern through starting index **317** by observation 232. [A first row at 317](../mass/ChainRange.lean) passes 231 observations. The broader search with unrestricted mixed histories starts at **265**. [Shared-orbit results](../mass/README.md#when-synchronized-chains-must-break)
+The [four-row test](../mass/SquareScreen.lean) excludes a specific synchronized pattern through starting index **317** by observation 232. [A first row at 317](../mass/ChainRange.lean) passes 231 observations. The broader search with unrestricted mixed histories starts at **273**. [Shared-orbit results](../mass/README.md#when-synchronized-chains-must-break)
 
 ### When two rows can merge
 
@@ -57,7 +57,7 @@ These bounds are conditional on infinite survival. Proving that the required cha
 
 ### What a counterexample would have to do
 
-The search for an infinite B35 survivor now starts at [highest live bit index **265**](../mass/Frontier265.lean) among two selected leading patterns with a fixed suffix and extra predecessor conditions. The [finite check](../mass/Screen264.lean) rules out these heads and the fixed suffix at indices 233 through 264 by observation 181. [A seed at index 264](../mass/Frontier265.lean) passes 180, so the uniform deadline is sharp.
+The search for an infinite B35 survivor now starts at [highest live bit index **273**](../mass/Frontier273.lean) among two selected leading patterns with a fixed suffix and extra predecessor conditions. The [finite check](../mass/Screen272.lean) rules out these heads and the fixed suffix at indices 233 through 272 by observation 192. [A seed at index 272](../mass/Sharp272.lean) passes 191, so the uniform deadline is sharp.
 
 Every such infinite survivor would have to show **both directions of change** between the first and third gaps in a run of three consecutive reset gaps. From any starting time, both rows below must occur again.
 

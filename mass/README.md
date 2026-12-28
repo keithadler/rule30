@@ -10,7 +10,7 @@ is required. The general conjecture remains open.
 
 ## Current bounds
 
-[Frontier265](Frontier265.lean) restricts a possible counterexample to highest live bit indices k ≥ 265 with the prescribed outer bits and predecessor conditions. [Screen264](Screen264.lean) excludes every history with these outer bits at 233 ≤ k ≤ 264 by observation 181. [A row at 264](Frontier265.lean) passes 180 observations. This sharp bound concerns survival alone.
+[Frontier273](Frontier273.lean) restricts a possible counterexample to highest live bit indices k ≥ 273 with the prescribed outer bits and predecessor conditions. [Screen272](Screen272.lean) excludes every history with these outer bits at 233 ≤ k ≤ 272 by observation 192. [A row at 272](Sharp272.lean) passes 191 observations. This sharp bound concerns survival alone.
 
 For the four-index recurrence test, [EntryProof](EntryProof.lean) shows why reaching the leading bits is insufficient. For n ≥ 693 a successful test needs at least n − 90 observations. Success at arbitrarily large indices remains open.
 
@@ -47,7 +47,7 @@ The [outer 1200-bit certificate](Band1200.lean) places the high end of the row i
 
 [Proof guide and remaining cases](RECURRENCE.md) · [FourTriples.lean](FourTriples.lean) · [Screen264.lean](Screen264.lean) · [Frontier265.lean](Frontier265.lean)
 
-At least two of the four mixed triples recur on every infinite B35 survivor. The two unresolved cases are eventual avoidance of 6,6 or of 10,10. The leading-pattern and suffix checks now exclude index 264 and below in the reduced search. The bound of 181 observations over indices 233 through 264 is sharp.
+At least two of the four mixed triples recur on every infinite B35 survivor. The two unresolved cases are eventual avoidance of 6,6 or of 10,10. The leading-pattern and suffix checks exclude index 272 and below in the reduced search. The bound of 181 observations over indices 233 through 264 is sharp.
 
 ## Six-step histories
 
@@ -782,7 +782,7 @@ The theorem `Frame80.directed_failure` adds these conditions for every s to the 
 
 [MixedFrontier.lean](MixedFrontier.lean) combines the two lines of work.
 With the same 80-bit suffix and either selected 100-bit head, the
-remaining top indices now start at **265**. Formalize's
+original mixed frontier starts at **265**. [Frontier273](Frontier273.lean) raises this to **273**. Formalize's
 [Screen264.lean](Screen264.lean) and [Frontier265.lean](Frontier265.lean)
 exclude every history at indices 233 through 264 by 181 observations.
 A witness at 264 survives 180. Formalize also contributed the synchronized
@@ -899,7 +899,7 @@ trace prefixes at i, i+8, i+16 and i+24. The two pairs split at 108 and
 232. The first row alone suffices. At i = 317 a row with the prescribed
 135 observations survives 231 and fails at 232 (`ChainRange.lean`).
 This witness concerns the first row only. Unrestricted mixed histories
-remain open from index 265. Regenerate the 1800-bit band certificate with
+remain open from index 273. Regenerate the 1800-bit band certificate with
 `python3 gen_chain_band.py | cmp - ChainBand.lean`.
 
 ### Full 16-bit suffix experiment

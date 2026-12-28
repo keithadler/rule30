@@ -116,3 +116,5 @@ For independent pairs the construction uses separation eight and the final split
 [HeadEntry.every_width](EntryProof.lean) constructs a row at each k ≥ 699 that survives k − 97 observations. Neither double gap is detected in the tested portion. Seven [checked traces](HeadEntry.lean) cover all 325 spatial residues, with a choice of leading pattern that matches the first two bits at the boundary.
 
 The largest of the four indices n, n + 2, n + 4 and n + 6 is k = n + 6. Its row passes through H = n − 91, so [HeadEntry.necessary](EntryProof.lean) forces H ≥ n − 90. The construction allows the row to change with k.
+
+[PackedHeads.screens272](Screen272.lean) verifies the windows starting at 265 and 266 by H = 192. The [new frontier](Frontier273.lean) retains the mixed-history conditions. These finite windows leave the unbounded recurrence question open.
