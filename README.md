@@ -6,6 +6,14 @@
 
 ## Findings
 
+### Mixed histories must contain both repeats and switches
+
+In B35, a reset is a zero in the observed trace. Consecutive resets are separated by 6 or 10 ticks. **Any seed that survives forever must repeatedly exhibit both an equal pair of gaps** (6,6 or 10,10) **and an unequal pair** (6,10 or 10,6).
+
+There is a finite test too. For example, a seed with highest bit index 233 that survives 9,719 observations must begin an unequal pair in ticks 5,163–9,536 and an equal pair in ticks 5,163–9,707. The two pairs can overlap.
+
+The proof uses a spatial consequence of strict alternation. Repeating 6,10 or 10,6 forces bits 325 positions apart to agree inside a growing strip of the row. All 16 possible late outer bands break that agreement. [General bounds](mass/README.md#mixed-reset-histories) · [Spatial proof](mass/MixedClock.lean) · [Finite window theorem](mass/GapPairs.lean)
+
 ### A sharp deadline for infinitely many seeds
 
 For every odd highest live bit index **k ≥ 1283**, there is a seed in a specified family that passes **k − 180** observations. Every seed in this family fails by **k − 174**. So the waiting time grows without bound, but only **six** further observations are ever needed after the first k − 180.
@@ -24,7 +32,7 @@ A separate reduction proves that initial mass divergence fails **if and only if*
 
 [Equivalence](mass/PhaseWitness.lean) · [Full conditions](mass/PhaseResidual.lean) · [Exact predecessor search](mass/PhaseLinks.lean)
 
-**What remains open** is whether any such seed survives forever. The six-step deadline applies to the specified family. Mixed histories with six- and ten-step gaps remain possible. [Further results and open questions](mass/README.md)
+**What remains open** is whether any such seed survives forever. The six-step deadline applies to the specified family. More complicated mixed histories remain possible. [Further results and open questions](mass/README.md)
 
 ## Verify the proofs
 
@@ -36,7 +44,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 19 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
+The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 28 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
 
 ## More results and experiments
 

@@ -6,6 +6,29 @@ directly. These are local extensions. They assume the full B35 trace test,
 including consecutive gaps of 3. No T35 membership or eastern realization
 is required. The general conjecture remains open.
 
+## Mixed reset histories
+
+[MixedClock.window](GapPairs.lean) applies to any nonzero finite seed y. Write k for the zero-based highest live bit index. For **every** starting tick s ≥ 5163, survival through k + 2s − 840 observations forces both rows of this table. The starting tick need not be a reset.
+
+| Consecutive gap lengths | Required start tick j of a pair |
+| --- | --- |
+| 6,10 or 10,6 | s ≤ j < k + 2s − 1022 |
+| 6,6 or 10,10 | s ≤ j < k + 2s − 851 |
+
+Here j is the first of three successive reset times. The bounds concern the start of each pair. An infinite survivor would satisfy the test at every late starting tick. This rules out eventual strict alternation and eventual constant gaps. A history with frequent switches and repeated gaps can still pass.
+
+### How a trace constrains a row
+
+[MixedClock.lean](MixedClock.lean) takes a proposed repeating trace and checks a finite witness for two adjacent pairs of matching columns. Rule 30 determines the next spatial bit from these columns and the next time step. Induction extends the match across a triangular region, losing one time step per spatial step.
+
+| Repeating reset gaps | Temporal period | Spatial shift | First compared bit | Upper bound on matching trace length at time t ≥ 5163 |
+| --- | ---: | ---: | ---: | --- |
+| 6 | 6 | 84 | 0 | < k + t − 1108 |
+| 10 | 10 | 155 | 0 | < k + t − 1040 |
+| 6,10 or 10,6 | 16 | 325 | 38 | < k + t − 869 |
+
+The [outer 1200-bit certificate](Band1200.lean) places the high end of the row in a list of 16 possibilities. For shift 325, each possibility already disagrees at one of the first four comparisons, counting from the low end of that band. The spatial bounds apply to any nonzero seed. [GapPairs.lean](GapPairs.lean) uses B35 acceptance to turn them into the pair test above. These bounds are sufficient for the test. Their sharpness is unknown.
+
 ## Six-step histories
 
 [Sharp deadlines and the 84-bit reduction](SIX_STEP.md) cover an infinite family of unmatched seeds. The [two-pattern reduction](PhaseWitness.lean) describes the remaining survival question.

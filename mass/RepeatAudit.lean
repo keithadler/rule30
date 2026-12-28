@@ -1,3 +1,4 @@
+import GapPairs
 import PhaseWitness
 import SharpSix
 import ResetDeadline
@@ -25,3 +26,13 @@ namespace Repeat84
 example : [s1, s3, s5, s7, s9, s11, s13, s15, s17, s19, s21, s23, s25, s27, s29, s31, s33, s35, s37, s39, s41, s43, s45, s47, s49, s51, s53, s55, s57, s59, s61, s63, s65, s67, s69, s71, s73, s75, s77, s79, s81, s83].flatten.length = 241 := by decide +kernel
 example : [t1, t3, t5, t7, t9, t11, t13, t15, t17, t19, t21, t23, t25, t27, t29, t31, t33, t35, t37, t39, t41, t43, t45, t47, t49, t51, t53, t55, t57, t59, t61, t63, t65, t67, t69, t71, t73, t75, t77, t79, t81, t83].flatten.length = 564 := by decide +kernel
 end Repeat84
+
+#print axioms MixedClock.repeat_from
+#print axioms MixedClock.deadline
+#print axioms MixedClock.six
+#print axioms MixedClock.ten
+#print axioms MixedClock.sixTen
+#print axioms MixedClock.tenSix
+#print axioms MixedClock.finite_both
+#print axioms MixedClock.both
+#print axioms MixedClock.window
