@@ -26,3 +26,5 @@
 'MixedClock.finite_both' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MixedClock.both' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MixedClock.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedClock.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedClock.coded' depends on axioms: [propext, Classical.choice, Quot.sound]

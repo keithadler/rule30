@@ -17,6 +17,12 @@ is required. The general conjecture remains open.
 
 Here j is the first of three successive reset times. The bounds concern the start of each pair. An infinite survivor would satisfy the test at every late starting tick. This rules out eventual strict alternation and eventual constant gaps. A history with frequent switches and repeated gaps can still pass.
 
+### Earlier test for the two selected heads
+
+[MixedClock.coded](EarlyMixed.lean) applies to a row of highest bit index k ≥ 137, one of the two representative heads and the fixed 80-bit suffix. The suffix forces a reset at tick 74. If the row passes k + 78 observations, both types of pair must start in [74, k + 67). This condition also applies to the restricted candidates in the mass-divergence reduction.
+
+The proof checks that the low 17 bits of each of the eight possible 100-bit heads disagree with every phase of each spatial pattern. The set of heads stays closed under the moving edge update. This bypasses the usual wait for a general seed to reach a certified outer band.
+
 ### How a trace constrains a row
 
 [MixedClock.lean](MixedClock.lean) takes a proposed repeating trace and checks a finite witness for two adjacent pairs of matching columns. Rule 30 determines the next spatial bit from these columns and the next time step. Induction extends the match across a triangular region, losing one time step per spatial step.

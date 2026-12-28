@@ -1,3 +1,4 @@
+import EarlyMixed
 import GapPairs
 import PhaseWitness
 import SharpSix
@@ -36,3 +37,6 @@ end Repeat84
 #print axioms MixedClock.finite_both
 #print axioms MixedClock.both
 #print axioms MixedClock.window
+
+#print axioms MixedClock.early
+#print axioms MixedClock.coded

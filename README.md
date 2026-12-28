@@ -32,6 +32,8 @@ A separate reduction proves that initial mass divergence fails **if and only if*
 
 [Equivalence](mass/PhaseWitness.lean) · [Full conditions](mass/PhaseResidual.lean) · [Exact predecessor search](mass/PhaseLinks.lean)
 
+For these two heads and the fixed suffix, the mixed-history test applies much earlier. If a candidate with highest live bit index k survives k + 78 observations, both an equal and an unequal pair of gaps must start between ticks 74 and k + 66 inclusive. [Early bound](mass/EarlyMixed.lean)
+
 **What remains open** is whether any such seed survives forever. The six-step deadline applies to the specified family. More complicated mixed histories remain possible. [Further results and open questions](mass/README.md)
 
 ## Verify the proofs
@@ -44,7 +46,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 28 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
+The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 30 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
 
 ## More results and experiments
 
