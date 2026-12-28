@@ -2,7 +2,7 @@ import Odd80
 open Ruliology.CellularAutomata
 open Rule30ZeroBoundary.IntegerForm Rule30ZeroCoastBridge Rule30LateTwins Adjacent MassFrontier Odd80
 namespace OddDescent
-private theorem glue (w : List Bool) (choice : Blocks w)
+theorem glue (w : List Bool) (choice : Blocks w)
     (v : List Bool) (ok : accept v = true) (ne : v ≠ []) :
     accept (w ++ v) = true ∧ w ++ v ≠ [] := by
   induction choice with

@@ -578,6 +578,91 @@ at sufficiently late widths. The checked cutoff 210 is below the
 threshold for applying the new history construction to force descent.
 The asymptotic gap and the unbounded odd deficit remain open.
 
+### Two representative heads and a finite induction
+
+The eight heads form two cycles under two time steps. [PhaseTransfer.lean](PhaseTransfer.lean)
+checks that advancing 0, 2, 4 or 6 steps always reaches one of
+`Frame80.reps`, entries 0 and 5 of the zero-indexed list `s100`.
+[PhaseCover.lean](PhaseCover.lean) now uses **one test per offset and
+representative** for each parity. For a base b and each choice of d
+in {0,2,4,6} and h in reps, choose k = b+d+8r and one of the twelve
+suffixes. Rule out by D every seed with highest bit k, head h and that
+suffix. This includes seeds whose top cell can be deleted without
+immediate failure. The stronger test removes the paired-width requirement
+in the even case. Each test may use a different r, suffix and D.
+A cover uses any T at least k+max(99,D) for all eight choices.
+
+[PhaseBatch.lean](PhaseBatch.lean) verifies both heads at each k from
+225 through 232, with the fixed code and D = 142. This gives covers at
+b = 225 and 226 with T = 374. The width index counts from zero.
+The computation reconstructs the unknown low part from accepted trace
+continuations and checks the two possible high parts in Lean's kernel.
+
+[PhaseStep.lean](PhaseStep.lean) and [PhaseLinks.lean](PhaseLinks.lean)
+integrate Formalize's exact predecessor test. For a larger row y at
+index k, search 13 candidates for a row x at k−8 with the same head
+and code. A link requires x to pass 115 observations and its row at
+time 106 to equal y's row at time 98. After the next common reset,
+survival of y transfers to x with eight additional observations.
+
+[BandRewind.lean](BandRewind.lean) permits a prescribed 100-tick history
+from a terminal row whose outer 1,200 bits lie in the checked set.
+It needs no given history of the remaining cells. [PhaseRetreat.lean](PhaseRetreat.lean)
+and [PhaseResidual.lean](PhaseResidual.lean) show that for k ≥ 1217,
+the deeper band at tick 82 and survival through 107 force a link.
+The predecessor retains the leading 100 bits. The proof does not
+guarantee that its own deeper band has settled at tick 82.
+
+[PhaseInduction.lean](PhaseInduction.lean) proves that mass divergence
+is equivalent to termination of the following remaining cases.
+
+* The highest bit k is at least 233, the head is in reps and the
+  suffix is the fixed code.
+* All 13 candidates fail the link test.
+* For k ≥ 1217 the deeper band is outside the certified set at tick 82.
+
+For a finite cover at b ≥ 225, `screen_cover` only needs these cases
+through b+6 of the matching parity to fail by T−k, with T ≥ 374 and
+T ≥ b+113. This keeps the sum of width and deadline fixed in the
+induction. The theorem `base_counter` checks failures of the simpler
+deadline shift for both parities. The base exclusions at k = 231 and
+232 hold at 142, yet rows at 239 and 240 with the corresponding heads
+survive 150 and fail at 151. Both miss all predecessor links.
+
+### Returning to the original endpoint counts
+
+[PhaseDeep.lean](PhaseDeep.lean) excludes sources of matching parity
+whose outer 1,200 bits have settled by top index b+90.
+[PhaseBounds.lean](PhaseBounds.lean) uses the certified settling time
+5163. A cover at b excludes every source with matching top index
+j ≤ b−5073 when b ≥ 5073 and the available observation count is at
+least T−j. For the full endpoint table with n+42+H ≥ T, n ≥ 52 and
+H ≥ n, the following implications hold.
+
+| Cover | Additional condition | Full count at a matching endpoint |
+|---|---|---|
+| Even b | 30(b−5072) ≥ 7n+267 | 3 L ≤ n |
+| Odd b | b ≥ N+5073 and N < n | 2 L + N ≤ n |
+
+There is also a common test for both parities. Let A be the count of
+indices k below m of the chosen parity satisfying Fits(k,D).
+The theorem `savings_mass` shows it suffices to make m−2A arbitrarily
+large separately for each parity. For a nonzero source of top index j
+surviving m+max(99,D)−j observations, the bound m ≤ 2A+j+5074 holds
+for its parity. The theorems `even_from_deficit` and `odd_from_deficit`
+give explicit conversions back to the full counts.
+
+[PhaseWitness.lean](PhaseWitness.lean) gives the finite contrapositive.
+Under the corresponding scale and parity conditions above, with
+b ≥ 225 and n+42+H ≥ max(374,b+113), a row exceeding its bound
+forces a remaining case at some k between 233 and b+6 of the same
+parity, surviving n+42+H−k observations. The theorem `failure_iff`
+also locates a permanent remaining case if mass divergence fails.
+
+The finite covers above are too early to use the general settling
+bound. Neither unbounded savings nor termination of all remaining
+cases has been proved.
+
 ### Full 16-bit suffix experiment
 
 ```sh
