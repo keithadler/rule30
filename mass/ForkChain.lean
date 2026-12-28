@@ -4,16 +4,25 @@ open Adjacent MassFrontier MixedClock
 namespace Frame80
 set_option maxHeartbeats 2000000
 
+def FromTail (y s x : Nat) := ∃ d t, d≤98 ∧ s≤t ∧ iter F d x=iter F t y
+
+def Sourced (y s i j h r v : Nat) := ∃ x z,
+  Framed i h v x ∧ Framed j h v z ∧ SplitAt x z r ∧ FromTail y s x ∧ FromTail y s z
+
+theorem forget {y s i j h r v : Nat} (a : Sourced y s i j h r v) : Twin i j h r v := by
+  obtain ⟨x,z,f,g,p,_⟩ := a
+  exact ⟨x,z,f,g,p⟩
+
 /-- A shared segment ending in a different readout can be preceded by
 the same prescribed prefix at every compatible reset inside it. -/
-theorem after_reset {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
+theorem sourced_reset {s : Nat} {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
     (row : PhaseStep.Row k h y) (live : Immortal y)
     (late : 5163≤a) (lt : a<b) (phase : b%8=a%8)
     (za : readBit y a=false) (zb : readBit y b=false)
     (same : ∀ i, i<L → readBit y (a+i)=readBit y (b+i))
     (ne : readBit y (a+L) ≠ readBit y (b+L))
-    (align : a%8=d%8) (lo : 90≤d) (hi : d≤98) :
-    ∀ v∈Odd80.codes, Twin (k+a-d) (k+b-d) h (d+L) v := by
+    (align : a%8=d%8) (lo : 90≤d) (hi : d≤98) (start : s≤a) :
+    ∀ v∈Odd80.codes, Sourced y s (k+a-d) (k+b-d) h (d+L) v := by
   have even := (atReset live za).1
   have ed : d%2=0 := by omega
   intro v mem
@@ -26,7 +35,7 @@ theorem after_reset {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
   obtain ⟨z,tz,mz,hz,iz⟩ := rewind wide head row live (by omega) zb (phase.trans align) lo
     (by omega) _ (Odd80.combine hw ht) len
   refine ⟨x,z,framed_of_prefix (by omega) head hx ix mem lo lw init first tx,
-    framed_of_prefix (by omega) head hz iz mem lo lw init first tz,?_⟩
+    framed_of_prefix (by omega) head hz iz mem lo lw init first tz,?_,⟨d,a,hi,start,mx⟩,⟨d,b,hi,by omega,mz⟩⟩
   apply spatial
   · rw [trace_add x d,trace_add z d,tx,tz,mx,mz]
     congr 1
@@ -38,21 +47,33 @@ theorem after_reset {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
     exact (reading _ _ _).trans ((same i f).trans (reading _ _ _).symm)
   · rwa [← reading,← reading z,mx,mz,reading,reading]
 
+theorem after_reset {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
+    (row : PhaseStep.Row k h y) (live : Immortal y)
+    (late : 5163≤a) (lt : a<b) (phase : b%8=a%8)
+    (za : readBit y a=false) (zb : readBit y b=false)
+    (same : ∀ i, i<L → readBit y (a+i)=readBit y (b+i))
+    (ne : readBit y (a+L) ≠ readBit y (b+L))
+    (align : a%8=d%8) (lo : 90≤d) (hi : d≤98) :
+    ∀ v∈Odd80.codes, Twin (k+a-d) (k+b-d) h (d+L) v := by
+  intro v mem
+  exact forget (sourced_reset wide head row live late lt phase za zb same ne align lo hi
+    (Nat.le_refl a) v mem)
+
 def Chain (i j h r : Nat) :=
   ∀ u, 8*u+99≤r → ∀ v∈Odd80.codes, Twin (i+8*u) (j+8*u) h (r-8*u) v
 
-theorem slide {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
+theorem sourced_slide {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
     (row : PhaseStep.Row k h y) (live : Immortal y)
     (late : 5163≤a) (lt : a<b) (phase : b%8=a%8)
     (za : readBit y a=false) (zb : readBit y b=false)
     (same : ∀ i, i<L → readBit y (a+i)=readBit y (b+i))
     (ne : readBit y (a+L) ≠ readBit y (b+L))
     (align : a%8=d%8) (lo : 90≤d) (hi : d≤96) :
-    Chain (k+a-d) (k+b-d) h (d+L) := by
+    ∀ u, 8*u+99≤d+L → ∀ v∈Odd80.codes, Sourced y a (k+a-d+8*u) (k+b-d+8*u) h (d+L-8*u) v := by
   intro u bound
   by_cases zero : u=0
   · subst u
-    simpa using after_reset wide head row live late lt phase za zb same ne align lo (by omega)
+    simpa using sourced_reset wide head row live late lt phase za zb same ne align lo (by omega) (Nat.le_refl a)
   have even := (atReset live za).1
   let s := a+8*u+90-d
   obtain ⟨j,hj,reset,_,_⟩ := survivesTo_exists_reset_in_five_even_steps y (s/2) 1 (by decide) (live _)
@@ -68,12 +89,25 @@ theorem slide {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
     exact same _ (by omega)
   have nq : readBit y (a+q+(L-q)) ≠ readBit y (b+q+(L-q)) := by
     rwa [show a+q+(L-q)=a+L by omega,show b+q+(L-q)=b+L by omega]
-  have test := after_reset wide head row live (a:=a+q) (b:=b+q) (d:=c)
+  have test := sourced_reset (s:=a) wide head row live (a:=a+q) (b:=b+q) (d:=c)
     (by omega) (by omega) (by omega) aq bq hq nq (by unfold q c; omega)
-    (by unfold c; omega) (by unfold c; omega)
+    (by unfold c; omega) (by unfold c; omega) (by omega)
   rwa [show k+(a+q)-c=k+a-d+8*u by unfold q c; omega,
        show k+(b+q)-c=k+b-d+8*u by unfold q c; omega,
        show c+(L-q)=d+L-8*u by unfold q c at *; omega] at test
+
+theorem slide {k h y a b L d : Nat} (wide : 257≤k) (head : h∈reps)
+    (row : PhaseStep.Row k h y) (live : Immortal y)
+    (late : 5163≤a) (lt : a<b) (phase : b%8=a%8)
+    (za : readBit y a=false) (zb : readBit y b=false)
+    (same : ∀ i, i<L → readBit y (a+i)=readBit y (b+i))
+    (ne : readBit y (a+L) ≠ readBit y (b+L))
+    (align : a%8=d%8) (lo : 90≤d) (hi : d≤96) :
+    Chain (k+a-d) (k+b-d) h (d+L) := by
+  intro u bound v mem
+  exact forget (sourced_slide wide head row live late lt phase za zb same ne align lo hi
+    u bound v mem)
+
 theorem chains {y k h : Nat} (wide : 257≤k) (head : h∈reps)
     (row : PhaseStep.Row k h y) (live : Immortal y)
     (s n : Nat) (late : 5163≤s) (large : k≤s) :
