@@ -84,3 +84,5 @@
 'FreePrefix.screen_floor' depends on axioms: [propext, Quot.sound]
 'FreePrefix.chain_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FreePrefix.unrestricted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeadEntry.every_width' depends on axioms: [propext, Quot.sound]
+'HeadEntry.necessary' depends on axioms: [propext, Quot.sound]

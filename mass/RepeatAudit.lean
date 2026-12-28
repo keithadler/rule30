@@ -1,3 +1,4 @@
+import EntryProof
 import OrbitScreen
 import FreePrefix
 import ReverseCut
@@ -109,3 +110,5 @@ end Repeat84
 #print axioms FreePrefix.screen_floor
 #print axioms FreePrefix.chain_floor
 #print axioms FreePrefix.unrestricted_floor
+#print axioms HeadEntry.every_width
+#print axioms HeadEntry.necessary

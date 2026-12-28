@@ -104,8 +104,15 @@ The two words start with a common prefix of 94 or 102 observations depending on 
 | Test | Hypotheses | Required horizon |
 | --- | --- | --- |
 | Four nearby indices | Starting index n ≥ 200 | H + 99 > n |
+| Four nearby indices | Starting index n ≥ 693 | H ≥ n − 90 |
 | Independent pairs, either missing double | s ≥ 200, R = radius(a,N) | H + 8N + 107 > 4s + 2R |
 | Independent pairs, unrestricted | s ≥ 200, R = radius(0,N) | H + 8N + 107 > 4s + 2R |
 | [Shared orbit](OrbitScreen.lean), unrestricted | s ≥ 1209, H ≥ 130 + 8N, R = radius(0,N) | H + 16N + 1048 > 4s + 2R |
 
 For independent pairs the construction uses separation eight and the final split position 100. The shared-orbit proof uses separation sixteen and requires the reconstructed rows to join the same orbit. These lower bounds describe limitations of the tests. They do not exhibit infinite survivors.
+
+### Reading the first two head bits
+
+[HeadEntry.every_width](EntryProof.lean) constructs a row at each k ≥ 699 that survives k − 97 observations. Neither double gap is detected in the tested portion. Seven [checked traces](HeadEntry.lean) cover all 325 spatial residues, with a choice of leading pattern that matches the first two bits at the boundary.
+
+The largest of the four indices n, n + 2, n + 4 and n + 6 is k = n + 6. Its row passes through H = n − 91, so [HeadEntry.necessary](EntryProof.lean) forces H ≥ n − 90. The construction allows the row to change with k.

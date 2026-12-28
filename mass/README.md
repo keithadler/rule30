@@ -8,6 +8,12 @@ directly. These are local extensions. They assume the full B35 trace test,
 including consecutive gaps of 3. No T35 membership or eastern realization
 is required. The general conjecture remains open.
 
+## Current bounds
+
+[Frontier265](Frontier265.lean) restricts a possible counterexample to highest live bit indices k ≥ 265 with the prescribed outer bits and predecessor conditions. [Screen264](Screen264.lean) excludes every history with these outer bits at 233 ≤ k ≤ 264 by observation 181. [A row at 264](Frontier265.lean) passes 180 observations. This sharp bound concerns survival alone.
+
+For the four-index recurrence test, [EntryProof](EntryProof.lean) shows why reaching the leading bits is insufficient. For n ≥ 693 a successful test needs at least n − 90 observations. Success at arbitrarily large indices remains open.
+
 ## Mixed reset histories
 
 [MixedClock.window](GapPairs.lean) applies to any nonzero finite seed y. Write k for the zero-based highest live bit index. For **every** starting tick s ≥ 5163, survival through k + 2s − 840 observations forces both rows of this table. The starting tick need not be a reset.
