@@ -431,6 +431,52 @@ the requested arbitrarily late four-width gaps are equivalent to finding
 arbitrarily large n with some H ≥ n where every nonempty endpoint, for
 each proposed parity, lacks at least one predicted origin.
 
+### Uniform even bound and a single endpoint test
+
+[EvenCap.lean](EvenCap.lean) proves **20 L(u) + 1151 ≤ 9 n** for every
+n ≥ 200, H ≥ n and group containing an even width. In the common future,
+five consecutive even widths sample every fourth tick. A reset must
+occur at one of these samples because both possible gaps are 2 modulo
+4 and at most 10. This rules out one of the five widths. Combining the
+result with the parity bound on the earlier widths gives **3 L(u) ≤ n**
+through n = 496 in this range. At larger sizes any even violation needs
+an origin k with 30 k < 7 n + 267. The asymptotic upper bound of 9/20
+still exceeds 1/3.
+
+[FiniteTransfer.lean](FiniteTransfer.lean) and [OriginLeader.lean](OriginLeader.lean)
+let us test one row. Choose the smallest arriving width j across all
+groups and break ties by the smallest endpoint u. Empty tables pass.
+For H ≥ n, an odd j forces every odd width from j + 1887 up to n − 1
+to arrive at u. In particular n ≤ 2 L(u) + j + 1888.
+
+[LeaderLoad.lean](LeaderLoad.lean) proves that the following condition
+is equivalent to both SparseMeetings and MassDiverges. For every N,
+find n, H and d with 2^d (N + 1) ≤ n ≤ H such that the chosen row passes
+the applicable test.
+
+| Earliest width | Required bound |
+|---|---|
+| Even | 3 L(u) ≤ n + d |
+| Odd | 2 L(u) + N ≤ n |
+
+If a permanent seed exists, a fixed permanent repair bounds j from
+above for all sufficiently large n. Among the finitely many possible
+sources of these bounded widths, all mortal ones eventually disappear.
+The chosen row then has a permanent source. For even j, applying
+joint_pressure with r = d + k + 1927, where k bounds j, contradicts
+the even test for sufficiently large N. For odd j the preceding lower
+bound contradicts the odd test. The reverse implication follows from
+eventual rejection at each fixed mass budget.
+
+[OneOrigin.lean](OneOrigin.lean) tests a single predicted arrival.
+[EarlyProbe.lean](EarlyProbe.lean) allows the sample to precede the
+common row by using an original source. Align b to the parity of j,
+then advance two more widths if the six-back reading is zero.
+A missing selected arrival for b = ⌈n/3⌉ + 1887, n ≥ 2840 and H ≥ n
+gives 3 L(v) ≤ n for every endpoint v at that size. Proving that such
+misses occur for unbounded b, even allowing arbitrary n > b + 3 and
+H ≥ n, remains open.
+
 ### Full 16-bit suffix experiment
 
 ```sh

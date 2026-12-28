@@ -24,9 +24,9 @@ theorem meeting_parity {n H u k l : Nat} (h : 10 ≤ H) (a : k < n) (b : l < n)
   rw [zero] at bad
   contradiction
 
-theorem load_cap {n H u b : Nat} (long : 10 ≤ H) (bound : b ≤ n)
+theorem load_prefix_cap {n H u b m : Nat} (long : 10 ≤ H) (bound : b ≤ m) (top : m ≤ n)
     (empty : ∀ k, k < b → ¬ Arrives n H u k) :
-    2*loadAt n H u ≤ n-b+1 := by
+    2*occupied (fun k => decide (Arrives n H u k)) m ≤ m-b+1 := by
   let f := fun k => decide (Arrives n H u k)
   have zero (j : Nat) (le : j ≤ b) : occupied f j = 0 := by
     induction j with
@@ -35,7 +35,7 @@ theorem load_cap {n H u b : Nat} (long : 10 ≤ H) (bound : b ≤ n)
       have e : f j = false := decide_eq_false (empty _ (by omega))
       rw [occupied,e,ih (by omega)]
       rfl
-  have cap (d : Nat) (le : b+d ≤ n) : 2*occupied f (b+d) ≤ d+1 := by
+  have cap (d : Nat) (le : b+d ≤ m) : 2*occupied f (b+d) ≤ d+1 := by
     induction d using Nat.strongRecOn with
     | ind d ih =>
       match d with
@@ -56,9 +56,14 @@ theorem load_cap {n H u b : Nat} (long : 10 ≤ H) (bound : b ≤ n)
         cases e : f (b+d) with
         | false => cases f (b+d+1) <;> simp only [Bool.toNat_false,Bool.toNat_true] <;> omega
         | true => rw [dis e]; simp only [Bool.toNat_true,Bool.toNat_false]; omega
-  have ans := cap (n-b) (by omega)
+  have ans := cap (m-b) (by omega)
   rw [Nat.add_sub_of_le bound] at ans
   exact ans
+
+theorem load_cap {n H u b : Nat} (long : 10 ≤ H) (bound : b ≤ n)
+    (empty : ∀ k, k < b → ¬ Arrives n H u k) :
+    2*loadAt n H u ≤ n-b+1 :=
+  load_prefix_cap long bound (Nat.le_refl _) empty
 
 /-- A common deadline for the first b widths gives a bound on the
 number of origins for every endpoint, with no enumeration of endpoints. -/
