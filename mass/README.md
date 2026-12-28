@@ -8,6 +8,8 @@ directly. These are local extensions. They assume the full B35 trace test,
 including consecutive gaps of 3. No T35 membership or eastern realization
 is required. The general conjecture remains open.
 
+[Survivor multiplicity](#what-one-permanent-seed-would-imply) · [Counting reset histories](#short-chains-and-missing-histories) · [Public overview](../README.md)
+
 ## Current bounds
 
 [Frontier273](Frontier273.lean) restricts a possible counterexample to highest live bit indices k ≥ 273 with the prescribed outer bits and predecessor conditions. [Screen272](Screen272.lean) excludes every history with these outer bits at 233 ≤ k ≤ 272 by observation 192. [A row at 272](Sharp272.lean) passes 191 observations. This sharp bound concerns survival alone.
@@ -901,6 +903,76 @@ trace prefixes at i, i+8, i+16 and i+24. The two pairs split at 108 and
 This witness concerns the first row only. Unrestricted mixed histories
 remain open from index 273. Regenerate the 1800-bit band certificate with
 `python3 gen_chain_band.py | cmp - ChainBand.lean`.
+
+### Short chains and missing histories
+
+All results in this section are in the Lean namespace `ResetCount`.
+A reset endpoint Y has low bit zero. A legal history of length d between
+resets consists of complete blocks of length 6 or 10. Their number C(d)
+satisfies C(0) = 1 and C(d) = C(d−6) + C(d−10) for positive d, with
+negative arguments contributing zero.
+
+The theorem `ResetCount.exact_iff` in
+[ResetFiber.lean](ResetFiber.lean) proves that C(d) distinct rows
+surviving d+11 observations and reaching the same reset endpoint after d
+ticks exhaust all legal histories. Each history has at most one such row
+by joint injectivity of the trace and endpoint. The bound also holds for
+any subset of rows, including those with a prescribed head and index.
+
+* [ShortPropagation.lean](ShortPropagation.lean) proves that a
+  `FiniteRun.Common` chain at starting index k ≥ 1209 and horizon T forces
+  at least 750 distinct survivors at **every** index k+8u+8 with
+  8u+117 ≤ T. They survive T−8u−8 observations and share a settled row
+  at tick 98. Those shared rows lie on one orbit. This holds even for
+  N = 0 and u beyond the last chain step.
+* [FullScreen.lean](FullScreen.lean) proves a stronger result for
+  i ≥ k+7912 with i ≡ k modulo 8. For either representative head,
+  survival through i−k+158+H forces a common reset endpoint Y and
+  an even D from 150 through 158. At indices i+8u for u = 0,1,2,3
+  there are C(D−8u) distinct rows reaching Y in D−8u ticks and surviving
+  H more observations. At i this gives at least 154,603 rows, including
+  at least 230 per prescribed 80-bit suffix. The per-suffix bound is
+  C(D−74) because the first six observations after tick 74 are shared
+  by both block types.
+* [MissingHistory.lean](MissingHistory.lean) gives an equivalent test
+  for mass divergence. For each representative head and residue modulo 8,
+  find arbitrarily large i of that residue and some H ≥ 11 such that
+  for every even D in [150,158] and every reset endpoint Y, at least
+  one legal length-D history is missing among rows of that head and
+  index reaching Y and surviving D+H observations. The missing word can
+  depend on D and Y. The theorem `break_chain` excludes every aligned
+  chain starting at 99 ≤ k ≤ i−7912 at horizon i−k+158+H.
+* [FullBarrier.lean](FullBarrier.lean) constructs simultaneous families
+  for both choices of head whenever i ≥ 1799 and 11 ≤ H ≤ i−1641.
+  It takes D = 158 and realizes all 313,701 histories at i. Consequently
+  the missing-history test must go strictly beyond that range.
+
+The existence of missing histories at arbitrarily large indices remains open.
+
+### What one permanent seed would imply
+
+[EndpointTotal.lean](EndpointTotal.lean) proves `Endpoint.abundance`.
+If any finite seed survives forever, there is an infinite arithmetic
+progression of top indices with step 16. At each such index at least
+**185,431,544,730 distinct finite seeds** of that same width and head
+survive forever and merge into one later row of the original orbit.
+The common merging time D lies between 308 and 316 ticks. The count
+is exactly C(D) for the chosen endpoint, by `Endpoint.maximal`.
+
+The proof first preserves 1,800 leading bits while prescribing up to
+158 observations, using the 3,800-bit certificate in [EndpointBand.lean](EndpointBand.lean).
+It then prescribes 158 earlier observations while retaining the leading
+100 bits. A legal gap may cross the join. Requiring a reset there would
+only give the product bound 154,603 × 313,701.
+
+[EndpointTest.lean](EndpointTest.lean) reduces the missing-history test
+to exactly 158 steps and two specific leading 1,800-bit patterns.
+For each pattern and each residue modulo 16, one must find arbitrarily
+large free lengths q and some H ≥ 11 excluding every endpoint with that
+pattern above q low bits. In this class any surviving endpoint realizes
+all the legal histories for a compatible head. The required exclusions
+remain open. Regenerate the certificate using
+`python3 gen_endpoint_band.py | cmp - EndpointBand.lean`.
 
 ### Full 16-bit suffix experiment
 

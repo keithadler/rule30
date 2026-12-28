@@ -1,3 +1,4 @@
+import EndpointTest
 import Sharp272
 import EntryProof
 import Frontier273
@@ -118,3 +119,28 @@ end Repeat84
 #print axioms PackedHeads.screens272
 #print axioms PackedHeads.sharp272
 #print axioms Frame80.frontier273
+#print axioms ResetCount.total
+#print axioms ResetCount.minimum
+#print axioms ResetCount.exact_iff
+#print axioms ResetCount.cap
+#print axioms ResetCount.pack
+#print axioms ResetCount.break_short
+#print axioms ResetCount.chain
+#print axioms ResetCount.force
+#print axioms ResetCount.mass_iff
+#print axioms ResetCount.construct
+#print axioms ResetCount.floor
+#print axioms ResetCount.break_at
+#print axioms ResetCount.break_chain
+#print axioms ResetCount.delay
+#print axioms ResetCount.missing_iff
+#print axioms EndpointBand.ready
+#print axioms EndpointBand.routes
+#print axioms Endpoint.phase
+#print axioms Endpoint.all_or_none
+#print axioms Endpoint.force
+#print axioms Endpoint.nested
+#print axioms Endpoint.abundance
+#print axioms Endpoint.maximal
+#print axioms Endpoint.test_iff
+#print axioms Endpoint.mass_iff

@@ -10,13 +10,21 @@
 
 The proofs study a possible alternating center column using **B35**, a one-sided model from the [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit). A seed survives as long as its observations follow the model’s rules. A zero marks a reset. Consecutive resets are 6 or 10 ticks apart.
 
+### What if just one seed survives forever?
+
+**One infinite B35 survivor would force at least 185,431,544,730 distinct infinite survivors at each of infinitely many widths.** Those widths increase by 16 bits at a time.
+
+At each such width, the seeds share the same first 100 bits and all reach one common row after 308–316 ticks. For that row and time, **every legal sequence of reset gaps occurs exactly once**. Whether even one seed survives forever remains open.
+
+[Lean proof](mass/EndpointTotal.lean) · [Where the number comes from](docs/RESULTS.md#counting-survivors) · [Missing-history test](mass/EndpointTest.lean)
+
 ### A sharp six-step bound for an infinite family
 
 Consider seeds whose resets come every six ticks over a prescribed interval. Let **k** be the position of the highest live bit, counting from zero. For each odd **k ≥ 1,283**, at least one seed in the [specified family](mass/SIX_STEP.md) survives **k − 180** observations. Every seed in that family fails by **k − 174**. At **k = 1,357**, a seed needs all six extra observations.
 
 An **84-bit repeating block** lets the proof remove one block at a time. Lean checks 241 table entries across 42 residue classes. Induction covers every remaining length. [See the proof](mass/SIX_STEP.md)
 
-### What would an infinite survivor look like?
+### Other constraints on survival
 
 | Result | What Lean proves |
 | --- | --- |
@@ -36,7 +44,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 proofs from source. The [recorded audit](mass/RepeatAudit.txt) covers [92 declarations](mass/RepeatAudit.lean) and lists only `propext`, `Classical.choice` and `Quot.sound`.
+The [check script](mass/check.sh) builds the B35 proofs from source. The [recorded audit](mass/RepeatAudit.txt) covers [117 declarations](mass/RepeatAudit.lean) and lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Explore further
 
