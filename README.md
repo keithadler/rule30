@@ -1,24 +1,45 @@
-# rule30
+# Rule 30 · Lean proofs and experiments
 
-Private working repo for the Wolfram Rule 30 Prize problems, starting with Problem 1 (is the center column ever periodic).
-Currently: evidence only, no proof of Problem 1 or of the period-2 case. Proved in Lean: the period-1 case, the reduction to Problem 1, and (2026-11-21) a repetition bound for the two columns beside the center (`lean/Repeat.lean`). The public companion repo is keithadler/rule30-seed-gap. See `LOG.md` for what has been done, `PRIZE_REQUIREMENTS.md` for the bar a submission must clear,
-`REPRODUCE.md` to rerun everything, `CONTRIBUTORS.md` for who and what contributed.
+[Wolfram’s Rule 30 Prize](https://www.rule30prize.org/) asks whether the center column produced by a single live cell ever becomes periodic. This repository studies Problem 1, especially the possibility of an alternating center column.
 
-### Period 2 in the main trap
+**Problem 1 remains open.** The results below concern the one-sided B35 model from the [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit). A seed passes a horizon of H if its first H observations obey the model’s rules. Its initial mass is the number of live bits in the starting row. Mass divergence would mean that every fixed mass budget eventually becomes insufficient.
 
-[LeftTrap](lean/LeftTrap.lean) and [TrapEntry](lean/TrapEntry.lean)
-prove that every row in T35 under the alternating-center hypothesis
-has a live cell 110 to 140 places left of center. At an event the
-stronger interval 120 to 130 holds. Run `cd lean && lake build TrapEntry`.
-The [log](LOG.md) records the remaining unbounded-width question.
+## Findings
 
-### Mass divergence with the official PrizeKit
+### A sharp deadline for infinitely many seeds
 
-[Mass proofs and reproduction](mass/README.md) give exact B35 thresholds
-for budgets 25 and 36, and two equivalences to arbitrarily late failures
-of minimum-mass seeds. Mass divergence remains open.
+For every odd highest live bit index **k ≥ 1283**, there is a seed in a specified family that passes **k − 180** observations. Every seed in this family fails by **k − 174**. So the waiting time grows without bound, but only **six** further observations are ever needed after the first k − 180.
 
-[When deleting the extra cell works](mass/README.md#when-deleting-the-extra-cell-works)
-gives the six-step trace test, a checked counterexample at 105, a successful
-deletion at 107, and the exact threshold at mass 43. The data through
-200 observations is experimental.
+The six is sharp. At **k = 1357**, a seed passes 1,182 observations and fails on observation 1,183. [Existence and deadline](mass/RepeatDeadline.lean) · [Sharp example](mass/SharpSix.lean)
+
+The family has fixed outer bits and a trace repeating `011111` from time 74 through time k − 181. An **84-bit repeating block** makes the infinite proof possible. Each 84-step update removes a block and transforms the remaining state. Lean checks **241 table entries across 42 odd residue classes**, then induction handles every block count. [Block identity](mass/Repeat84.lean) · [Finite tables](mass/RepeatCheck.lean) · [Proof guide](mass/SIX_STEP.md)
+
+### A constraint on any six-step run
+
+At an even reset time, suppose the next n observations follow `011111` repeatedly, with n odd and at least 85. Surviving n + 8 observations from that reset requires a live bit in positions n through n + 7 of the reset row. This result needs no fixed suffix. [General bound and sharp example](mass/ResetDeadline.lean)
+
+### Two leading patterns and 13 predecessor checks
+
+A separate reduction proves that initial mass divergence fails **if and only if** a seed that survives forever exists among a restricted set. Its highest bit index is at least 233, its first 100 bits match one of two patterns, and its last 80 bits are fixed. It must also fail all 13 candidate checks for a matching row eight bits shorter.
+
+[Equivalence](mass/PhaseWitness.lean) · [Full conditions](mass/PhaseResidual.lean) · [Exact predecessor search](mass/PhaseLinks.lean)
+
+**What remains open** is whether any such seed survives forever. The six-step deadline applies to the specified family. Mixed histories with six- and ten-step gaps remain possible. [Further results and open questions](mass/README.md)
+
+## Verify the proofs
+
+From the repository root with Git and Lean’s elan installed, run the following commands. The pinned PrizeKit checkout selects Lean 4.35.0.
+
+```sh
+git clone https://github.com/WolframInstitute/Rule30PrizeKit.git ../Rule30PrizeKit
+git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
+sh mass/check.sh ../Rule30PrizeKit
+```
+
+The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 19 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
+
+## More results and experiments
+
+- [Period 2](lean/TrapEntry.lean) and [left reconstruction](lean/LeftTrap.lean) locate a live cell 110 to 140 places left of center under the T35 alternating-center assumptions. At an event the interval narrows to 120 through 130. Run `cd lean && lake build TrapEntry`.
+- [Repetition bounds](lean/Repeat.lean) concern the two columns beside the center. [Mass thresholds and minimum failures](mass/README.md) include exact bounds for budgets 25, 36 and 43.
+- [Research log](LOG.md) · [Experiment instructions](REPRODUCE.md) · [Prize requirements](PRIZE_REQUIREMENTS.md) · [Contributors](CONTRIBUTORS.md) · [Seed gap repository](https://github.com/keithadler/rule30-seed-gap)

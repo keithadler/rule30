@@ -6,6 +6,10 @@ directly. These are local extensions. They assume the full B35 trace test,
 including consecutive gaps of 3. No T35 membership or eastern realization
 is required. The general conjecture remains open.
 
+## Six-step histories
+
+[Sharp deadlines and the 84-bit reduction](SIX_STEP.md) cover an infinite family of unmatched seeds. The [two-pattern reduction](PhaseWitness.lean) describes the remaining survival question.
+
 ## What was proved
 
 For a horizon H, the official test reads H bits starting at time 0.
@@ -48,7 +52,7 @@ alone do not rule out stabilization. No uniform density estimate is assumed.
 
 ## Reproduction
 
-From the private repo root, using Lean 4.35.0 and an existing clone of
+From the repository root, using Lean 4.35.0 and an existing clone of
 WolframInstitute/Rule30PrizeKit at d21a0ec7e678d5018ce13e6acfb89831801dac7b, run
 
 ```sh
