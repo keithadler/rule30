@@ -770,6 +770,86 @@ The proof counts how often a chosen gap length appears in a sliding pair of cons
 
 The theorem `Frame80.directed_failure` adds these conditions for every s to the counterexample characterization. It leaves open whether all four individual triples must recur and whether any such infinite survivor exists.
 
+### Branching and mixed schedules
+
+[MixedFrontier.lean](MixedFrontier.lean) combines the two lines of work.
+With the same 80-bit suffix and either selected 100-bit head, the
+remaining top indices now start at **265**. Formalize's
+[Screen264.lean](Screen264.lean) and [Frontier265.lean](Frontier265.lean)
+exclude every history at indices 233 through 264 by 181 observations.
+A witness at 264 survives 180. Formalize also contributed the synchronized
+transfer in [PhaseTransfer.lean](PhaseTransfer.lean), [DirectedTriple.lean](DirectedTriple.lean)
+and [FourTriples.lean](FourTriples.lean). The latter separates two cases
+where a double gap eventually disappears from the case where all four
+mixed triples recur. The recurrence of all four is still conditional.
+
+#### Which mixed schedules fail?
+
+Let k be the top index of a nonzero seed and t the starting time.
+The official Jen clock implies that the traces starting at a < b must
+differ at some offset at most k+b. [ResetFork.lean](ResetFork.lean)
+turns this into a bound on the first different reset gap.
+
+* [ResetMachine.lean](ResetMachine.lean) considers a deterministic machine
+  with M states, one output gap per state and one transition per reset.
+  If t is a reset and the machine gets every gap right at resets through
+  B = k + 2(t + 10M), the seed cannot survive B+11 observations.
+* [MixedSchedule.lean](MixedSchedule.lean) starts with any two nonempty
+  words A and B. Set W₀ = A, W₁ = B. Each subsequent word consists of
+  any positive number of copies of the newer word followed by the older
+  word. Counts may vary without bound. When A and B are made of legal
+  reset blocks, every stage is also made of legal blocks. One copy at
+  each stage gives Fibonacci concatenation.
+* The words from W₁ onward are nested prefixes. With
+  K = max(k+t, length A, length B), the observed column must disagree
+  with their limit at some offset strictly below **62K**. The theorem
+  concerns matching the schedule. The seed could still survive by taking
+  another legal gap.
+
+[GapPowers.lean](GapPowers.lean) bounds a repeated word followed by
+a prefix of itself. [ResetPowers.lean](ResetPowers.lean) bounds the
+number of ticks spent copying one word before the next concatenation.
+[GapExpansion.lean](GapExpansion.lean) considers the first stage longer
+than K. If the trace still agrees, that stage and its successor have
+lengths at most 4K and 10K. Further repetitions would already violate
+the overlap bound, while successive single copies force a longer
+overlap within the same deadline. The constant 62 is an upper bound.
+
+#### Repeated histories with different continuations
+
+[GapMemory.lean](GapMemory.lean) proves a finite branching requirement.
+Fix a start s, a history length n in gaps, and a phase period p > 0.
+Write B = k + 2(s + 9 + 10p·2ⁿ). Survival through B+11 forces two
+reset times a < b at or after s, congruent modulo p, with b−a ≤ 10p·2ⁿ.
+They have the same next n gaps and different following gaps. The later
+decision starts by B. This forces some history to have both continuations
+at every length, without saying every history does.
+
+[GapSpatial.lean](GapSpatial.lean), [ForkRewind.lean](ForkRewind.lean)
+and [ForkCriterion.lean](ForkCriterion.lean) convert these two histories
+into rows with the exact selected head. [ForkChain.lean](ForkChain.lean)
+moves both top indices forward by eight while moving the first differing
+bit back by eight. The rows can change at each step.
+
+[Frame80.block_iff](ForkScreen.lean) gives an equivalent finite test at
+unbounded scales. For each head and arbitrarily large s, choose a chain
+length N+1 and a common observation horizon H. Set d = floor((8N+8)/6).
+Consider all i, j and q satisfying
+
+* s ≤ i < j, i ≡ j modulo 8, j−i ≤ 80·2ᵈ,
+* j+8N ≤ 4s + 160·2ᵈ + 102 + 10d,
+* q ∈ {100, 102, 104, 106}.
+
+For each such choice it suffices to find **one** step u from 0 to N
+and **one** of the twelve prescribed suffixes for which no pair of
+H-survivors at top indices i+8u and j+8u with that head and suffix
+first differs at bit q+8(N−u), counting from bit zero. The same i, j
+and q would have to work for every step and every suffix if a permanent
+counterexample existed for that head. Establishing this test at
+arbitrarily large scales is open. Mass divergence remains unproved.
+
+[Tighter chain tests](RECURRENCE.md#tighter-chain-tests) reduce these ranges for general histories and for either missing double.
+
 ### Full 16-bit suffix experiment
 
 ```sh

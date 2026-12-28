@@ -1,3 +1,4 @@
+import SparseChain
 import Frontier265
 import HeadSharp
 import CombinedFrontier
@@ -70,3 +71,15 @@ end Repeat84
 #print axioms PackedHeads.sharp264
 #print axioms Frame80.frontier265
 #print axioms Frame80.mass_iff_screens
+
+#print axioms MixedClock.fork_window
+#print axioms MixedClock.machine_deadline
+#print axioms MixedClock.mixed_deadline
+#print axioms Frame80.mixed_frontier
+#print axioms Frame80.sourced_slide
+#print axioms Frame80.block_iff
+#print axioms MixedClock.same_word
+#print axioms MixedClock.tight
+#print axioms MixedClock.after_tail
+#print axioms MixedClock.break_four
+#print axioms MixedClock.break_mass

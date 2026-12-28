@@ -19,6 +19,12 @@ Exactly one or three recurring triples among these four is impossible. **Whether
 
 [Proof guide](mass/RECURRENCE.md) · [Lean theorems](mass/FourTriples.lean)
 
+### Tighter bounds on where matching histories must occur
+
+Every infinite survivor would force chains of paired rows with the same leading and trailing patterns. [SparseChain.lean](mass/SparseChain.lean) bounds the separation of their highest live bit indices by counting how much time each legal block consumes. For a chain of 17 pairs, the bound drops from 335,544,320 to 6,472,120. It falls to 74,480 if 6,6 eventually disappears, or 476,440 if 10,10 eventually disappears.
+
+These bounds are conditional on infinite survival. Proving that the required chains cannot exist at arbitrarily large scales remains open. [Chain tests and calculations](mass/RECURRENCE.md#tighter-chain-tests) · [Excluded mixed schedules](mass/README.md#which-mixed-schedules-fail)
+
 ### What a counterexample would have to do
 
 The search for an infinite B35 survivor now starts at **highest live bit index 265** among two selected leading patterns with a fixed suffix and extra predecessor conditions. The [finite check](mass/Screen264.lean) rules out these heads and the fixed suffix at indices 233 through 264 by observation 181. [A seed at index 264](mass/Frontier265.lean) passes 180, so the uniform deadline is sharp.
@@ -74,7 +80,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 54 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
+The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 65 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
 
 ## More results and experiments
 

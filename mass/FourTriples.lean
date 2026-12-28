@@ -232,7 +232,7 @@ private theorem reject_mono {x a H K : Nat} (le : H≤K) (r : Reject x a H) :
   · exact Or.inl (fun s => n (survivesTo_mono le s))
   exact Or.inr ⟨t,l,by omega,p,d⟩
 
-private theorem finite_clear {a : Nat}
+theorem finite_clear {a : Nat}
     (all : ∀ y, Immortal y → Often y (Double y a)) (m : Nat) :
     ∃ H, ∀ x, x<m → Reject x a H := by
   induction m with

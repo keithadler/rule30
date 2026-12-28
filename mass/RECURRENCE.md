@@ -43,3 +43,23 @@ The alternative test checks both rows of the table separately. For arbitrarily l
 ## Remaining mass-divergence question
 
 Even if every infinite survivor exhibits all four triples, a survivor exhibiting all four would still contradict initial mass divergence. [Frame80.mass_iff_screens](Frontier265.lean) separates the two recurrence tests from the remaining task of excluding such a survivor among the restricted candidates at index 265 or higher.
+
+## Tighter chain tests
+
+[MixedClock.tight](SparseChain.lean) counts how many different observation prefixes can arise at resets. If 6,6 is absent, each 6 must be followed by a 10. Reading from a reset, consume either a single 10 or the block 6,10. This gives lengths 10 and 16. If 10,10 is absent, use lengths 6 and 16. With no restriction, use 6 and 10.
+
+For lengths u and v set C(n) = 1 for n ≤ 0 and C(n) = C(n−u) + C(n−v) otherwise. The first six observations at a reset are fixed. Two reset starts with the same block index therefore agree for at least n + 6 observations. There are four possible even phases modulo eight. Among 4C(n) + 1 reset starts two must agree in phase and index. Since gaps last at most ten ticks, their separation is at most 40C(n).
+
+For a chain of N + 1 pairs put R = 40C(8N+3). The bounds below follow by evaluating the recurrence. They measure separation of top indices, not the number of rows tested.
+
+| Pairs | Earlier bound | Unrestricted | Missing 6,6 | Missing 10,10 |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 5,120 | 1,320 | 360 | 720 |
+| 9 | 327,680 | 22,400 | 2,200 | 6,000 |
+| 17 | 335,544,320 | 6,472,120 | 74,480 | 476,440 |
+
+In the [chain test](README.md#branching-and-mixed-schedules), replace the separation bound by j−i ≤ R and the upper index bound by j+8N ≤ 4s+2R. The four possible final differences remain 100, 102, 104 and 106. For each admissible chain of indices, a single impossible step and suffix suffices to break the chain.
+
+For a missing double, both reconstructed rows must still avoid that double from observation index 98 until the test horizon, counting only starts t with t+16 < H. [ForkChain.lean](ForkChain.lean) retains the time at which a reconstructed row joins the source orbit. That time is at most 98, so the restriction transfers to every link.
+
+The equivalence `break_four` requires successful breaks in both missing-double cases for each representative head at arbitrarily large starting indices. The unrestricted equivalence `break_mass` uses the same test with both doubles allowed. The proofs establish these equivalences. The required unbounded exclusions remain open.
