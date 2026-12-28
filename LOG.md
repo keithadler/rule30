@@ -439,3 +439,20 @@ Public repo `lean/Trap.lean` + `lean/TrapData.lean` (copied to `lean/` here), ge
 - No sorry; axioms propext, Classical.choice, Quot.sound. Build 9 s. Tenet on Trap.olean --all: 65,146 checked in 676 modules, 0 failed.
 - First attempt with one flat list of 1,570 triples and list membership did not finish in 10 minutes; bucketing by age fixed it.
 Period 2 now stands as two unproved statements: (a) every finite right half ends in the trap or a wall; (b) no finite left half matches a 3/5 sequence the trap allows.
+
+## 2026-12-27 (Lean proof of spacing inside T35)
+
+Under the alternating center hypothesis, at any event t in T35, cell 5
+at t equals the event bit at t+6. There is no event at t+12.
+Thus a gap of 3 in e forces a gap of 5 immediately afterwards.
+This allows 3,5,3. It does not settle trap entry or left-half compatibility.
+
+In lean/TrapSpacing.lean, predict_correct proves that after n steps the
+first 16-n bits are determined by the event window and alternating center.
+check_states checks all 173 age-zero windows by kernel reduction.
+short_then_long uses trap_gap at t+6 to locate the next event at t+16
+and exclude every intermediate time. This formalizes a restriction
+already implicit in the earlier computational language analysis.
+
+Run `cd lean && lake build TrapSpacing`. Both spacing and short_then_long
+report only propext, Classical.choice and Quot.sound.

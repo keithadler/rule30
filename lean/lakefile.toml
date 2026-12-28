@@ -9,3 +9,18 @@ name = "Period2"
 
 [[lean_lib]]
 name = "Repeat"
+
+[[lean_lib]]
+name = "WallData"
+
+[[lean_lib]]
+name = "Wall"
+
+[[lean_lib]]
+name = "TrapData"
+
+[[lean_lib]]
+name = "Trap"
+
+[[lean_lib]]
+name = "TrapSpacing"
