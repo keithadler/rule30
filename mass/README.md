@@ -170,3 +170,66 @@ Through 200 observations the experiment found 137 transitions with
 at least one minimum failing, including 67 simultaneous losses. At H=200
 there were 39,297,373 distinct accepted traces and one minimum seed of
 weight 67. This data does not prove an infinite sequence of failures.
+
+## From six-step signals to adjacent repairs
+
+[SwitchRepair.lean](SwitchRepair.lean) proves `adjacent_iff_signals` and
+`adjacent_iff_mass`. The remaining sufficient and necessary claim is
+`AdjacentEscape`. For all sufficiently large widths k, take any parent x
+meeting all of the following conditions.
+
+* Its exact k-bit expansion starts with 10 and ends in hex 8156.
+* It passes D observations for some D ≥ k and fails at tick D (horizon D+1).
+* If k < D, tick k−6 reads zero. If k is even, the diagonal parity below
+  matches the parent's reading at k+1.
+
+Show that x + 2^k eventually fails. The deadline may depend on x.
+This is open. The reduction selects a particular orbit if a permanent
+survivor exists. It does not assert that every survivor has this shape.
+
+### Why this family suffices
+
+1. [Parity.lean](Parity.lean) uses the official
+   [Rule30ConeTip.diag](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30ConeTip.lean).
+   XOR the negated bits at positions k−1−t in row t for 0 ≤ t < k.
+   The complement of this parity is the difference (XOR) of the two
+   readings at k+1. For an earlier repair the six-back test and parity
+   together characterize survival through k+2. A repair at the first
+   rejection itself always passes k+1. For odd k = D the filter stops there.
+2. [Returns.lean](Returns.lean) starts six ticks after a reset. A permanent
+   row must follow one of two rules at each free choice.
+
+   | Residue | Next trace block | Advance |
+   |---|---|---|
+   | 22 mod 64 | 011111 | 6 |
+   | 549 mod 1024 | 1111011111 | 10 |
+
+   A constant sequence of choices would equate a finite row and its later
+   iterate by trace injectivity. The outermost live bit moves outward,
+   contradicting equality. Thus the transition from short to long occurs
+   arbitrarily late. Those 16 observations fix the row modulo 65536 to
+   33110. The theorem `unbounded_delays` also shows that prescribing any
+   fixed finite past trace and this residue still permits any finite
+   number of returns, with the seed allowed to vary.
+3. [Adjacent.lean](Adjacent.lean) chooses a permanent orbit with odd top
+   index if possible. At late resets the leading bits are 110. Deleting
+   the top bit gives a parent that must eventually fail, by either a
+   forced odd observation or the choice of orbit. The short-to-long
+   transition is itself a reset, so the residue is retained on deletion.
+   This gives `late_repair`.
+
+The Formalize chat supplied ForcedGrowth, TwoBits, RepairTransfer and
+Adjacent. This version of Adjacent exposes the actual reset row in
+`at_reset_row`. Formalize's free-fork window motivated the return analysis.
+The general filtered transfer result uses the certified NoMass 43 123
+base. The adjacent reduction is independent of that numerical bound.
+
+### Finite audit
+
+Run `python3 mass/repairs.py 123`. Among 23,320 accepted parents of exact
+width 123 there were 50,279 positions from width through first rejection.
+26,491 passed the first tick and 21,436 remained eligible. In 1,108
+cases an earlier repair outlasted its parent. The restricted adjacent
+family contained 2,328 candidates, all rejected by horizon 138.
+The counts are experimental. Lean separately verifies the extremal
+example in `delay123`, including survival at 137 and rejection at 138.
