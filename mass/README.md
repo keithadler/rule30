@@ -852,6 +852,50 @@ arbitrarily large scales is open. Mass divergence remains unproved.
 
 [Tighter chain tests](RECURRENCE.md#tighter-chain-tests) reduce these ranges for general histories and for either missing double.
 
+### How much of a row needs testing?
+
+[FreePrefix.lean](FreePrefix.lean) constructs independent pairs with first differences at 100+8n. The same construction works when avoiding either chosen double after tick 98. [The resulting lower bounds](RECURRENCE.md#how-long-the-tests-must-run) apply to tests allowing different pairs at each step. The common-orbit test below imposes an additional condition.
+
+### When synchronized chains must break
+
+Indices are zero-based positions of the highest live bit. A chain has
+N+1 pairs at indices i+8u and j+8u for 0 ≤ u ≤ N. Their first difference
+is at bit q+8(N−u), where q is 100, 102, 104 or 106. In
+`FiniteRun.Common` all twelve suffixes at every step share the same
+forward orbit from the tick-98 comparisons. The top 1200 bits at those
+comparisons must lie in the settled set.
+
+* `ChainCut` excludes separation 8 at every scale for these comparisons.
+  `FiniteRun.bounds` proves j ≥ i+16 and j ≥ q+8N+989 when i ≥ 1101,
+  i < j, the indices agree modulo 8 and H ≥ q+8N+24. The second bound
+  comes from comparing the overlapping settled bands in `ChainSlope`.
+* For separation 16 and q = 100, `FiniteRun.Possible` asks for the
+  specific orbit and survival to 124+8(N−u) at each step. For i ≥ 1209,
+  i ≥ 8N+1073 is necessary and i ≥ 8N+1156 suffices for either head.
+  The thresholds differ by 83. Thus arbitrarily long finite chains exist.
+* `FiniteRun.mass_iff` in `OrbitScreen` reduces divergence to excluding
+  Common throughout finite windows at arbitrarily large scales s for
+  each head. Write R = `MixedClock.radius 0 N`. The test uses i ≥ s,
+  j−i ≤ R, j+8N ≤ 4s+2R and H ≥ 130+8N. For s ≥ 1209,
+  `FiniteRun.required` proves that success requires
+  **4s+2R < H+16N+1048**. Otherwise `common16` constructs a witness
+  at the upper edge. Whether sufficiently long tests succeed remains open.
+
+### Four prescribed rows
+
+`ChainPrefix.block_square_iff` gives a second equivalent test. For each
+head and residue modulo 8, find arbitrarily large starting indices in
+that residue where some horizon excludes `Square`. This fixes four
+trace prefixes at i, i+8, i+16 and i+24. The two pairs split at 108 and
+100 and the four trajectories merge by absolute top index i+122.
+
+`break317` excludes this configuration for 233 ≤ i ≤ 317 at horizon
+232. The first row alone suffices. At i = 317 a row with the prescribed
+135 observations survives 231 and fails at 232 (`ChainRange.lean`).
+This witness concerns the first row only. Unrestricted mixed histories
+remain open from index 265. Regenerate the 1800-bit band certificate with
+`python3 gen_chain_band.py | cmp - ChainBand.lean`.
+
 ### Full 16-bit suffix experiment
 
 ```sh

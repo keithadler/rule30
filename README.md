@@ -6,6 +6,16 @@
 
 ## Findings
 
+### How long must a recurrence test run?
+
+**The test must reach the fixed leading bits.** For either selected 100-bit head and every allowed 80-bit suffix, Lean constructs finite histories that avoid a chosen double gap, either 6,6 or 10,10, after tick 98. The construction works through all the freely chosen low bits.
+
+At highest live bit index n ≥ 200, the four-index test therefore needs **more than n − 99 observations**. At n = 265, for example, the first 166 observations cannot settle the test. Longer tests may still fail.
+
+[Construction and proof](mass/FreePrefix.lean) · [Chain horizon bounds](mass/RECURRENCE.md#how-long-the-tests-must-run)
+
+The [four-row test](mass/SquareScreen.lean) excludes a specific synchronized pattern through starting index **317** by observation 232. [A first row at 317](mass/ChainRange.lean) passes 231 observations. The broader search with unrestricted mixed histories still starts at **265**. [Shared-orbit results](mass/README.md#when-synchronized-chains-must-break)
+
 ### When two rows can merge
 
 Take two B35 rows x and z that first differ at bit r, counting from zero. Give x an eight-tick head start. If the rows become identical after d more ticks, how small can d be?
@@ -100,7 +110,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 73 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
+The [check script](mass/check.sh) builds the B35 modules from source in a temporary directory. [RepeatAudit.lean](mass/RepeatAudit.lean) checks the table sizes and prints the axiom dependencies of the headline theorems. The [recorded audit](mass/RepeatAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound` across 86 declarations. The finite certificates are checked by Lean’s kernel. The experimental data in this repository are separate from these proofs.
 
 ## More results and experiments
 

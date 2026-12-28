@@ -92,3 +92,20 @@ The weaker bound `all_final_positions` covers r ≥ 98, including all four final
 | 106 | ≥ 105 | ≥ 107 | ≥ 117 | ≥ 125 |
 
 The table assumes H ≥ r + 35 throughout. Entries are proved lower bounds.
+
+## How long the tests must run
+
+The trace bijection gives a way to build rows that pass short tests. At top index k, the leading 100 bits begin at q = k − 99. Any legal trace of length q fixes the q low bits. Appending the chosen head leaves those observations unchanged.
+
+[FreePrefix.pair](FreePrefix.lean) applies to either representative head, any of the twelve prescribed suffixes, and either forbidden double a,a. Let b denote the other gap length. For i ≥ 200 + 8n and j > i, it constructs two rows at top indices i and j that first differ at bit 100 + 8n. Both survive through H ≤ i − 99, with no forbidden double detected by the finite test after tick 98.
+
+The two words start with a common prefix of 94 or 102 observations depending on the parity of n. They then share repeated a,b blocks. At the chosen split one word starts a gap of length a, the other starts a gap of length b. The remaining gaps can all have length b. The first disagreement comes six ticks into the differing gaps. This construction proves the following necessary conditions.
+
+| Test | Hypotheses | Required horizon |
+| --- | --- | --- |
+| Four nearby indices | Starting index n ≥ 200 | H + 99 > n |
+| Independent pairs, either missing double | s ≥ 200, R = radius(a,N) | H + 8N + 107 > 4s + 2R |
+| Independent pairs, unrestricted | s ≥ 200, R = radius(0,N) | H + 8N + 107 > 4s + 2R |
+| [Shared orbit](OrbitScreen.lean), unrestricted | s ≥ 1209, H ≥ 130 + 8N, R = radius(0,N) | H + 16N + 1048 > 4s + 2R |
+
+For independent pairs the construction uses separation eight and the final split position 100. The shared-orbit proof uses separation sixteen and requires the reconstructed rows to join the same orbit. These lower bounds describe limitations of the tests. They do not exhibit infinite survivors.

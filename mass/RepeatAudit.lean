@@ -1,3 +1,5 @@
+import OrbitScreen
+import FreePrefix
 import ReverseCut
 import SparseChain
 import Frontier265
@@ -93,3 +95,17 @@ end Repeat84
 #print axioms Frame80.reverse_tens
 #print axioms Frame80.no_short_link
 #print axioms Frame80.all_final_positions
+
+#print axioms ChainPrefix.through317
+#print axioms ChainPrefix.sharp
+#print axioms ChainPrefix.break317
+#print axioms ChainPrefix.block_square_iff
+#print axioms FiniteRun.bounds
+#print axioms FiniteRun.common16
+#print axioms FiniteRun.mass_iff
+#print axioms FiniteRun.required
+#print axioms FreePrefix.construct
+#print axioms FreePrefix.pair
+#print axioms FreePrefix.screen_floor
+#print axioms FreePrefix.chain_floor
+#print axioms FreePrefix.unrestricted_floor
