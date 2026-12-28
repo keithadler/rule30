@@ -6,6 +6,8 @@ directly. These are local extensions. They assume the full B35 trace test,
 including consecutive gaps of 3. No T35 membership or eastern realization
 is required. The general conjecture remains open.
 
+[After the fifth ten-step gap](CONTINUATION.md) gives the three-state test, the sharp deadline and the remaining mixed histories.
+
 ## Six synchronized histories
 
 [The fifth-gap test](MIXED.md) fixes the first ten-step gap at 156 and reduces the search to a common continuation of six histories. The continuation must contain another ten-step gap before a specified cutoff. Lean also proves that this restriction still allows survival through the entire free portion of the initial rows.

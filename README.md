@@ -2,7 +2,7 @@
 
 This research branch studies whether the Rule 30 center column eventually becomes periodic. **Problem 1 and mass divergence remain open.**
 
-[Six synchronized histories and the fifth ten-step gap](mass/MIXED.md) gives the latest reduction and proves why the exclusion test must reach the fixed leading bits. See the [public overview and prior work](https://github.com/keithadler/rule30/tree/main#prior-work).
+[After the fifth ten-step gap](mass/CONTINUATION.md) reduces the common continuation to three clock states and proves a sharp deadline at unbounded widths for histories with a long run of six-step gaps. See the [public overview and prior work](https://github.com/keithadler/rule30/tree/main#prior-work).
 
 Proved in Lean: the period-1 case, the reduction to Problem 1, and (2026-11-21) a repetition bound for the two columns beside the center (`lean/Repeat.lean`). The public companion repo is keithadler/rule30-seed-gap. See `LOG.md` for what has been done, `PRIZE_REQUIREMENTS.md` for the bar a submission must clear,
 `REPRODUCE.md` to rerun everything, `CONTRIBUTORS.md` for who and what contributed.
