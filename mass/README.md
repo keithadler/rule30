@@ -1,5 +1,7 @@
 # B35 mass divergence
 
+[Mixed histories after the second ten](MIXED-TENS.md) gives a uniform deadline for a third ten-step gap and a 102-bit restriction on the remaining mass-divergence test. The general case remains open.
+
 [One reset index per parity](SINGLE.md) reduces the 24-start test to arbitrarily late individual starts and one fixed 22-bit residue. Eventual failure remains open.
 
 [A sharp one-tick boundary](MERGERS.md) gives a strict upper bound at b + 458 and exact finite saturation at b + 459. That test uses 24 consecutive block starts.

@@ -1,5 +1,7 @@
 # One reset index per parity
 
+[Mixed histories after the second ten](MIXED-TENS.md) gives a uniform deadline for a third ten-step gap and a 102-bit restriction on the remaining mass-divergence test. The general case remains open.
+
 **Mass divergence is still open.** [LowReset.lean](LowReset.lean) proves that the following condition is equivalent to mass divergence in the one-sided B35 model.
 
 For each parity and each minimum index M, find one b ≥ M of that parity and a finite H such that **every saturated reset row Y with Y mod 2²² = 0x364116 fails by H**. The even and odd choices can be arbitrarily far apart. The remaining step is to prove that such indices exist.
