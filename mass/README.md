@@ -233,3 +233,130 @@ cases an earlier repair outlasted its parent. The restricted adjacent
 family contained 2,328 candidates, all rejected by horizon 138.
 The counts are experimental. Lean separately verifies the extremal
 example in `delay123`, including survival at 137 and rejection at 138.
+
+## Mandatory adjacent repairs
+
+[ForcedSwitch.lean](ForcedSwitch.lean) reduces the problem to the case
+**D = k**. The parent survives k observations and fails on the very next
+one. `ForcedAt k` requires the adjacent repair to survive forever, with
+the same leading 10 and trailing 8156 conditions on the parent.
+
+Assume y survives forever and put p = floor(log₂ y). For each k ≥ p+1921
+of the same parity as p, `forced_at_read` proves
+
+    observation of y at 2k−p−6 is one  ⇒  ForcedAt k.
+
+Here is the construction.
+
+1. Choose a reset of y at time t with p+t = k+d and d in {34,36,38,40,42}.
+   Such a reset exists because the next five even ticks contain a zero.
+2. Prepend d ticks ending at this same row. Begin with the two blocks
+   0111111111 and 011111. Their concatenation has initial row residue
+   33110 by the official trace bijection. Complete the remaining length
+   using blocks of six and ten. The past has to be realized by a finite
+   seed that meets the actual row at t.
+3. [History44.lean](History44.lean) provides every prescribed 44-tick
+   history at age ≥1921 for nonzero seeds. Use 44−d padding ticks first.
+   Those two or more genuine forward steps force the new seed's top
+   three bits to be 110. Its highest bit has index k by edge growth.
+4. From tick d onward the new seed follows the original orbit. Its
+   six-back bit at k−6 is therefore the original bit at 2k−p−6.
+   When this is one, deleting the leading bit causes immediate failure.
+
+Increasing k by two moves this test four ticks ahead. Two resets cannot
+be four ticks apart. Hence one of k and k+2 has a mandatory permanent
+repair. This proves `forced_pair` and `dense_forced`.
+
+[Residues.lean](Residues.lean) gives another restriction. Increasing k
+by ten moves the test twenty ticks ahead. If the tests eventually all
+read zero on this progression, every intervening pair of gaps must be
+10+10. This would make the observed column eventually periodic, excluded
+by the official `col_not_eventually_periodic` for nonzero finite rows.
+
+[Deadlines.lean](Deadlines.lean) proves two independent criteria. Each is
+equivalent to mass divergence. Write cleared(k,H) when all eligible
+mandatory adjacent repairs at width k fail by H.
+
+* `finite_windows_iff` asks for arbitrarily late windows of four consecutive
+  widths cleared by a common finite H. The deadline may vary by window.
+* `finite_residues_iff` permits choosing any two consecutive residue classes
+  modulo 10. Each sufficiently large width in them must have a finite
+  clearing deadline, which may depend on the width.
+
+Neither unbounded condition has been proved.
+
+### History certificates
+
+Formalize supplied [HeadBand.lean](HeadBand.lean), which proves a
+400-cell moving band theorem. [History.lean](History.lean) uses the
+official [Rule30LateTwins](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30LateTwins.lean)
+backward synchronization lemma to recover 34 ticks at age 1474.
+[Band500.lean](Band500.lean) extends the band to 500 cells and supplies
+the routes for 44 ticks. Each listed inverse step uses a 010 or 011110
+factor entirely inside the band of agreement. Lean checks every route
+and both possible new bits in every band extension. The generating script
+is outside the trusted proof.
+
+```sh
+python3 mass/gen_history.py | cmp - mass/Band500.lean
+```
+
+## A fixed 38-bit suffix
+
+[Triple.lean](Triple.lean) adapts the paired-history idea from Formalize
+to preserve the 8156 suffix on **every** member of a triple.
+
+Take a late reset at time t. Use d = 38 or 42 preceding ticks and write
+W = p+t. Both lengths begin with gaps 10 and 6. The remaining gaps are
+the three permutations of (6,6,10) for 38 and of (6,10,10) for 42. All three
+repairs of width parameter k = W−d then reach the same row at time d.
+Their six-back tests read that common row at W−2d−6. The two tested
+times differ by eight, which cannot separate two resets. At least one
+of the triples therefore consists entirely of mandatory repairs.
+
+The first path in each triple starts with the same 38 observations. This
+fixes 38 low bits to **0x301c9f8156**. By `low38_iff_mass`, it suffices to
+clear this suffix at arbitrarily late intervals of 14 consecutive widths.
+Each width uses D=k, the first observation affected by the top bit. The
+14-width condition and the four-width condition use different suffixes.
+
+### Suffix audit
+
+```sh
+c++ -std=c++17 -O3 -Wall -Wextra mass/switch_scan.cpp -o /tmp/rule30-switch
+/tmp/rule30-switch 220 > /tmp/rule30-switch.csv
+cmp /tmp/rule30-switch.csv mass/switch220.csv
+python3 mass/verify_switch.py /tmp/rule30-switch.csv
+```
+
+The traversal visits B35 words, reconstructs each new initial bit by
+diagonal XOR, and prunes on the fixed 38 bits. At k it requires leading
+110 and a forced tick. It follows each accepted seed with zero higher
+initial bits until rejection. The suffix fixes the parent because k ≥ 38.
+A blank deadline means there were no candidates at that width.
+The program exits with an error if any candidate reaches horizon 256.
+
+For k from 38 through 220 the scan counted **18,870,525** candidates.
+All failed by horizon 248. The independent Python forward simulation
+checks every displayed witness and recomputes every count and maximum
+through k=123. [Delay220.lean](Delay220.lean) verifies survival through
+247 and rejection at 248 for the reported k=220 witness. The large
+enumeration is experimental and does not imply the unbounded claim.
+
+## Kernel-checked rejection bounds
+
+[Cut124.lean](Cut124.lean) exhausts every accepted length-124 trace
+beginning with the first 11 observations of residue 8156. It splits the
+tree into independent subtrees and checks packed reconstruction followed
+by actual zero-wall evolution. This is the slowest part of check.sh
+(about nine minutes for this file on the development machine).
+
+[CutProof.lean](CutProof.lean) proves the reconstruction formula and
+connects this check to arbitrary integer seeds. Every seed below 2^124
+ending in 8156 is rejected by horizon 141. An explicit seed survives
+140. For parents of width k=123 beginning with 10, the repaired seed
+has top three bits 110. The stronger bound is 138 in this case.
+`sharp123` proves cleared(123,138) and the failure of cleared(123,137).
+`first_124` proves cleared(k,141) for every k ≤ 123. These results
+upgrade the earlier finite deadline experiment to proofs. They leave
+arbitrarily late windows open.
