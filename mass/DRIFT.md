@@ -19,6 +19,10 @@ The theorem `forever` proves that passing every iteration is equivalent to survi
 
 **`orbit_mass_iff` says mass diverges exactly when every finite reset row eventually fails this test.** This is a reformulation. We have no proof that the iteration always stops.
 
+## Failure at the header
+
+The parallel Formalize session verified [all 1,344 phase and offset cases](HEADER-BARRIER.md). If q ≥ 84 bits lie beneath a settled header and the first departure is at or beyond q, the current signature test or the next one must fail. Survival for q + 20 observations is impossible. The bound is sharp across the full header family. [HeaderEnd.necessary](HeaderEnd.lean) shows that after 2,494 jumps, every hypothetical immortal row must always depart strictly below its settled header.
+
 ## What the header forces
 
 For the [two selected headers](SINGLE.md#parallel-header-test-and-credit), r + 50 low bits lie below the header. At a reset t the header starts at r + 50 + t. Its first 11 bits suffice to force departure from any phase of the wave. [HeaderSpatial.step](HeaderSpatial.lean) forces the next ten to close by tick r + 64 + 2t if the row survives for r + 65 + 2t observations.
