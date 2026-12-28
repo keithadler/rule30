@@ -516,3 +516,13 @@ the official-kit check. Exactly 37 simultaneous failures through horizon
 fails next. Uniform geometric upper bound on the fraction of low-mass
 later rows using the Formalize chat's spacing idea. The missing result is
 an unbounded supply of failures at the exact minimum initial mass.
+
+## 2026-12-27 (the six-step deletion test)
+
+The [mass notes](mass/README.md#when-deleting-the-extra-cell-works)
+give the exact high-bit deletion criterion and its limitation. At h=105
+the extra cell is necessary. At 107 deletion yields a true minimum
+failure. Formalize's threshold checks at 120 and 123 were incorporated
+and rebuilt locally. The independent enumeration through H=200 found
+137 transitions with a minimum failure, 67 simultaneous. The unbounded
+claim remains open.

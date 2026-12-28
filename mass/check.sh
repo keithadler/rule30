@@ -9,8 +9,11 @@ if [ "$(git rev-parse HEAD)" != "$pin" ]; then
 fi
 lake build Ruliology.CellularAutomata.Rule30ZeroCoastBridge Ruliology.CellularAutomata.Rule30PackedReconstruction
 obj=$(mktemp -d)
-trap 'rm -f "$obj/Leader.olean" "$obj/MassFrontier.olean"; rmdir "$obj"' EXIT
-lake env lean -R "$here" -o "$obj/Leader.olean" "$here/Leader.lean"
-lake env lean -R "$here" -o "$obj/MassFrontier.olean" "$here/MassFrontier.lean"
-LEAN_PATH="$obj${LEAN_PATH:+:$LEAN_PATH}" lake env lean "$here/Rescue.lean"
-LEAN_PATH="$obj${LEAN_PATH:+:$LEAN_PATH}" lake env lean "$here/Density.lean"
+trap 'rm -f "$obj/Leader.olean" "$obj/MassFrontier.olean" "$obj/Rescue.olean" "$obj/Plateau.olean" "$obj/EarlyExit.olean" "$obj/Exact.olean" "$obj/Drop.olean"; rmdir "$obj"' EXIT
+export LEAN_PATH="$obj${LEAN_PATH:+:$LEAN_PATH}"
+for name in Leader MassFrontier Rescue Plateau EarlyExit Exact Drop; do
+  lake env lean -R "$here" -o "$obj/$name.olean" "$here/$name.lean"
+done
+for name in Density Examples; do
+  lake env lean "$here/$name.lean"
+done

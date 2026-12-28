@@ -105,3 +105,68 @@ These bounds apply to later rows. A finite initial seed can grow, so they
 do not rule out a permanent minimum. Formalize also identified the limit
 of using only the edge. While the top bit stays below a band's upper end,
 emptiness of that band just tests whether the top bit reached its lower end.
+
+## When deleting the extra cell works
+
+[Drop.lean](Drop.lean) uses a zero-based time h. A seed surviving h
+observations has been tested at times 0 through h−1. Let μ(h) be
+the least mass among those seeds.
+
+For h ≥ 6 take a seed y below 2^(h+1), with bit h set, surviving h+1
+observations. Remove its top bit to obtain x. The first h observations
+agree, and the next observation flips. The B35 acceptance rule permits
+both choices exactly when the observation at h−6 was zero. Thus if
+that earlier observation was one, x fails on observation h+1. If y
+has mass at most μ(h)+1, x has exactly mass μ(h) (direct).
+
+The theorem signal_iff also permits a test using only the new horizon.
+There is an exact-minimum failure at h if and only if some surviving y
+as above has bit h set, a one at trace time h−6, and weight at most
+μ(h+1)+1. If the minimum rose, every old minimum failed and the
+particular x need not be one of them. If the minimum stayed fixed,
+x itself is the required failure. Existence at arbitrarily large h
+remains open (signals_iff_mass).
+
+[Plateau.lean](Plateau.lean) and [Exact.lean](Exact.lean) check all
+weight-at-most-38 survivors at 102 observations. They also cover seeds
+with arbitrary higher bits, since removing an occupied higher bit would
+undercut the minimum. The certified survivors remaining at horizons
+102 through 111 number 8, 5, 2, 2, 2, 2, 1, 1, 1, 0 respectively.
+
+[Examples.lean](Examples.lean) distinguishes h=105 from h=107.
+At 105, the minimum is 38 but the lightest failure has weight 39.
+At 107, removing bit 107 from a passing 39-bit seed yields a failing
+38-bit seed. The other minimum survives. This refutes the proposed
+strengthening to every odd horizon and leaves the unbounded question open.
+
+[EarlyExit.lean](EarlyExit.lean) integrates the Formalize chat's
+prefix search, split here into smaller kernel checks. It proves exact
+rejection thresholds of 120 for weight 42 and 123 for weight 43, and
+sharp separation of 96 between minimum 120-observation windows.
+Consequently, exactly 44 transitions through horizon 123 lose every
+minimum at once. These results use the same official B35 definitions.
+
+## Independent enumeration
+
+Run from the repository root with a C++17 compiler and Python 3.10 or later.
+
+```sh
+c++ -std=c++17 -O3 mass/signals.cpp -o /tmp/rule30-signals
+/tmp/rule30-signals 200 > /tmp/rule30-signals.csv
+cmp /tmp/rule30-signals.csv mass/signals200.csv
+python3 mass/verify_signals.py /tmp/rule30-signals.csv
+```
+
+[signals200.csv](signals200.csv) records computational results. Row H counts
+failures from H−1 to H. The C++ traversal generates B35 words and recovers
+initial bits by antidiagonal XOR scans. It counts high-bit extensions at
+forced observations and checks consistency with the change in the minimum
+and number of ties. Python independently extends actual seeds by both
+possible high bits and tests by forward evolution through H=110. It also
+checks every displayed witness through H=200. A witness alone gives an
+upper bound on the minimum.
+
+Through 200 observations the experiment found 137 transitions with
+at least one minimum failing, including 67 simultaneous losses. At H=200
+there were 39,297,373 distinct accepted traces and one minimum seed of
+weight 67. This data does not prove an infinite sequence of failures.

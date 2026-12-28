@@ -17,3 +17,8 @@ The [log](LOG.md) records the remaining unbounded-width question.
 [Mass proofs and reproduction](mass/README.md) give exact B35 thresholds
 for budgets 25 and 36, and two equivalences to arbitrarily late failures
 of minimum-mass seeds. Mass divergence remains open.
+
+[When deleting the extra cell works](mass/README.md#when-deleting-the-extra-cell-works)
+gives the six-step trace test, a checked counterexample at 105, a successful
+deletion at 107, and the exact threshold at mass 43. The data through
+200 observations is experimental.
