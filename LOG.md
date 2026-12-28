@@ -456,3 +456,45 @@ already implicit in the earlier computational language analysis.
 
 Run `cd lean && lake build TrapSpacing`. Both spacing and short_then_long
 report only propext, Classical.choice and Quot.sound.
+
+## 2026-12-27 (finite left half at T35 entry)
+
+Assume the center alternates starting at zero. At any T35 event, Lean
+proves that the row has a one in each of the depth intervals [94,100]
+and [120,130]. At ANY time in T35 it has a one in [110,140].
+Thus if the initial left half is zero past W, trap entry at time t
+requires W+t >= 110. Late entry remains possible.
+
+The gap 3 must be paired with the next 5. In physical time the resulting
+blocks have length 10 or 16, with events at offsets {0} or {0,6}.
+Column -1 is the complement of the event bit. Its packed blocks are
+1022 and 65470, low bit first. With columns r,c ordered right to left,
+the next column is (c >> 1) XOR (c OR r). Initially r can be replaced by
+zero since c is one whenever the center is one. Each step loses one
+known time bit. The first n bits therefore recover depths 1 through n.
+
+Lean checks that every path covering n times has a one beyond depth w
+for (n,w) = (100,93), (130,119). The final block may extend beyond n.
+From any trap state an event follows within 10 steps. A one at depth
+120..130 then has an ancestor at depth 110..140 at the original time.
+Build with `cd lean && lake build TrapEntry`. The theorems depth100,
+depth130, entry and exclude_of_unbounded use propext, Classical.choice
+and Quot.sound. The last theorem is conditional. It would suffice to
+prove that for every w some n passes the check. That uniform statement
+is OPEN and could be stronger than necessary, as the block list permits
+paths which the right side might never realize.
+
+Independent Python check: run `python3 p2/left_trap.py` at repo root.
+Every reconstructed prefix was also run forward with alternating center.
+Counts include distinct paths that agree up to the horizon. Min is the
+minimum deepest one over these truncated reconstructions.
+
+| n | paths | min |
+|---|------:|----:|
+| 100 | 330 | 94 |
+| 130 | 1609 | 120 |
+| 160 | 8117 | 144 |
+| 180 | 24344 | 168 |
+| 200 | 73217 | 187 |
+
+Only the first two rows have corresponding Lean lower bounds.

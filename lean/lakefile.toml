@@ -24,3 +24,9 @@ name = "Trap"
 
 [[lean_lib]]
 name = "TrapSpacing"
+
+[[lean_lib]]
+name = "LeftTrap"
+
+[[lean_lib]]
+name = "TrapEntry"
