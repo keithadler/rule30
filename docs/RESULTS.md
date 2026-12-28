@@ -14,13 +14,13 @@
 
 Here [Endpoint.recover](../mass/PairTest.lean) reconstructs 174–182 ticks in steps of two at the selected phases. [Endpoint.combine](../mass/EndpointTotal.lean) prepends 158 ticks, giving the five depths below. The [survivor theorem](../mass/PairCount.lean) uses a reset to choose one depth at each width. It does not assert that every endpoint works at every depth.
 
-**Periodic gaps.** Krzysztof Woś and Gemini documented the [84- and 155-bit periods](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PeriodTwoQuintupleExclusions.lean) for repeated six- and ten-tick gaps and the [325-bit period](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PeriodTwoPreperiodicWalls.lean) for alternating gaps. The [six-step result here](../mass/SIX_STEP.md) gives a sharp deadline for a specified family of finite seeds.
+**Periodic gaps.** Krzysztof Woś and Gemini documented the [84- and 155-bit periods](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PeriodTwoQuintupleExclusions.lean) for repeated six- and ten-tick gaps and the [325-bit period](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30PeriodTwoPreperiodicWalls.lean) for alternating gaps. Troy Lowry and OpenAI Codex also give a 325-column period for alternating gaps in [PeriodicThreeFive](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/README.md#L654). The [six-step result here](../mass/SIX_STEP.md) gives a sharp deadline for a specified family of finite seeds.
 
 **Mass thresholds.** The [table in lhallee/rule30-open](https://github.com/lhallee/rule30-open/blob/d41a1cb0ad3997a8da348c3b66f6a9fa32f5dfb8/Rule30Open/PeriodTwo/GapMass.md#L55-L71) includes 25 → 72, 36 → 100, 42 → 120 and 43 → 123, where each arrow maps a starting mass budget to the least excluding horizon. That project also provides a [Lean proof for 40 → 116](https://github.com/lhallee/rule30-open/blob/d41a1cb0ad3997a8da348c3b66f6a9fa32f5dfb8/Rule30Open/PeriodTwo/GapMass.lean). The local proofs cover [25 and 36](../mass/MassFrontier.lean) and [42 and 43](../mass/EarlyExit.lean#L279-L305). No priority claim is made for the values or their formalization.
 
 ## Counting survivors
 
-Suppose one finite seed survives forever in B35. [Endpoint.trillion](../mass/PairCount.lean) gives an infinite sequence of widths spaced 16 bits apart. At each width, the proof identifies a common prefix, a later reset row on the original orbit and a time D to reach it. These may vary with the width.
+Suppose one finite seed survives forever in B35. [Endpoint.trillion](../mass/PairCount.lean) gives an infinite sequence of widths spaced 16 bits apart. If the original seed has width n, the first selected width lies between **n + 16,942 and n + 16,956**. At each width, the proof identifies a common prefix, a later reset row on the original orbit and a time D to reach it. These may vary with the width.
 
 Each reset gap lasts 6 or 10 ticks. For example, there are two histories of length 16, namely (6,10) and (10,6). Counting by the last gap gives **C(D) = C(D − 6) + C(D − 10)**, with C(0) = 1 and negative inputs contributing zero.
 
@@ -32,7 +32,7 @@ Each reset gap lasts 6 or 10 ticks. For example, there are two histories of leng
 | 338 | 2,645,328,527,998 |
 | 340 | 3,158,150,020,168 |
 
-The smallest count gives the headline bound. The hard part is proving that **every** history can occur under the assumption of infinite survival. The proof reconstructs each history backwards in two stages, allowing a gap to cross the join. The history and final row uniquely determine the initial seed. This gives the matching upper bound in [Endpoint.maximal](../mass/EndpointTotal.lean).
+At every selected width, the shortest depth gives a lower bound of **1,554,605,830,999 permanent seeds**. The hard part is proving that **every** history can occur under the assumption of infinite survival. The proof reconstructs each history backwards in two stages, allowing a gap to cross the join. The history and final row uniquely determine the initial seed. This gives the matching upper bound in [Endpoint.maximal](../mass/EndpointTotal.lean).
 
 The [earlier bound](../mass/EndpointTotal.lean) gave at least 185,431,544,730 survivors merging after 308–316 ticks. The longer reconstruction preserves 135 additional leading bits by using separate certificates for the two possible leading patterns and five possible reset times.
 
