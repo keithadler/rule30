@@ -8,19 +8,23 @@
 
 ## Counting survivors
 
-Suppose one finite seed survives forever in B35. [Endpoint.abundance](../mass/EndpointTotal.lean) gives an infinite sequence of widths spaced 16 bits apart. At each width, the proof identifies a common prefix, a later reset row on the original orbit and a time D to reach it. These may vary with the width.
+Suppose one finite seed survives forever in B35. [Endpoint.trillion](../mass/PairCount.lean) gives an infinite sequence of widths spaced 16 bits apart. At each width, the proof identifies a common prefix, a later reset row on the original orbit and a time D to reach it. These may vary with the width.
 
 Each reset gap lasts 6 or 10 ticks. For example, there are two histories of length 16, namely (6,10) and (10,6). Counting by the last gap gives **C(D) = C(D − 6) + C(D − 10)**, with C(0) = 1 and negative inputs contributing zero.
 
 | Ticks to the common row | Legal histories |
 | ---: | ---: |
-| 308 | 185,431,544,730 |
-| 310 | 221,378,866,489 |
-| 312 | 264,295,580,664 |
-| 314 | 315,531,401,964 |
-| 316 | 376,699,990,941 |
+| 332 | 1,554,605,830,999 |
+| 334 | 1,855,981,224,357 |
+| 336 | 2,215,779,055,205 |
+| 338 | 2,645,328,527,998 |
+| 340 | 3,158,150,020,168 |
 
 The smallest count gives the headline bound. The hard part is proving that **every** history can occur under the assumption of infinite survival. The proof reconstructs each history backwards in two stages, allowing a gap to cross the join. The history and final row uniquely determine the initial seed. This gives the matching upper bound in [Endpoint.maximal](../mass/EndpointTotal.lean).
+
+The [earlier bound](../mass/EndpointTotal.lean) gave at least 185,431,544,730 survivors merging after 308–316 ticks. The longer reconstruction preserves 135 additional leading bits by using separate certificates for the two possible leading patterns and five possible reset times.
+
+[Endpoint.pair_iff](../mass/PairTest.lean) allows two successive 158-tick histories to be chosen independently. It suffices to find one absent ordered pair for each leading pattern and residue class at arbitrarily large widths. The pair can depend on the width. [Proof and limits](../mass/README.md#two-successive-histories)
 
 [Endpoint.mass_iff](../mass/EndpointTest.lean) gives a separate 158-tick test for initial mass divergence. It requires exclusions at arbitrarily large scales for both leading patterns and all 16 residue classes. A single missing history at one width would leave this open.
 

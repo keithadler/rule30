@@ -1,3 +1,6 @@
+import PairCount
+import PairFloor
+import PairCut
 import EndpointTest
 import Sharp272
 import EntryProof
@@ -144,3 +147,13 @@ end Repeat84
 #print axioms Endpoint.maximal
 #print axioms Endpoint.test_iff
 #print axioms Endpoint.mass_iff
+#print axioms Endpoint.pairRoutes
+#print axioms Endpoint.recover
+#print axioms Endpoint.common
+#print axioms Endpoint.double
+#print axioms Endpoint.pair_iff
+#print axioms Endpoint.pair_floor
+#print axioms Endpoint.trillion
+#print axioms Endpoint.probe_mem
+#print axioms Endpoint.probe_dead
+#print axioms Endpoint.window

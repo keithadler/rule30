@@ -8,7 +8,7 @@ directly. These are local extensions. They assume the full B35 trace test,
 including consecutive gaps of 3. No T35 membership or eastern realization
 is required. The general conjecture remains open.
 
-[Survivor multiplicity](#what-one-permanent-seed-would-imply) · [Counting reset histories](#short-chains-and-missing-histories) · [Public overview](../README.md)
+[Two successive histories](#two-successive-histories) · [Survivor multiplicity](#what-one-permanent-seed-would-imply) · [Counting reset histories](#short-chains-and-missing-histories) · [Public overview](../README.md)
 
 ## Current bounds
 
@@ -973,6 +973,16 @@ pattern above q low bits. In this class any surviving endpoint realizes
 all the legal histories for a compatible head. The required exclusions
 remain open. Regenerate the certificate using
 `python3 gen_endpoint_band.py | cmp - EndpointBand.lean`.
+
+### Two successive histories
+
+[PairCount.lean](PairCount.lean) strengthens the count to **1,554,605,830,999** with D between 332 and 340. The [new certificate](PairRoutes.lean) rewinds 174, 176, 178, 180 or 182 steps at each of the two selected phases, keeping 1,935 leading bits. Another 158 steps of reconstruction preserve the selected 100-bit head. Gaps may cross that join. Regenerate the routes with `python3 gen_pair_routes.py | cmp - PairRoutes.lean`.
+
+[Endpoint.double](PairTest.lean) gives a second consequence. Choose any legal 158-tick history v for the endpoint Y. The remaining 16–24 ticks can be filled by complete legal blocks. If the original orbit survives forever, a permanent Y with that history must exist at the aligned width. Every legal 158-tick history w leading into that Y is then possible.
+
+Write q for the number of bits below the original 1,800-bit pattern. The extra 135 fixed bits leave q − 135 free. [Endpoint.pair_iff](PairTest.lean) proves mass divergence is equivalent to the following test. For each of the two patterns and each residue class modulo 16, find arbitrarily large q in that class, some H ≥ 11 and a legal pair (w, v) such that no candidate surviving 158 + H observations has w before Y and v starting at Y with the required leading bits.
+
+[Endpoint.pair_floor](PairFloor.lean) proves H > q − 135 is necessary at every q ≥ 293. Before that boundary every pair can be realized by a finite seed. [Endpoint.window](PairCut.lean) proves that the second history consisting of 23 six-tick gaps followed by two ten-tick gaps rules out every first history at H = 240 for 294 ≤ q ≤ 333. This covers each residue at least twice. The existence of successful tests at arbitrarily large q remains open.
 
 ### Full 16-bit suffix experiment
 

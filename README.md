@@ -12,11 +12,11 @@ The proofs study a possible alternating center column using **B35**, a one-sided
 
 ### What if just one seed survives forever?
 
-**One infinite B35 survivor would force at least 185,431,544,730 distinct infinite survivors at each of infinitely many widths.** Those widths increase by 16 bits at a time.
+**One infinite B35 survivor would force at least 1,554,605,830,999 distinct infinite survivors at each of infinitely many widths.** Those widths increase by 16 bits at a time.
 
-At each such width, the seeds share the same first 100 bits and all reach one common row after 308–316 ticks. For that row and time, **every legal sequence of reset gaps occurs exactly once**. Whether even one seed survives forever remains open.
+At each such width, the seeds share the same first 100 bits and all reach one common row after 332–340 ticks. For that row and time, **every legal sequence of reset gaps occurs exactly once**. Whether even one seed survives forever remains open.
 
-[Lean proof](mass/EndpointTotal.lean) · [Where the number comes from](docs/RESULTS.md#counting-survivors) · [Missing-history test](mass/EndpointTest.lean)
+[Lean proof](mass/PairCount.lean) · [Where the number comes from](docs/RESULTS.md#counting-survivors) · [Missing-pair test](mass/PairTest.lean)
 
 ### A sharp six-step bound for an infinite family
 
@@ -44,7 +44,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 proofs from source. The [recorded audit](mass/RepeatAudit.txt) covers [117 declarations](mass/RepeatAudit.lean) and lists only `propext`, `Classical.choice` and `Quot.sound`.
+The [check script](mass/check.sh) builds the B35 proofs from source. The [recorded audit](mass/RepeatAudit.txt) covers [127 declarations](mass/RepeatAudit.lean) and lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Explore further
 
