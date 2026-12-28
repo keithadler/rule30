@@ -2,6 +2,8 @@
 
 This research branch studies whether the Rule 30 center column eventually becomes periodic. **Problem 1 and mass divergence remain open.**
 
+[Counting seeds that reach one row](mass/COUNTING.md) gives a conditional lower bound of 869,922,706,427,835,735 permanent seeds per aligned block of 16 widths. The strict upper bound needed for a contradiction remains open.
+
 [Unbalanced mixed histories](mass/GROWTH.md) applies factor counts to the frequency of ten-step gaps. [Prior work](mass/GROWTH.md#prior-work-and-attribution) includes a stronger general counting bound by @jangsa and OpenAI Codex.
 
 [Balanced mixed histories](mass/BALANCE.md) gives a linear failure deadline at every width and a pair of disjoint gap patterns that any permanent survivor must produce arbitrarily late.

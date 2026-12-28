@@ -1,5 +1,7 @@
 # How much variety must an unbalanced survivor have?
 
+[Weighted gap counting](COUNTING.md#why-the-large-numbers-alone-give-no-contradiction) now forces diversity even in the frequency swing case. An abstract sequence passes all three pattern tests simultaneously.
+
 **Mass divergence remains open.** The new finite tests apply even when the [mandatory palindrome pairs](BALANCE.md) keep appearing. They exclude some unbalanced schedules with an irregular order of the pairs.
 
 ## Prior work and attribution
