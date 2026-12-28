@@ -911,6 +911,64 @@ all the legal histories for a compatible head. The required exclusions
 remain open. Regenerate the certificate using
 `python3 gen_endpoint_band.py | cmp - EndpointBand.lean`.
 
+### Two endpoint patterns and long six-step runs
+
+The two 1,800-bit patterns are `Endpoint.tips`. Write q for the number
+of free bits below a pattern. A six-step run of length L means the first
+L observations are zero exactly at multiples of six, starting at time 0.
+
+* [WaveReturn.lean](WaveReturn.lean) proves that one 84-step update
+  `Repeat84.next` preserves the first differing bit. If 2^K iterations
+  restore the first K bits, doubling that count restores the next bit too.
+  Thus 2^K iterations restore the low K bits of every input.
+* [WaveTransfer.lean](WaveTransfer.lean) proves an exact equivalence.
+  Put A = 84 · 2^K · m. If the first A+84 observations form a six-step
+  run, survival through A+84+K is equivalent to survival through 84+K
+  after shifting the initial row right by A bits. No restriction is placed
+  on the remaining high bits.
+* [WaveEndpoint.lean](WaveEndpoint.lean) excludes both 1,800-bit
+  patterns by q+20 observations for every q ≥ 84 if the six-step run
+  covers the first q observations. The 168 cases in
+  [WaveCases.lean](WaveCases.lean) check two patterns and 84 remainders.
+  Each case closes the orbit modulo a power of two and verifies rejection
+  on that orbit. Regenerate with `python3 gen_wave_cases.py | cmp - WaveCases.lean`.
+* [WaveMixed.lean](WaveMixed.lean) permits arbitrary cells in the last
+  part of the free region. For L = 84 · (2^85 · m + 1), a six-step run of
+  length L fails by L+85 whenever L ≤ q ≤ L+71. The same bound holds
+  for the two 1,935-bit extensions, counting q below the longer pattern.
+  The bound is sharp for the combined test at q = L+71. This gives
+  arbitrarily large q in each residue class modulo 16. The progression
+  is sparse and the proof does not cover arbitrary earlier switches.
+
+[WaveProbeTransfer.lean](WaveProbeTransfer.lean) applies the transfer to
+a sharper version of Formalize’s [PairCut.lean](PairCut.lean). Put A = 84 · 2^125 · m.
+Below either 1,935-bit extension let A+159 ≤ q ≤ A+198. Suppose the
+trace begins with A/6 + 23 six-step gaps followed by two ten-step gaps.
+No such row survives A+209 observations, regardless of how it continues.
+The proof transports the full 209 observations after the initial A
+steps to the finite test at m = 0. At q = A+198, a row survives
+A+208 observations for each m, proving the bound sharp.
+
+### Combining the endpoint tests
+
+The Formalize session supplied [PairRoutes.lean](PairRoutes.lean),
+[PairTest.lean](PairTest.lean), [PairCount.lean](PairCount.lean) and
+[PairFloor.lean](PairFloor.lean). Its rewind paths preserve 135 additional
+bits at the two selected phases. One permanent seed would force at least
+**1,554,605,830,999** permanent rows of the same width and head at every
+index along a step-16 progression. They merge into one later row in
+332 to 340 ticks. Regenerate the paths with
+`python3 gen_pair_routes.py | cmp - PairRoutes.lean`.
+
+[WaveFrontier.lean](WaveFrontier.lean) uses the deeper rewind to force
+the first 162 observations of a six-step run. Here q counts the bits
+below the 1,935-bit pattern. For each original pattern and residue p
+modulo 16 use q = 84 · (2^85 · (m+1) + 1) + 56 + ((p+4) mod 16).
+The theorem `WaveReturn.mass_iff` asks for arbitrarily large m where
+some finite horizon excludes the remaining rows. Their first ten-step
+gap starts at a reset j with **156 ≤ j and j+6 < q−56**. This exclusion
+is equivalent to mass divergence and remains open.
+
 ### Full 16-bit suffix experiment
 
 ```sh
