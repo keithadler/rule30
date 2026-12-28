@@ -1,3 +1,4 @@
+import MovingProbe
 import PairCount
 import PairFloor
 import PairCut
@@ -157,3 +158,28 @@ end Repeat84
 #print axioms Endpoint.probe_mem
 #print axioms Endpoint.probe_dead
 #print axioms Endpoint.window
+#print axioms Endpoint.sharp_probe
+#print axioms WaveReturn.returns
+#print axioms WaveReturn.transfer
+#print axioms WaveReturn.drop_run
+#print axioms WaveReturn.mixed_probe
+#print axioms WaveReturn.sharp_mixed
+#print axioms Endpoint.excludes_menu
+#print axioms Endpoint.forced
+#print axioms Endpoint.uncovered
+#print axioms Endpoint.first_free
+#print axioms Endpoint.tails_iff
+#print axioms Endpoint.covered_iff
+#print axioms Endpoint.all_phases
+#print axioms Endpoint.escape
+#print axioms Endpoint.arbitrarily_large
+#print axioms Endpoint.forecast_iff
+#print axioms Endpoint.distinct
+#print axioms Endpoint.clear_block
+#print axioms Endpoint.all_residues
+#print axioms Endpoint.short_survivors
+#print axioms Endpoint.block_iff
+#print axioms Endpoint.moving
+#print axioms Endpoint.every_large_width
+#print axioms Endpoint.combined_block
+#print axioms Endpoint.additive

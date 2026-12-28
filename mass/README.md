@@ -982,7 +982,23 @@ remain open. Regenerate the certificate using
 
 Write q for the number of bits below the original 1,800-bit pattern. The extra 135 fixed bits leave q − 135 free. [Endpoint.pair_iff](PairTest.lean) proves mass divergence is equivalent to the following test. For each of the two patterns and each residue class modulo 16, find arbitrarily large q in that class, some H ≥ 11 and a legal pair (w, v) such that no candidate surviving 158 + H observations has w before Y and v starting at Y with the required leading bits.
 
-[Endpoint.pair_floor](PairFloor.lean) proves H > q − 135 is necessary at every q ≥ 293. Before that boundary every pair can be realized by a finite seed. [Endpoint.window](PairCut.lean) proves that the second history consisting of 23 six-tick gaps followed by two ten-tick gaps rules out every first history at H = 240 for 294 ≤ q ≤ 333. This covers each residue at least twice. The existence of successful tests at arbitrarily large q remains open.
+[Endpoint.pair_floor](PairFloor.lean) proves H > q − 135 is necessary at every q ≥ 293. Before that boundary every pair can be realized by a finite seed. [Endpoint.window](PairCut.lean) proves that the second history consisting of 23 six-tick gaps followed by two ten-tick gaps rules out every first history at H = 209 for 294 ≤ q ≤ 333. The earlier deadline was 240. The example in `sharp_probe` survives 208 observations, so 209 is sharp for this endpoint test. This covers each residue at least twice. The existence of successful tests at arbitrarily large q remains open.
+
+### Which continuations can be excluded?
+
+A **continuation** here is the sequence of observed bits after the second 158-tick word. The endpoint Y at the start of that word has one of two prescribed 1,935-bit leading patterns. The parameter q counts the bits below the original 1,800-bit pattern, so q − 135 bits remain free.
+
+**Why the first word cannot settle the question.** [Endpoint.first_free](SparseTails.lean) shows that for any legal pair (w, v), q ≥ 293 and H ≥ 11, the pair is missing exactly when no eligible Y beginning with trace v survives H observations. If such a Y exists, every legal w leading to it is possible. A permanent seed would also force choices for all v that reach the same row after 182 ticks, as proved in [Endpoint.forced](JointPair.lean).
+
+**A finite list of predictions.** Choose any N predicted continuations before choosing the width. They may be aperiodic. For any A ≥ 293, [Endpoint.clear_block](BlockEscape.lean) finds 16 consecutive q values in the interval from A to A + 16(N + 1) − 1 where no eligible Y matches any prediction for the first A + 16(N + 1) + 40 continuation bits. This holds for both leading patterns and covers all residues modulo 16 together.
+
+The proof uses an 18-bit comparison of the leading patterns after 158 steps. At two different widths, equal observation prefixes would force equal low bits of the two evolved rows. The checked leading patterns disagree within the first 18 bits of their overlap, or against the zeros beyond the shorter row. Each prediction can therefore match at most one width. [GrowingCover.lean](GrowingCover.lean) also treats predictions with individual starting ticks.
+
+**What that leaves open.** [Endpoint.short_survivors](BlockCriterion.lean) proves that every pair still occurs through H = q − 135 in the same block, despite avoiding the list. To prove mass divergence via `block_iff`, it would suffice to cover all surviving continuations for one chosen v per width and leading pattern with the same N predictions across 16(N + 1) consecutive widths, at arbitrarily large scales. No such covering theorem has been proved.
+
+**A mixed pattern with an arbitrary earlier history.** Put D = 84 × 2¹²⁵. For A = Dm, [WaveProbeTransfer.lean](WaveProbeTransfer.lean) excludes a run of six-tick gaps lasting A ticks followed by 23 six-tick gaps and two ten-tick gaps when the number of free bits lies between A + 159 and A + 198. The deadline A + 209 is sharp for that family.
+
+[Endpoint.moving](MovingProbe.lean) allows this pattern to begin later. At every q ≥ 293 a start tick t between 158 and D + 467 and a pattern length can be selected so that survival through q + 2D + 849 excludes the pattern at t. For q ≥ 4D + 2,000, a start between q/2 and q works by observation 3q. The start and length depend on q. The proof leaves earlier observations unrestricted. `combined_block` excludes both the selected pattern and the finite list on a common block of 16 widths. **Other mixed continuations remain possible.**
 
 ### Full 16-bit suffix experiment
 

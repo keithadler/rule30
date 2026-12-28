@@ -32,6 +32,8 @@ An **84-bit repeating block** lets the proof remove one block at a time. Lean ch
 | [Reset patterns](mass/RECURRENCE.md) | If a seed survives forever, at least one pair of triples recurs arbitrarily late. A recurring 6,6 forces both 10,6,6 and 6,6,10. The same holds with 6 and 10 exchanged. |
 | [Observation time](mass/EntryProof.lean) | For every k ≥ 699, some candidate still avoids both 6,6 and 10,10 in the tested interval after the test reads two bits of the prefix. |
 
+[Tests at arbitrarily large widths](mass/README.md#which-continuations-can-be-excluded) exclude specified continuations across all 16 residue classes. A surviving seed could still follow a different sequence.
+
 **Open questions.** Must all four triples recur? Can any finite seed survive forever? Ruling out every such seed would prove initial mass divergence, meaning that surviving longer eventually requires more live cells than any fixed starting budget allows.
 
 ## Verify the proofs
@@ -44,7 +46,7 @@ git -C ../Rule30PrizeKit checkout d21a0ec7e678d5018ce13e6acfb89831801dac7b
 sh mass/check.sh ../Rule30PrizeKit
 ```
 
-The [check script](mass/check.sh) builds the B35 proofs from source. The [recorded audit](mass/RepeatAudit.txt) covers [127 declarations](mass/RepeatAudit.lean) and lists only `propext`, `Classical.choice` and `Quot.sound`.
+The [check script](mass/check.sh) builds the B35 proofs from source. The [recorded audit](mass/RepeatAudit.txt) covers [152 declarations](mass/RepeatAudit.lean) and lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Explore further
 
