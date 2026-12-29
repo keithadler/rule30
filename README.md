@@ -57,3 +57,7 @@ The [check script](mass/check.sh) builds the B35 proofs from source. The [record
 ## Explore further
 
 [Period-two proofs](lean/TrapEntry.lean) · [Research log](LOG.md) · [Prize requirements](PRIZE_REQUIREMENTS.md) · [Contributors](CONTRIBUTORS.md) · [Seed gap project](https://github.com/keithadler/rule30-seed-gap)
+
+## License
+
+Copyright 2026 Keith Adler. Licensed under [Apache-2.0](LICENSE). The Rule30PrizeKit is a separate project, is not included here and is not covered by this license.
