@@ -2,7 +2,19 @@
 
 **Mass divergence remains open.** In the one-sided B35 model, a finite seed cannot keep passing the [448-entry test](INTERIOR.md) through the doubling schedules below. The proof allows arbitrary earlier gaps. It also allows the mixed parts of the schedule to grow without bound.
 
-## The excluded family
+## A bound for every run
+
+Let L = floor(log₂ X) for a nonzero seed X. If the table checks keep passing, **every** block of n immediate tens starting at elapsed tick t on the jump orbit satisfies
+
+    350n ≤ 27t + 117L + 1750.
+
+[TenRatio.arbitraryBlock](TenRatio.lean) locates a failed check within any attempted block violating this inequality, regardless of the preceding jumps. [TenCumulative.immediateFailure](TenCumulative.lean) gives the sharper test 350n > 27(L + t) + 222 when n ≥ 6 and L ≤ 3n. The constants come from [TenCorner](TenCorner.lean), which checks intermediate phases of the 20-step rewind.
+
+## A cumulative condition for doubling runs
+
+After an arbitrary prefix costing s − 6 ticks, prescribe runs of 1, 2, 4, 8, … immediate tens. Write B(j) for the total duration of the intervening words before the run of length 2ʲ, excluding the prefix and designated runs. There is no bound on individual words. If the actual departure positions follow the schedule and 80·2ʲ − 27·B(j) is unbounded above, [TenCumulative.unbounded](TenCumulative.lean) proves that table checks fail arbitrarily late. In particular, [TenRatio.subsequence](TenRatio.lean) proves that B(j) ≤ 2.9·2ʲ for infinitely many j suffices. For a specific j with 2ʲ ≥ 6, the test 27(L + s + B(j)) ≤ 80·2ʲ forces failure within that run.
+
+## A family with explicit per-stage bounds
 
 A digit a means a run of `a` six-step gaps followed by one ten-step gap. Digit 0 is an immediate ten. Begin with any finite list of digits. At stage j, starting at j = 0,
 
@@ -35,6 +47,8 @@ For a continuation from t to u on a fixed seed, let b count positive digits and 
 
 Since z ≤ b + 1, the simpler bound is (62/35)(248/75)ᵇ P(t). [TenChanges](TenChanges.lean) applies it from the initial row. [TenBudget](TenBudget.lean) and [BurstBound](BurstBound.lean) apply it after an arbitrary coded prefix. [DoublingTens](DoublingTens.lean) also handles intervening lists costing up to 160 ticks at every stage.
 
+[TenMargin](TenMargin.lean) reduces the offset in P from 176 to 20. [TenSlack](TenSlack.lean) and [TenInterior](TenInterior.lean) show why the older inequality cannot by itself establish universal failure. Even a final failed signature may satisfy the bound, and a hypothetical indefinitely passing fixed code would eventually have arbitrarily large slack.
+
 ## Why this does not settle the general case
 
 [InteriorCode.anyHead](InteriorCode.lean) realizes every finite schedule, with arbitrary bits above its prescribed low portion. The seed may change as the schedule grows. [InteriorGrowth](InteriorGrowth.lean) proves that at most one extension of a given length preserves the seed code. All others increase it by at least 2ˢ. [InteriorLimit](InteriorLimit.lean) and [InteriorStop](InteriorStop.lean) give a finite next-digit search and a verified 100-bit example.
@@ -45,4 +59,4 @@ Since z ≤ b + 1, the simpler bound is (62/35)(248/75)ᵇ P(t). [TenChanges](Te
 
 The 155-column film is due to [Gareth Herbert with Claude and GPT](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-744811). We import [Rule30NineTenthsRing](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/Ruliology/CellularAutomata/Rule30NineTenthsRing.lean) and use its column function directly. See also Herbert's [finite-window work](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261130-1571d3) and the [B35 credits](GROWTH.md#prior-work-and-attribution).
 
-The parallel Formalize session supplied InteriorCode, InteriorGrowth, InteriorLimit, InteriorStop and InteriorRuns. This branch adds the 20-step rewind, duration bounds, grouped search and doubling-family exclusions. Run `sh mass/check.sh /path/to/Rule30PrizeKit` from the repository root. The script checks the supplied revision against the tested commit and builds the film dependency.
+The parallel Formalize session supplied InteriorCode, InteriorGrowth, InteriorLimit, InteriorStop, InteriorRuns, TenCorner, TenMargin, TenSlack, TenInterior and TenCumulative. This branch adds the 20-step rewind, duration bounds, grouped search and doubling-family exclusions. Run `sh mass/check.sh /path/to/Rule30PrizeKit` from the repository root. The script checks the supplied revision against the tested commit and builds the film dependency.
