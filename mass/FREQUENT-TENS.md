@@ -1,5 +1,7 @@
 # When frequent ten-step gaps force a failed table check
 
+[Switching between six and ten](SWITCHING.md) gives a Lean proof of table failure when at most log₂(2n) of the first n adjacent gap pairs repeat and n exceeds an explicit seed-dependent cutoff. Mass divergence remains open.
+
 **Mass divergence remains open.** In the one-sided B35 model, a finite seed cannot keep passing the [448-entry test](INTERIOR.md) through the doubling schedules below. The proof allows arbitrary earlier gaps. It also allows the mixed parts of the schedule to grow without bound.
 
 ## A bound for every run

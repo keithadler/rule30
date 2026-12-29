@@ -1,5 +1,7 @@
 # Rule 30 in Lean
 
+[Switching between six and ten](mass/SWITCHING.md) gives a Lean proof of table failure when at most log₂(2n) of the first n adjacent gap pairs repeat and n exceeds an explicit seed-dependent cutoff. Mass divergence remains open.
+
 [Frequent tens and the 448-entry test](mass/FREQUENT-TENS.md) excludes doubling runs of ten-step gaps with arbitrarily chosen mixed intervals of bounded relative duration. Mass divergence remains open.
 
 [Interior departures](mass/INTERIOR.md) gives an exact 448-entry test and a failure bound for sparse mixed histories. Staying below the header eventually holds even without survival. Mass divergence remains open.
