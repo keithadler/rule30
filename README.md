@@ -47,3 +47,7 @@ of minimum-mass seeds. Mass divergence remains open.
 gives the six-step trace test, a checked counterexample at 105, a successful
 deletion at 107, and the exact threshold at mass 43. The data through
 200 observations is experimental.
+
+## License
+
+Copyright 2026 Keith Adler. Licensed under [Apache-2.0](LICENSE). The Rule30PrizeKit is a separate project, is not included here and is not covered by this license.
