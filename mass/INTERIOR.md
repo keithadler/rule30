@@ -1,5 +1,7 @@
 # Testing departures inside the row
 
+[Frequent tens and the 448-entry test](FREQUENT-TENS.md) excludes doubling runs of ten-step gaps with arbitrarily chosen mixed intervals of bounded relative duration. Mass divergence remains open.
+
 **Mass divergence remains open.** We can now check each departure using a table of 448 ten-bit words. We also have a bound on the number of completed ten-step gaps required at every horizon. The missing argument must rule out orbits that keep matching the table while producing tens fast enough.
 
 ## A failure bound for sparse mixed histories
