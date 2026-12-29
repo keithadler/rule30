@@ -1,5 +1,7 @@
 # Testing successive ten-step gaps
 
+[Interior departures](INTERIOR.md) gives an exact 448-entry test and a failure bound for sparse mixed histories. Staying below the header eventually holds even without survival. Mass divergence remains open.
+
 **Mass divergence remains open.** The results below apply to mixed histories in the one-sided B35 model. They constrain every successive ten-step gap, even when the spacing changes indefinitely.
 
 ## An exact test at each departure

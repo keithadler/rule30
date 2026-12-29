@@ -1,5 +1,7 @@
 # Rule 30 in Lean
 
+[Interior departures](mass/INTERIOR.md) gives an exact 448-entry test and a failure bound for sparse mixed histories. Staying below the header eventually holds even without survival. Mass divergence remains open.
+
 [Successive ten-step gaps](mass/DRIFT.md) gives an exact nine-bit test after each departure from the six-step clock and improves the third-ten deadline to **3r + 171**. Unrestricted termination remains open.
 
 [Mixed histories after the second ten](mass/MIXED-TENS.md) gives a uniform deadline for a third ten-step gap and a 102-bit restriction on the remaining mass-divergence test. The general case remains open.

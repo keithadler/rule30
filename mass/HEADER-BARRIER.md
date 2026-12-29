@@ -1,5 +1,7 @@
 # When the six-step pattern reaches the header
 
+[Interior departures](INTERIOR.md) gives an exact 448-entry test and a failure bound for sparse mixed histories. Staying below the header eventually holds even without survival. Mass divergence remains open.
+
 The question is whether the deterministic walk must terminate for every finite reset seed. That remains open.
 
 ## Variables
