@@ -1,5 +1,7 @@
 # Rule 30 in Lean
 
+[Adjacent zeros at bits 8 and 9](mass/WHITE.md) gives a sharp 54-tick deadline for 1,048,576 seeds and an exponentially decreasing bound on the fraction of avoiding prefixes. Mass divergence remains open.
+
 [Switching between six and ten](mass/SWITCHING.md) gives a Lean proof of table failure when at most log₂(2n) of the first n adjacent gap pairs repeat and n exceeds an explicit seed-dependent cutoff. Mass divergence remains open.
 
 [Frequent tens and the 448-entry test](mass/FREQUENT-TENS.md) excludes doubling runs of ten-step gaps with arbitrarily chosen mixed intervals of bounded relative duration. Mass divergence remains open.

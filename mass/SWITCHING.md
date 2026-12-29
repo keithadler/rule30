@@ -1,5 +1,7 @@
 # How often can the gaps switch?
 
+[Adjacent zeros at bits 8 and 9](WHITE.md) gives a sharp 54-tick deadline for 1,048,576 seeds and an exponentially decreasing bound on the fraction of avoiding prefixes. Mass divergence remains open.
+
 In the one-sided B35 model, a finite nonzero reset seed cannot pass the
 [448-entry test](INTERIOR.md) forever if the gaps switch at every adjacent
 pair except for logarithmically many repeats, in the precise sense below.
