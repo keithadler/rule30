@@ -87,3 +87,30 @@ positive density of repeats can evade the frequency cutoff.
 * The parallel Formalize session supplied DiagonalLedger, DiagonalExcess,
   DeepFlux, DeepRate and DeepMass. The switching estimates and their application
   to the diagonal count are in the Alt modules.
+
+## A smaller sufficient target
+
+[viaTen](DeepReset.lean) proves that mass divergence follows if every
+finite X satisfying both conditions below has bits 8 and 9 simultaneously
+zero at some positive time under F. Bit numbering starts at zero.
+
+    X mod 65536 = 33110
+    X mod 2^47 ≥ 2^20
+
+This universal statement remains open. The proof shifts an immortal
+reset seed to the start of a ten-step gap. Its first 16 observations
+are block10 followed by block6. The PrizeKit trace bijection fixes the
+low 16 bits, retaining one of the 1,024 possible extensions of the
+previous six-bit condition. This counts residues, not surviving seeds.
+
+Formalize supplied the seven modules from DeepChain through DeepTarget.
+[afterJump](DeepTarget.lean) turns a positive-time zero pair into a
+failed test. [DeepBlock](DeepBlock.lean) checks all 16,384 seeds below
+2^20 congruent to 22 modulo 64. Each hits within 25 observations
+starting at max(12, L+2) − 8. Seeds 7382 and 321110 require the full
+window under this convention. [DeepCut](DeepCut.lean) excludes any
+reset seed with bits 20 through 46 all zero within five attempted
+jumps, independently of higher bits.
+
+See also Mateo Molina with Claude on [Rule30ZeroBoundaryWallCuts](https://github.com/WolframInstitute/Rule30PrizeKit/blob/d21a0ec7e678d5018ce13e6acfb89831801dac7b/lean/README.md#L531)
+and the eight-column reconstruction credited above.
